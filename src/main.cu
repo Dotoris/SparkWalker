@@ -82,6 +82,15 @@ DEFINE_int32(
 
 DEFINE_bool(lognorm, false, "lognorm edge weight");
 
+DEFINE_bool(label_index, false,
+            "group neighbor lists by edge label when the walker's weight is "
+            "gated by one (Metapath walkers)");
+DEFINE_bool(conn_table, false,
+            "answer check_connect() from a hash table with cache-line buckets "
+            "instead of a binary search (costs one line per vertex + 8 bytes per edge)");
+DEFINE_bool(alias, false,
+            "propose neighbors from alias tables over the static factor of the "
+            "walker's weight and reject only on the rest (weighted walkers)");
 DEFINE_bool(sanitycheck, false, "sanity check of GPU random walk results");
 DEFINE_int32(ompt, 8, "number of omp threads to use during sanity check");
 
@@ -477,6 +486,26 @@ int main(int argc, char* argv[]) {
   ginst->print_max_degree();
   // ginst->print_degree();
   // ginst->print_weight();
+
+  if (FLAGS_label_index) {
+    double t_index = wtime();
+    bool built = build_label_index_current(ginst);
+    printf("[LABEL INDEX] %s (%.1f ms)\n",
+           built ? "built" : "not applicable to this walker or graph",
+           (wtime() - t_index) * 1000);
+  }
+
+  if (FLAGS_conn_table) {
+    double t_conn = wtime();
+    bool built = ginst->build_conn_table();
+    printf("[CONN TABLE] %s (%.1f ms)\n", built ? "built" : "failed", (wtime() - t_conn) * 1000);
+  }
+  if (FLAGS_alias) {
+    double t_alias = wtime();
+    bool built = build_alias_current(ginst);
+    printf("[ALIAS] %s (%.1f ms)\n",
+           built ? "built" : "not applicable to this walker", (wtime() - t_alias) * 1000);
+  }
 
   gpu_graph* ggraph;
   vector<gpu_graph*> ggraph_list;

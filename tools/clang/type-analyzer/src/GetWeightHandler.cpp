@@ -3,6 +3,7 @@
 #include "VarExtractor.hpp"
 #include "VarPruner.hpp"
 #include "ReturnVisitor.hpp"
+#include "DeviceFnGenerator.hpp"
 
 #include "clang/AST/AST.h"
 #include "clang/AST/RecursiveASTVisitor.h"
@@ -86,6 +87,8 @@ void GetWeightHandler::run(const ast_matchers::MatchFinder::MatchResult &Result)
   }
   
   extractReturns(Method, *Result.Context);
+  generateDeviceFns(Method, *Result.Context,
+                    resultMap.classes[Method->getParent()->getNameAsString()]);
 }
 
 void GetWeightHandler::extractReturns(const CXXMethodDecl* Method, const ASTContext& Context) {

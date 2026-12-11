@@ -1,0 +1,8 @@
+Vertex count:3072441 Expected edge count: 234370166
+Graph load (success): 3072441 verts, 234370166 edges 0.683546 second(s)
+# com-orkut walker=PPR_second method=gpu-rvs | 3072441 vertices, 234370166 edges, max degree 33313 | 3072441 walkers (every 1-th vertex), depth 80 | loaded+sorted in 0.8 s
+../../include/app.cuh:303 HOST: PPR_second
+RESULT dataset=com-orkut walker=PPR_second method=gpu-rvs rep=0 walkers=3072441 steps=245795280 time_ms=12701.0 msteps=19.35
+RESULT dataset=com-orkut walker=PPR_second method=gpu-rvs rep=1 walkers=3072441 steps=245795280 time_ms=12699.1 msteps=19.36
+RESULT dataset=com-orkut walker=PPR_second method=gpu-rvs rep=2 walkers=3072441 steps=245795280 time_ms=12694.6 msteps=19.36
+[stats gpu-rvs  ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.0165  P(common-neighbor)=0.1715  mean_edge_weight=3.0000

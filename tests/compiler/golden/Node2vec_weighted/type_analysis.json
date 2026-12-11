@@ -48,6 +48,38 @@
         "return_expr": "w"
       }
     ],
+    "device_fns": {
+      "accept_body": "{ const bool __als = __k.als;\n    weight_t w = (__als ? (weight_t)1 : walker->graph->adjwgt[task->neighbor_offset + i]);\n    if (task->prev_vertex == -1) {\n      return (__y <= (weight_t)((w)));  // First step: use edge weight\n    }\n\n    vtx_t next = walker->graph->adjncy[task->neighbor_offset + i];\n    if (next == task->prev_vertex) {\n      return (__y <= (weight_t)((w / walker->p)));  // Return to previous\n    } else { weight_t __lo = (w / walker->q), __hi = __lo; { weight_t __w = (w); if (__w < __lo) __lo = __w; if (__w > __hi) __hi = __w; } if (__y <= __lo) return true; if (__y > __hi) return false; if (!walker->graph->check_connect(task->prev_vertex, next)) {\n      return (__y <= (weight_t)((w / walker->q)));  // Move away\n    } }\n    return (__y <= (weight_t)((w)));  // Stay in neighborhood\n  }",
+      "consts": [],
+      "decide_body": "{ const bool __als = __k.als;\n    weight_t w = (__als ? (weight_t)1 : walker->graph->adjwgt[task->neighbor_offset + i]);\n    if (task->prev_vertex == -1) {\n      return ((__y <= (weight_t)((w))) ? 1 : 0);  // First step: use edge weight\n    }\n\n    vtx_t next = walker->graph->adjncy[task->neighbor_offset + i];\n    if (next == task->prev_vertex) {\n      return ((__y <= (weight_t)((w / walker->p))) ? 1 : 0);  // Return to previous\n    } else { weight_t __lo = (w / walker->q), __hi = __lo; { weight_t __w = (w); if (__w < __lo) __lo = __w; if (__w > __hi) __hi = __w; } if (__y <= __lo) return 1; if (__y > __hi) return 0; return -1; if (!walker->graph->check_connect(task->prev_vertex, next)) {\n      return ((__y <= (weight_t)((w / walker->q))) ? 1 : 0);  // Move away\n    } }\n    return ((__y <= (weight_t)((w))) ? 1 : 0);  // Stay in neighborhood\n  }",
+      "guards": 1,
+      "label_index": {
+        "field": "",
+        "inner_nonzero": false,
+        "key_body": "",
+        "ok": false,
+        "reason": "calls a graph method (needs the id-sorted layout)"
+      },
+      "members": [
+        "p",
+        "q",
+        "max_depth",
+        "graph"
+      ],
+      "ok": true,
+      "params": "Task * task, int i",
+      "reason": "",
+      "resolve_body": "{ const bool __als = __k.als;\n    weight_t w = (__als ? (weight_t)1 : walker->graph->adjwgt[task->neighbor_offset + i]);\n    if (task->prev_vertex == -1) {\n      return (__y <= (weight_t)((w)));  // First step: use edge weight\n    }\n\n    vtx_t next = walker->graph->adjncy[task->neighbor_offset + i];\n    if (next == task->prev_vertex) {\n      return (__y <= (weight_t)((w / walker->p)));  // Return to previous\n    } else { weight_t __lo = (w / walker->q), __hi = __lo; { weight_t __w = (w); if (__w < __lo) __lo = __w; if (__w > __hi) __hi = __w; } if (__y <= __lo) return true; if (__y > __hi) return false; if (!__cc) {\n      return (__y <= (weight_t)((w / walker->q)));  // Move away\n    } }\n    return (__y <= (weight_t)((w)));  // Stay in neighborhood\n  }",
+      "return_type": "weight_t",
+      "scale": {
+        "field": "adjwgt",
+        "ok": true,
+        "reason": ""
+      },
+      "step_consts": [],
+      "uses_check_connect": true,
+      "weight_body": "{ const bool __als = walker->graph->alias_tab != nullptr;\n    weight_t w = (__als ? (weight_t)1 : walker->graph->adjwgt[task->neighbor_offset + i]);\n    if (task->prev_vertex == -1) {\n      return w;  // First step: use edge weight\n    }\n\n    vtx_t next = walker->graph->adjncy[task->neighbor_offset + i];\n    if (next == task->prev_vertex) {\n      return w / walker->p;  // Return to previous\n    } else if (!walker->graph->check_connect(task->prev_vertex, next)) {\n      return w / walker->q;  // Move away\n    }\n    return w;  // Stay in neighborhood\n  }"
+    },
     "task_fields": [
       "neighbor_offset",
       "prev_vertex"

@@ -1,0 +1,9 @@
+Vertex count:4846609 Expected edge count: 85702474
+Graph load (success): 4846609 verts, 85702474 edges 0.252891 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/soc-LiveJournal1/soc-LiveJournal1_label.bin
+# soc-LiveJournal1 walker=Metapath_weighted method=gpu-rjs | 4846609 vertices, 85702474 edges, max degree 20333 | 4846609 walkers (every 1-th vertex), depth 5 | loaded+sorted in 0.5 s
+../../include/app.cuh:265 HOST: Metapath_weighted
+RESULT dataset=soc-LiveJournal1 walker=Metapath_weighted method=gpu-rjs rep=0 walkers=4846609 steps=12972099 time_ms=55.5 msteps=233.76 cost_ratio=0.000000
+RESULT dataset=soc-LiveJournal1 walker=Metapath_weighted method=gpu-rjs rep=1 walkers=4846609 steps=12974826 time_ms=55.6 msteps=233.50 cost_ratio=0.000000
+RESULT dataset=soc-LiveJournal1 walker=Metapath_weighted method=gpu-rjs rep=2 walkers=4846609 steps=12977314 time_ms=55.5 msteps=233.85 cost_ratio=0.000000
+[stats gpu-rjs  ] avg_len=4.103 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.1371  mean_edge_weight=3.3612

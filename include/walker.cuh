@@ -42,6 +42,14 @@ double walk_batch(vtx_t*& result_pool, gpu_graph* graph,
                   int max_depth, int num_walkers, int batch_size, weight_t select_algo_cost_ratio,
                   int* schema = NULL, int schema_len = 0);
 
+// Groups the host graph by edge label if the selected walker's weight is
+// gated by one (decided by the pipeline); call before building gpu_graph.
+bool build_label_index_current(graph* ginst);
+// Builds alias tables over the static factor of the selected walker's weight
+// if the pipeline found one; call after build_label_index_current() and
+// before building gpu_graph.
+bool build_alias_current(graph* ginst);
+
 // Profiling function - profiles current walker and returns select_algo_cost_ratio
 weight_t profile_current_walker(gpu_graph* graph_ptr, int max_depth,
                                 int* schema, int schema_len);
@@ -53,6 +61,10 @@ Walkers
 // Runtime selection of rejection vs reservior
 template <typename walker_t, typename TaskType = typename walker_t::TaskType>
 __device__ inline bool pick_res(walker_t* walker, TaskType* task, weight_t max_weight, const weight_t select_algo_cost_ratio) {
+  // With alias tables the weight functions return only the state-dependent
+  // factor, which is what rejection needs; reservoir sampling would need the
+  // full weight, so it is not used on such a graph.
+  if (walker->graph->alias_tab != nullptr) return false;
   return (select_algo_cost_ratio * max_weight > walker->get_sum_weight(task, 0));
 }
 
@@ -78,6 +90,7 @@ __global__ void walker_select_algo(walker_t* walker, vtx_t* start_points,
 
   TaskType task;
   TaskType dummy_task;
+  const auto wconsts = walker_consts(walker);  // run-constant weight terms
 
   if (update_flag == 0) max_weight = walker->get_max_weight(&task, 0);
 
@@ -91,7 +104,7 @@ __global__ void walker_select_algo(walker_t* walker, vtx_t* start_points,
   if (task_finished && start_idx < walker_num) {
     start_point = start_points[start_idx];
     result_pool[(u64)start_idx * max_depth] = start_point;
-    task = TaskType(graph, start_point, start_idx);
+    task_begin(walker, &task, start_point, start_idx);
 
     if constexpr (update_flag == 1) max_weight = walker->get_max_weight(&task, 0);
 
@@ -140,15 +153,17 @@ __global__ void walker_select_algo(walker_t* walker, vtx_t* start_points,
           }
           if (continue_rjs) {
             // do rejection sampling
-            selected = sampler_rjs_sample_only_select_algo<walker_t, myrandStateArr>(walker, &task, &state, max_weight, degree, reject_counter, continue_rjs);
+            selected = sampler_rjs_sample_only_select_algo(walker, &task, &state, max_weight, degree, reject_counter, continue_rjs, wconsts);
           }
         } else {
           // do rejection sampling
           if (!continue_rjs) {
-            continue_rjs = max_weight > 0;
+            // An empty neighbor range (isolated vertex, or an empty label
+            // group) ends the walk; rejection must not sample from it.
+            continue_rjs = max_weight > 0 && task.degree > 0;
             degree = task.degree;
           }
-          if (continue_rjs) selected = sampler_rjs_sample_only_select_algo<walker_t, myrandStateArr>(walker, &task, &state, max_weight, degree, reject_counter, continue_rjs);
+          if (continue_rjs) selected = sampler_rjs_sample_only_select_algo(walker, &task, &state, max_weight, degree, reject_counter, continue_rjs, wconsts);
         }
       }
     }
@@ -163,7 +178,7 @@ __global__ void walker_select_algo(walker_t* walker, vtx_t* start_points,
       } else {
         selected = graph->adjncy[task.neighbor_offset + selected];
         result_pool[(u64)(task.walker_id) * max_depth + task.length] = selected;
-        task.update(graph, selected);
+        task_advance(walker, &task, selected);
         if (walker->is_stop(task.length, &state)) {
           task_finished = true;
         } else {
@@ -181,7 +196,7 @@ __global__ void walker_select_algo(walker_t* walker, vtx_t* start_points,
     if (task_finished && start_idx < walker_num) {
       start_point = start_points[start_idx];
       result_pool[(u64)start_idx * max_depth] = start_point;
-      task = TaskType(graph, start_point, start_idx);
+      task_begin(walker, &task, start_point, start_idx);
 
       task_finished = false;
       if constexpr (update_flag == 1) max_weight = walker->get_max_weight(&task, 0);
@@ -208,7 +223,7 @@ __device__ __forceinline__ void update_task(vtx_t selected, gpu_graph* graph, wa
     } else {
       selected = graph->adjncy[task->neighbor_offset + selected]; 
       result_pool[(u64)(task->walker_id) * max_depth + task->length] = selected; 
-      task->update(graph, selected); 
+      task_advance(walker, task, selected);
 
       if (walker->is_stop(task->length, state)) {
         // the current task is finished
@@ -261,7 +276,7 @@ __global__ void walker_ervs_only(walker_t* walker, vtx_t* start_points,
       // create new task and put it in shared memory
       start_point = start_points[start_idx];
       result_pool[(u64)start_idx * max_depth] = start_point;
-      task[wid] = TaskType(graph, start_point, start_idx);
+      task_begin(walker, &task[wid], start_point, start_idx);
 
       task_finished[wid] = false;
     } 
@@ -326,8 +341,8 @@ __global__ void walker_async_chunk_profile(walker_t* walker, unsigned int* total
       assert(prev_point < walker_num);
 
       if (lid == 0) {
-        task[wid] = TaskType(graph, prev_point, start_idx); // create new task and put it in shared memory
-        task[wid].update(graph, start_point); // update it such that it isn't affected by the task being length 1
+        task_begin(walker, &task[wid], prev_point, start_idx); // create new task and put it in shared memory
+        task_advance(walker, &task[wid], start_point); // update it such that it isn't affected by the task being length 1
       }
       __syncwarp();
 
@@ -368,6 +383,7 @@ __global__ void walker_scattered_thread_profile(walker_t* walker, unsigned int* 
 
   // initalize shared memory
   TaskType task;
+  const auto wconsts = walker_consts(walker);  // run-constant weight terms
 
   weight_t max_weight;
   // if update_flag == 0, requires only single max_weight update
@@ -382,17 +398,17 @@ __global__ void walker_scattered_thread_profile(walker_t* walker, unsigned int* 
 
       assert(prev_point < walker_num);
 
-      task = TaskType(graph, prev_point, start_idx); // create new task and put it in shared memory
-      task.update(graph, start_point); // update it such that it isn't affected by the task being length 1
+      task_begin(walker, &task, prev_point, start_idx); // create new task and put it in shared memory
+      task_advance(walker, &task, start_point); // update it such that it isn't affected by the task being length 1
 
       if constexpr (update_flag == 1) max_weight = walker->get_max_weight(&task, 0);
 
       if constexpr (possible_zero) {
         // if possible_zero, do a semi-scan to check if a non-zero edge exists
-        if (walker->scan_thread(&task)) thread_total_edges = sampler_rjs_sample_only_profile<walker_t, myrandStateArr>(walker, &task, &state, max_weight);
+        if (walker->scan_thread(&task)) thread_total_edges = sampler_rjs_sample_only_profile(walker, &task, &state, max_weight, wconsts);
         else thread_total_edges = 0;
       } else {
-        thread_total_edges = sampler_rjs_sample_only_profile<walker_t, myrandStateArr>(walker, &task, &state, max_weight);
+        thread_total_edges = sampler_rjs_sample_only_profile(walker, &task, &state, max_weight, wconsts);
       }
 
       atomicAdd(total_edges, thread_total_edges);

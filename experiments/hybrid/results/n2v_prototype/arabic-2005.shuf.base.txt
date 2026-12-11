@@ -1,0 +1,19 @@
+Vertex count:22743881 Expected edge count: 1107806146
+Graph load (success): 22743881 verts, 1107806146 edges 3.01594 second(s)
+# sorted adjacency lists in memory: 17552817 of 22743881 were out of order
+../../include/app.cuh:141 HOST: Node2vec
+# graph: 22743881 vertices, 1107806146 edges | d=80 p=2 q=0.5 | gpu grid=288 x 512, cost_ratio=4.358 glazy=0 | cpu threads=20 W=64 pre=0 sort=1 shuffle=1
+gpu      rep=0  time=  5571.4 ms  steps=1819510480     326.6 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 326.6 + cpu 0.0 Msteps/s)
+gpu      rep=1  time=  5571.6 ms  steps=1819510480     326.6 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 326.6 + cpu 0.0 Msteps/s)
+gpu      rep=2  time=  5570.1 ms  steps=1819510480     326.7 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 326.7 + cpu 0.0 Msteps/s)
+[stats gpu ] walkers=200000 avg_len=80.00 non_edges=0  P(return)=0.0362  P(common-neighbor)=0.3754  P(away)=0.5884
+cpu      rep=0  time=  8184.2 ms  steps=1819510480     222.3 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 222.3 Msteps/s)
+cpu      rep=1  time=  8168.8 ms  steps=1819510480     222.7 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 222.7 Msteps/s)
+cpu      rep=2  time=  8168.5 ms  steps=1819510480     222.7 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 222.7 Msteps/s)
+[stats cpu ] walkers=200000 avg_len=80.00 non_edges=0  P(return)=0.0361  P(common-neighbor)=0.3755  P(away)=0.5884
+hybrid   rep=0  time=  4704.8 ms  steps=1819510480     386.7 Msteps/s  (gpu  65.1% of walkers, 7 launches; gpu 251.8 + cpu 134.9 Msteps/s)
+         gpu done at 4704.8 ms, cpu done at 4639.6 ms
+hybrid   rep=1  time=  4703.2 ms  steps=1819510480     386.9 Msteps/s  (gpu  65.1% of walkers, 7 launches; gpu 251.9 + cpu 135.0 Msteps/s)
+         gpu done at 4703.2 ms, cpu done at 4635.9 ms
+hybrid   rep=2  time=  4705.5 ms  steps=1819510480     386.7 Msteps/s  (gpu  65.1% of walkers, 7 launches; gpu 251.7 + cpu 135.0 Msteps/s)
+         gpu done at 4705.5 ms, cpu done at 4639.7 ms

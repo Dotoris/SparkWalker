@@ -1,0 +1,12 @@
+Vertex count:41652230 Expected edge count: 2405026092
+Graph load (success): 41652230 verts, 2405026092 edges 16.3323 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/twitter-2010/twitter-2010_label.bin
+../../include/app.cuh:265 HOST: Metapath_weighted
+../../include/app.cuh:265 HOST: Metapath_weighted
+# walker=Metapath_weighted graph: 41652230 vertices, 2405026092 edges | depth=5 | gpu grid=288 x 512 cost_ratio=2.291 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=0 sort=1 shuffle=0
+[split] pilot on 5206528 walkers took 178.0 ms: CPU 66.9, GPU 150.1, both 141.0 Msteps/s; GPU served 70% -> first launch 63% of the walkers
+[launch] 26390941 walkers until 830.1 ms (cpu has 11382110 walkers done)
+[launch] 2708860 walkers until 914.9 ms (cpu has 12278008 walkers done)
+[launch] 262144 walkers until 923.0 ms (cpu has 12290265 walkers done)
+hybrid   rep=0  time=   923.0 ms  steps=157845525     171.0 Msteps/s  (gpu  70.5% of walkers, 3 launches; gpu 130.3 + cpu 40.8 Msteps/s)
+[hybrid] gpu done at 923.0 ms, cpu done at 918.0 ms

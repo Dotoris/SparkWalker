@@ -1,0 +1,13 @@
+Vertex count:65608366 Expected edge count: 3612134270
+Graph load (success): 65608366 verts, 3612134270 edges 24.4119 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/com-friendster/com-friendster_label.bin
+# label index built in 6228.8 ms (2099.5 MB of offsets)
+../../include/app.cuh:229 HOST: Metapath
+../../include/app.cuh:229 HOST: Metapath
+# walker=Metapath graph: 65608366 vertices, 3612134270 edges | depth=5 | gpu grid=288 x 512 cost_ratio=11.591 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=0 sort=1 shuffle=0
+[launch] 19682509 walkers until 71.6 ms (cpu has 5371542 walkers done)
+[launch] 31857249 walkers until 165.0 ms (cpu has 10790412 walkers done)
+[launch] 2573254 walkers until 171.3 ms (cpu has 11174190 walkers done)
+[launch] 262144 walkers until 172.9 ms (cpu has 11233147 walkers done)
+hybrid   rep=0  time=   172.9 ms  steps=215781510    1247.8 Msteps/s  (gpu  82.9% of walkers, 4 launches; gpu 1141.1 + cpu 106.7 Msteps/s)
+[hybrid] gpu done at 172.9 ms, cpu done at 172.4 ms

@@ -53,6 +53,7 @@ class PipelineConfig:
             'get_max_weight': self.generated_dir / "get_max_weight.cuh",
             'get_sum_weight': self.generated_dir / "get_sum_weight.cuh",
             'walker_traits': self.generated_dir / "walker_traits.cuh",
+            'device_fns': self.generated_dir / "device_fns.cuh",
         }
 
         # Configuration files

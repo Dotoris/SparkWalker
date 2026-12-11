@@ -1,0 +1,9 @@
+Vertex count:3072441 Expected edge count: 234370166
+Graph load (success): 3072441 verts, 234370166 edges 0.666511 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/com-orkut/com-orkut_label.bin
+# com-orkut walker=Metapath method=gpu-flexi | 3072441 vertices, 234370166 edges, max degree 33313 | 3072441 walkers (every 1-th vertex), depth 5 | loaded+sorted in 1.1 s
+../../include/app.cuh:229 HOST: Metapath
+RESULT dataset=com-orkut walker=Metapath method=gpu-flexi rep=0 walkers=3072441 steps=14281230 time_ms=29.9 msteps=477.01 cost_ratio=11.796292
+RESULT dataset=com-orkut walker=Metapath method=gpu-flexi rep=1 walkers=3072441 steps=14281767 time_ms=30.7 msteps=465.83 cost_ratio=11.796292
+RESULT dataset=com-orkut walker=Metapath method=gpu-flexi rep=2 walkers=3072441 steps=14282347 time_ms=30.2 msteps=473.08 cost_ratio=11.796292
+[stats gpu-flexi] avg_len=4.791 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.1486  mean_edge_weight=3.0007

@@ -14,6 +14,7 @@ Outputs:
   - include/generated/get_max_weight.cuh (empty placeholder)
   - include/generated/get_sum_weight.cuh (empty placeholder)
   - include/generated/walker_traits.cuh (empty placeholder)
+  - include/generated/device_fns.cuh (empty placeholder)
 """
 
 from pathlib import Path
@@ -62,6 +63,7 @@ class DummyGenerator(PipelineStage):
             self.config.generated_dir / "get_max_weight.cuh",
             self.config.generated_dir / "get_sum_weight.cuh",
             self.config.generated_dir / "walker_traits.cuh",
+            self.config.generated_dir / "device_fns.cuh",
         ]
 
     def execute(self):
@@ -153,7 +155,8 @@ class DummyGenerator(PipelineStage):
             "fill_dummy.cuh",
             "get_max_weight.cuh",
             "get_sum_weight.cuh",
-            "walker_traits.cuh"
+            "walker_traits.cuh",
+            "device_fns.cuh",
         ]
 
         for header_name in dummy_headers:

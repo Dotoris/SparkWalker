@@ -1,0 +1,29 @@
+Vertex count:3774768 Expected edge count: 33037894
+Graph load (success): 3774768 verts, 33037894 edges 0.114684 second(s)
+../../include/app.cuh:303 HOST: PPR_second
+../../include/app.cuh:303 HOST: PPR_second
+# proposal index built in 0.4 ms (0.0 MB of prefix sums)
+# walker=PPR_second graph: 3774768 vertices, 33037894 edges | depth=80 | gpu grid=288 x 512 cost_ratio=2.460 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=1 sort=1 shuffle=0
+[sampler model] PPR_second: methods uniform scan | test reads 1 (full) / 1 (after a static proposal), 1 lookup | scan by merge: yes
+[sampler model]   uniform everywhere              391.7 M steps/s
+[sampler model]   scan up to degree 8             285.9 M steps/s
+[sampler model]   scan up to degree 64            109.9 M steps/s
+[sampler model] trials per step by degree class (1, 2-3, 4-7, ... 512+): 1.08 1.08 1.20 1.38 1.57 1.79 2.24 3.12 4.59 10.07
+[sampler model] unit costs (thread-ns): uniform 35.4 per trial | scan 74.0 + 6.75 per edge
+[sampler model]   model's per-vertex choice       388.1 M steps/s
+[sampler model] choice by edges: 98% uniform, 0% ITS, 0% alias, 2% scan 
+[sampler model] a single-method policy measured faster; keeping it
+[sampler model] took 201.5 ms
+cpu      rep=0  time=   616.2 ms  steps=301981440     490.0 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 490.0 Msteps/s)
+[work cpu ] per step: 3.07 turns, 1.44 trials, 0.46 connectivity lookups, 0.028 scans (1.7 edges each, 0.000 after a spent trial budget)
+cpu      rep=1  time=   615.8 ms  steps=301981440     490.4 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 490.4 Msteps/s)
+cpu      rep=2  time=   616.9 ms  steps=301981440     489.5 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 489.5 Msteps/s)
+[stats cpu ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.1355  P(common-neighbor)=0.0860  mean_edge_weight=3.0000
+[split] pilot on 471844 walkers took 46.9 ms: CPU 455.2, GPU 1087.9, both 1139.2 Msteps/s; GPU served 67% -> first launch 61% of the walkers
+[launch] 2285577 walkers until 143.8 ms (cpu has 815974 walkers done)
+[launch] 494763 walkers until 175.3 ms (cpu has 991697 walkers done)
+[launch] 764 walkers until 177.2 ms (cpu has 993643 walkers done)
+hybrid   rep=0  time=   177.2 ms  steps=301981440    1704.2 Msteps/s  (gpu  73.7% of walkers, 3 launches; gpu 1255.6 + cpu 448.6 Msteps/s)
+[hybrid] gpu done at 177.2 ms, cpu done at 175.8 ms
+hybrid   rep=1  time=   178.6 ms  steps=301981440    1690.9 Msteps/s  (gpu  73.7% of walkers, 3 launches; gpu 1246.8 + cpu 444.2 Msteps/s)
+hybrid   rep=2  time=   176.3 ms  steps=301981440    1713.0 Msteps/s  (gpu  73.8% of walkers, 2 launches; gpu 1264.3 + cpu 448.7 Msteps/s)

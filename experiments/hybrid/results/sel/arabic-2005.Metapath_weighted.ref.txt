@@ -1,0 +1,18 @@
+Vertex count:22743881 Expected edge count: 1107806146
+Graph load (success): 22743881 verts, 1107806146 edges 3.02406 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/arabic-2005/arabic-2005_label.bin
+# label index built in 1921.5 ms (727.8 MB of offsets)
+# alias tables built in 691.8 ms (8862.4 MB per device)
+../../include/app.cuh:265 HOST: Metapath_weighted
+../../include/app.cuh:265 HOST: Metapath_weighted
+# walker=Metapath_weighted graph: 22743881 vertices, 1107806146 edges | depth=5 | gpu grid=288 x 512 cost_ratio=10.739 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=0 sort=1 shuffle=0
+cpu      rep=0  time=   134.3 ms  steps=83355486     620.8 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 620.8 Msteps/s)
+[work cpu ] per step: 3.27 turns, 1.00 trials, 0.00 connectivity lookups, 0.000 scans (0.0 edges each, 0.000 after a spent trial budget)
+cpu      rep=1  time=   133.7 ms  steps=83352328     623.4 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 623.4 Msteps/s)
+[stats cpu ] avg_len=3.810 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.4219  mean_edge_weight=3.3639
+[launch] 6823164 walkers until 18.8 ms (cpu has 1443754 walkers done)
+[launch] 11946712 walkers until 49.1 ms (cpu has 3556422 walkers done)
+[launch] 342442 walkers until 51.0 ms (cpu has 3631508 walkers done)
+hybrid   rep=0  time=    51.0 ms  steps=83353598    1634.9 Msteps/s  (gpu  84.0% of walkers, 3 launches; gpu 1370.4 + cpu 264.5 Msteps/s)
+[hybrid] gpu done at 51.0 ms, cpu done at 50.1 ms
+hybrid   rep=1  time=    50.9 ms  steps=83356729    1638.8 Msteps/s  (gpu  84.2% of walkers, 3 launches; gpu 1375.0 + cpu 263.8 Msteps/s)

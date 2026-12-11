@@ -29,6 +29,38 @@
         "return_expr": "0.0"
       }
     ],
+    "device_fns": {
+      "accept_body": "{ const bool __grp = __k.grp; const bool __als = __k.als;\n    edge_t offset = task->neighbor_offset + i;\n    int expected_label = walker->schema[(task->length - 1) % walker->schema_len];\n    weight_t w = (__als ? (weight_t)1 : walker->graph->adjwgt[offset]);\n    return (__y <= (weight_t)(((__grp || (walker->graph->edge_label[offset] == expected_label)) ? w : 0.0)));\n  }",
+      "consts": [],
+      "decide_body": "{ const bool __grp = __k.grp; const bool __als = __k.als;\n    edge_t offset = task->neighbor_offset + i;\n    int expected_label = walker->schema[(task->length - 1) % walker->schema_len];\n    weight_t w = (__als ? (weight_t)1 : walker->graph->adjwgt[offset]);\n    return ((__y <= (weight_t)(((__grp || (walker->graph->edge_label[offset] == expected_label)) ? w : 0.0))) ? 1 : 0);\n  }",
+      "guards": 0,
+      "label_index": {
+        "field": "edge_label",
+        "inner_nonzero": true,
+        "key_body": "{\n    edge_t offset = task->neighbor_offset + i;\n    int expected_label = walker->schema[(task->length - 1) % walker->schema_len];\n    weight_t w = walker->graph->adjwgt[offset];\n    return (expected_label);\n  }",
+        "ok": true,
+        "reason": ""
+      },
+      "members": [
+        "schema",
+        "schema_len",
+        "max_depth",
+        "graph"
+      ],
+      "ok": true,
+      "params": "Task * task, int i",
+      "reason": "",
+      "resolve_body": "",
+      "return_type": "weight_t",
+      "scale": {
+        "field": "adjwgt",
+        "ok": true,
+        "reason": ""
+      },
+      "step_consts": [],
+      "uses_check_connect": false,
+      "weight_body": "{ const bool __grp = walker->graph->label_off != nullptr; const bool __als = walker->graph->alias_tab != nullptr;\n    edge_t offset = task->neighbor_offset + i;\n    int expected_label = walker->schema[(task->length - 1) % walker->schema_len];\n    weight_t w = (__als ? (weight_t)1 : walker->graph->adjwgt[offset]);\n    return (__grp || (walker->graph->edge_label[offset] == expected_label)) ? w : 0.0;\n  }"
+    },
     "task_fields": [
       "length",
       "neighbor_offset"

@@ -1,0 +1,8 @@
+Vertex count:3072441 Expected edge count: 234370166
+Graph load (success): 3072441 verts, 234370166 edges 0.579633 second(s)
+# com-orkut walker=Node2vec_weighted method=gpu-flexi | 3072441 vertices, 234370166 edges, max degree 33313 | 3072441 walkers (every 1-th vertex), depth 80 | loaded+sorted in 0.7 s
+../../include/app.cuh:184 HOST: Node2vec_weighted
+RESULT dataset=com-orkut walker=Node2vec_weighted method=gpu-flexi rep=0 walkers=3072441 steps=245795280 time_ms=766.8 msteps=320.53 cost_ratio=7.872486
+RESULT dataset=com-orkut walker=Node2vec_weighted method=gpu-flexi rep=1 walkers=3072441 steps=245795280 time_ms=767.4 msteps=320.31 cost_ratio=7.872486
+RESULT dataset=com-orkut walker=Node2vec_weighted method=gpu-flexi rep=2 walkers=3072441 steps=245795280 time_ms=765.3 msteps=321.18 cost_ratio=7.872486
+[stats gpu-flexi] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.0065  P(common-neighbor)=0.0820  mean_edge_weight=3.4392

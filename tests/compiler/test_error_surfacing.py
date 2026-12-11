@@ -95,6 +95,7 @@ def _invoke_code_generator_with_artifacts(artifacts_dir, tmp_path):
                 "get_max_weight": "get_max_weight.cuh",
                 "get_sum_weight": "get_sum_weight.cuh",
                 "walker_traits": "walker_traits.cuh",
+                "device_fns": "device_fns.cuh",
             }[name]
 
         def ensure_generated_dir(self):

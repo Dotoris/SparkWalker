@@ -1,0 +1,9 @@
+Vertex count:1134890 Expected edge count: 5975248
+Graph load (success): 1134890 verts, 5975248 edges 0.0214469 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/com-youtube/com-youtube_label.bin
+# com-youtube walker=Metapath_weighted method=cpu-rjs | 1134890 vertices, 5975248 edges, max degree 28754 | 1134890 walkers (every 1-th vertex), depth 5 | loaded+sorted in 0.1 s
+../../include/app.cuh:265 HOST: Metapath_weighted
+RESULT dataset=com-youtube walker=Metapath_weighted method=cpu-rjs rep=0 walkers=1134890 steps=1284770 time_ms=15.2 msteps=84.76 threads=20 trials_per_step=7.809
+RESULT dataset=com-youtube walker=Metapath_weighted method=cpu-rjs rep=1 walkers=1134890 steps=1285972 time_ms=14.8 msteps=86.82 threads=20 trials_per_step=7.798
+RESULT dataset=com-youtube walker=Metapath_weighted method=cpu-rjs rep=2 walkers=1134890 steps=1286743 time_ms=15.0 msteps=86.05 threads=20 trials_per_step=7.807
+[stats cpu-rjs  ] avg_len=2.045 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.0722  mean_edge_weight=3.3056

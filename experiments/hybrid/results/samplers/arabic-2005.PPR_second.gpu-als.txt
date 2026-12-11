@@ -1,0 +1,6 @@
+Vertex count:22743881 Expected edge count: 1107806146
+Graph load (success): 22743881 verts, 1107806146 edges 2.38591 second(s)
+# arabic-2005 walker=PPR_second method=gpu-als | 22743881 vertices, 1107806146 edges, max degree 575628 | 988865 walkers (every 23-th vertex), depth 80 | loaded+sorted in 3.2 s
+../../include/app.cuh:303 HOST: PPR_second
+RESULT dataset=arabic-2005 walker=PPR_second method=gpu-als rep=0 walkers=988865 steps=79109200 time_ms=138763.2 msteps=0.57 grid=96x512 scratch=17.68GB(managed)
+[stats gpu-als  ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.0584  P(common-neighbor)=0.4932  mean_edge_weight=3.0001

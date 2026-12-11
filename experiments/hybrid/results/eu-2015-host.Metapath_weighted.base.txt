@@ -1,0 +1,20 @@
+Vertex count:11264052 Expected edge count: 521886106
+Graph load (success): 11264052 verts, 521886106 edges 1.70571 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/eu-2015-host/eu-2015-host_label.bin
+../../include/app.cuh:265 HOST: Metapath_weighted
+../../include/app.cuh:265 HOST: Metapath_weighted
+# walker=Metapath_weighted graph: 11264052 vertices, 521886106 edges | depth=5 | gpu grid=288 x 512 cost_ratio=3.903 glazy=0 | cpu threads=20 W=64 pre=0 cratio=1.00 | guards=0 sort=1 shuffle=0
+gpu      rep=0  time=   129.8 ms  steps=30984879     238.7 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 238.7 + cpu 0.0 Msteps/s)
+gpu      rep=1  time=   129.1 ms  steps=30982976     240.0 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 240.0 + cpu 0.0 Msteps/s)
+[stats gpu ] avg_len=3.459 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.1618  mean_edge_weight=3.3525
+cpu      rep=0  time=   207.7 ms  steps=30992810     149.2 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 149.2 Msteps/s)
+[work cpu ] per step: 7.28 turns, 4.72 trials, 0.00 connectivity lookups, 0.641 scans (13.8 edges each, 0.041 after a spent trial budget)
+cpu      rep=1  time=   207.1 ms  steps=30984449     149.6 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 149.6 Msteps/s)
+[stats cpu ] avg_len=3.463 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.1626  mean_edge_weight=3.3529
+[launch] 3379215 walkers until 64.0 ms (cpu has 2475728 walkers done)
+[launch] 3120400 walkers until 106.5 ms (cpu has 3828022 walkers done)
+[launch] 539196 walkers until 114.3 ms (cpu has 4069217 walkers done)
+[launch] 153497 walkers until 117.5 ms (cpu has 4071722 walkers done)
+hybrid   rep=0  time=   117.5 ms  steps=30980671     263.7 Msteps/s  (gpu  63.9% of walkers, 4 launches; gpu 182.5 + cpu 81.3 Msteps/s)
+[hybrid] gpu done at 117.5 ms, cpu done at 114.7 ms
+hybrid   rep=1  time=   116.5 ms  steps=30989794     266.0 Msteps/s  (gpu  64.0% of walkers, 4 launches; gpu 184.3 + cpu 81.7 Msteps/s)

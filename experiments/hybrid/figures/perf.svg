@@ -1,0 +1,268 @@
+<svg viewBox="0 0 1120 786" width="1120" height="786" role="img" aria-label="Throughput against FlexiWalker" xmlns="http://www.w3.org/2000/svg"><style>.grid{stroke:#e6e8eb;stroke-width:1}.base{stroke:#9aa0a6;stroke-width:1}text{font-family:Inter,Helvetica,Arial,sans-serif;fill:#666666;font-size:11px}.val{fill:#191919;font-size:11px}.cat,.ttl{fill:#191919;font-size:12px;font-weight:600}.s0{fill:#8b9199}.s1{fill:#257de0}.s2{fill:#f47230}.s3{fill:#00b894}.s4{fill:#f2a600}.s5{fill:#ee7fac}</style>
+<g transform="translate(0,0)"><text class="ttl" x="44" y="14">Node2vec</text><g transform="translate(0,22)">
+<line class="grid" x1="44" x2="552" y1="206.0" y2="206.0"/>
+<text class="tick" x="38" y="209.5" text-anchor="end">0</text>
+<line class="grid" x1="44" x2="552" y1="157.5" y2="157.5"/>
+<text class="tick" x="38" y="161.0" text-anchor="end">500</text>
+<line class="grid" x1="44" x2="552" y1="109.0" y2="109.0"/>
+<text class="tick" x="38" y="112.5" text-anchor="end">1000</text>
+<line class="grid" x1="44" x2="552" y1="60.5" y2="60.5"/>
+<text class="tick" x="38" y="64.0" text-anchor="end">1500</text>
+<line class="grid" x1="44" x2="552" y1="12.0" y2="12.0"/>
+<text class="tick" x="38" y="15.5" text-anchor="end">2000</text>
+<line class="base" x1="44" x2="552" y1="206" y2="206"/>
+<path class="s0" d="M46.4,206.0V115.2Q46.4,112.2 49.4,112.2H57.4Q60.4,112.2 60.4,115.2V206.0Z"><title>com-youtube, FlexiWalker: 967 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M62.4,206.0V114.1Q62.4,111.1 65.4,111.1H73.4Q76.4,111.1 76.4,114.1V206.0Z"><title>com-youtube, Ours, GPU: 978 M steps/s (1.01x FlexiWalker)</title></path>
+<path class="s2" d="M78.4,206.0V63.8Q78.4,60.8 81.4,60.8H89.4Q92.4,60.8 92.4,63.8V206.0Z"><title>com-youtube, Ours, GPU + CPU: 1497 M steps/s (1.55x FlexiWalker)</title></path>
+<text class="tick" x="69.4" y="221" text-anchor="middle">YT</text>
+<path class="s0" d="M97.2,206.0V142.0Q97.2,139.0 100.2,139.0H108.2Q111.2,139.0 111.2,142.0V206.0Z"><title>cit-Patents, FlexiWalker: 691 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M113.2,206.0V131.3Q113.2,128.3 116.2,128.3H124.2Q127.2,128.3 127.2,131.3V206.0Z"><title>cit-Patents, Ours, GPU: 801 M steps/s (1.16x FlexiWalker)</title></path>
+<path class="s2" d="M129.2,206.0V110.9Q129.2,107.9 132.2,107.9H140.2Q143.2,107.9 143.2,110.9V206.0Z"><title>cit-Patents, Ours, GPU + CPU: 1012 M steps/s (1.46x FlexiWalker)</title></path>
+<text class="tick" x="120.2" y="221" text-anchor="middle">CP</text>
+<path class="s0" d="M148.0,206.0V157.5Q148.0,154.5 151.0,154.5H159.0Q162.0,154.5 162.0,157.5V206.0Z"><title>soc-LiveJournal1, FlexiWalker: 531 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M164.0,206.0V138.7Q164.0,135.7 167.0,135.7H175.0Q178.0,135.7 178.0,138.7V206.0Z"><title>soc-LiveJournal1, Ours, GPU: 724 M steps/s (1.36x FlexiWalker)</title></path>
+<path class="s2" d="M180.0,206.0V119.4Q180.0,116.4 183.0,116.4H191.0Q194.0,116.4 194.0,119.4V206.0Z"><title>soc-LiveJournal1, Ours, GPU + CPU: 924 M steps/s (1.74x FlexiWalker)</title></path>
+<text class="tick" x="171.0" y="221" text-anchor="middle">LJ</text>
+<path class="s0" d="M198.8,206.0V170.0Q198.8,167.0 201.8,167.0H209.8Q212.8,167.0 212.8,170.0V206.0Z"><title>com-orkut, FlexiWalker: 402 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M214.8,206.0V149.5Q214.8,146.5 217.8,146.5H225.8Q228.8,146.5 228.8,149.5V206.0Z"><title>com-orkut, Ours, GPU: 614 M steps/s (1.53x FlexiWalker)</title></path>
+<path class="s2" d="M230.8,206.0V126.4Q230.8,123.4 233.8,123.4H241.8Q244.8,123.4 244.8,126.4V206.0Z"><title>com-orkut, Ours, GPU + CPU: 852 M steps/s (2.12x FlexiWalker)</title></path>
+<text class="tick" x="221.8" y="221" text-anchor="middle">OK</text>
+<path class="s0" d="M249.6,206.0V168.4Q249.6,165.4 252.6,165.4H260.6Q263.6,165.4 263.6,168.4V206.0Z"><title>eu-2015-host, FlexiWalker: 419 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M265.6,206.0V151.1Q265.6,148.1 268.6,148.1H276.6Q279.6,148.1 279.6,151.1V206.0Z"><title>eu-2015-host, Ours, GPU: 597 M steps/s (1.42x FlexiWalker)</title></path>
+<path class="s2" d="M281.6,206.0V127.1Q281.6,124.1 284.6,124.1H292.6Q295.6,124.1 295.6,127.1V206.0Z"><title>eu-2015-host, Ours, GPU + CPU: 845 M steps/s (2.02x FlexiWalker)</title></path>
+<text class="tick" x="272.6" y="221" text-anchor="middle">EU</text>
+<path class="s0" d="M300.4,206.0V117.5Q300.4,114.5 303.4,114.5H311.4Q314.4,114.5 314.4,117.5V206.0Z"><title>arabic-2005, FlexiWalker: 943 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M316.4,206.0V76.6Q316.4,73.6 319.4,73.6H327.4Q330.4,73.6 330.4,76.6V206.0Z"><title>arabic-2005, Ours, GPU: 1365 M steps/s (1.45x FlexiWalker)</title></path>
+<path class="s2" d="M332.4,206.0V45.0Q332.4,42.0 335.4,42.0H343.4Q346.4,42.0 346.4,45.0V206.0Z"><title>arabic-2005, Ours, GPU + CPU: 1690 M steps/s (1.79x FlexiWalker)</title></path>
+<text class="tick" x="323.4" y="221" text-anchor="middle">AB</text>
+<path class="s0" d="M351.2,206.0V117.9Q351.2,114.9 354.2,114.9H362.2Q365.2,114.9 365.2,117.9V206.0Z"><title>uk-2005, FlexiWalker: 940 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M367.2,206.0V77.0Q367.2,74.0 370.2,74.0H378.2Q381.2,74.0 381.2,77.0V206.0Z"><title>uk-2005, Ours, GPU: 1361 M steps/s (1.45x FlexiWalker)</title></path>
+<path class="s2" d="M383.2,206.0V57.9Q383.2,54.9 386.2,54.9H394.2Q397.2,54.9 397.2,57.9V206.0Z"><title>uk-2005, Ours, GPU + CPU: 1557 M steps/s (1.66x FlexiWalker)</title></path>
+<text class="tick" x="374.2" y="221" text-anchor="middle">UK</text>
+<path class="s0" d="M402.0,206.0V206.0Q402.0,204.0 404.0,204.0H414.0Q416.0,204.0 416.0,206.0V206.0Z"><title>twitter-2010, FlexiWalker: 20 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M418.0,206.0V206.0Q418.0,203.5 420.5,203.5H429.5Q432.0,203.5 432.0,206.0V206.0Z"><title>twitter-2010, Ours, GPU: 26 M steps/s (1.28x FlexiWalker)</title></path>
+<path class="s2" d="M434.0,206.0V184.7Q434.0,181.7 437.0,181.7H445.0Q448.0,181.7 448.0,184.7V206.0Z"><title>twitter-2010, Ours, GPU + CPU: 250 M steps/s (12.26x FlexiWalker)</title></path>
+<text class="tick" x="425.0" y="221" text-anchor="middle">TW</text>
+<path class="s0" d="M452.8,206.0V180.5Q452.8,177.5 455.8,177.5H463.8Q466.8,177.5 466.8,180.5V206.0Z"><title>sk-2005, FlexiWalker: 294 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M468.8,206.0V172.0Q468.8,169.0 471.8,169.0H479.8Q482.8,169.0 482.8,172.0V206.0Z"><title>sk-2005, Ours, GPU: 382 M steps/s (1.30x FlexiWalker)</title></path>
+<path class="s2" d="M484.8,206.0V151.7Q484.8,148.7 487.8,148.7H495.8Q498.8,148.7 498.8,151.7V206.0Z"><title>sk-2005, Ours, GPU + CPU: 591 M steps/s (2.01x FlexiWalker)</title></path>
+<text class="tick" x="475.8" y="221" text-anchor="middle">SK</text>
+<path class="s0" d="M503.6,206.0V206.0Q503.6,205.5 504.1,205.5H517.1Q517.6,205.5 517.6,206.0V206.0Z"><title>com-friendster, FlexiWalker: 5 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M519.6,206.0V206.0Q519.6,205.3 520.3,205.3H532.9Q533.6,205.3 533.6,206.0V206.0Z"><title>com-friendster, Ours, GPU: 7 M steps/s (1.52x FlexiWalker)</title></path>
+<path class="s2" d="M535.6,206.0V201.0Q535.6,198.0 538.6,198.0H546.6Q549.6,198.0 549.6,201.0V206.0Z"><title>com-friendster, Ours, GPU + CPU: 83 M steps/s (17.27x FlexiWalker)</title></path>
+<text class="tick" x="526.6" y="221" text-anchor="middle">FS</text>
+</g></g>
+<g transform="translate(560,0)"><text class="ttl" x="44" y="14">Node2vec_weighted</text><g transform="translate(0,22)">
+<line class="grid" x1="44" x2="552" y1="206.0" y2="206.0"/>
+<text class="tick" x="38" y="209.5" text-anchor="end">0</text>
+<line class="grid" x1="44" x2="552" y1="157.5" y2="157.5"/>
+<text class="tick" x="38" y="161.0" text-anchor="end">250</text>
+<line class="grid" x1="44" x2="552" y1="109.0" y2="109.0"/>
+<text class="tick" x="38" y="112.5" text-anchor="end">500</text>
+<line class="grid" x1="44" x2="552" y1="60.5" y2="60.5"/>
+<text class="tick" x="38" y="64.0" text-anchor="end">750</text>
+<line class="grid" x1="44" x2="552" y1="12.0" y2="12.0"/>
+<text class="tick" x="38" y="15.5" text-anchor="end">1000</text>
+<line class="base" x1="44" x2="552" y1="206" y2="206"/>
+<path class="s0" d="M46.4,206.0V115.5Q46.4,112.5 49.4,112.5H57.4Q60.4,112.5 60.4,115.5V206.0Z"><title>com-youtube, FlexiWalker: 482 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M62.4,206.0V38.7Q62.4,35.7 65.4,35.7H73.4Q76.4,35.7 76.4,38.7V206.0Z"><title>com-youtube, Ours, GPU: 878 M steps/s (1.82x FlexiWalker)</title></path>
+<path class="s2" d="M78.4,206.0V25.2Q78.4,22.2 81.4,22.2H89.4Q92.4,22.2 92.4,25.2V206.0Z"><title>com-youtube, Ours, GPU + CPU: 947 M steps/s (1.97x FlexiWalker)</title></path>
+<text class="tick" x="69.4" y="221" text-anchor="middle">YT</text>
+<path class="s0" d="M97.2,206.0V144.3Q97.2,141.3 100.2,141.3H108.2Q111.2,141.3 111.2,144.3V206.0Z"><title>cit-Patents, FlexiWalker: 334 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M113.2,206.0V89.9Q113.2,86.9 116.2,86.9H124.2Q127.2,86.9 127.2,89.9V206.0Z"><title>cit-Patents, Ours, GPU: 614 M steps/s (1.84x FlexiWalker)</title></path>
+<path class="s2" d="M129.2,206.0V73.0Q129.2,70.0 132.2,70.0H140.2Q143.2,70.0 143.2,73.0V206.0Z"><title>cit-Patents, Ours, GPU + CPU: 701 M steps/s (2.10x FlexiWalker)</title></path>
+<text class="tick" x="120.2" y="221" text-anchor="middle">CP</text>
+<path class="s0" d="M148.0,206.0V154.4Q148.0,151.4 151.0,151.4H159.0Q162.0,151.4 162.0,154.4V206.0Z"><title>soc-LiveJournal1, FlexiWalker: 281 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M164.0,206.0V106.2Q164.0,103.2 167.0,103.2H175.0Q178.0,103.2 178.0,106.2V206.0Z"><title>soc-LiveJournal1, Ours, GPU: 530 M steps/s (1.88x FlexiWalker)</title></path>
+<path class="s2" d="M180.0,206.0V86.8Q180.0,83.8 183.0,83.8H191.0Q194.0,83.8 194.0,86.8V206.0Z"><title>soc-LiveJournal1, Ours, GPU + CPU: 630 M steps/s (2.24x FlexiWalker)</title></path>
+<text class="tick" x="171.0" y="221" text-anchor="middle">LJ</text>
+<path class="s0" d="M198.8,206.0V165.1Q198.8,162.1 201.8,162.1H209.8Q212.8,162.1 212.8,165.1V206.0Z"><title>com-orkut, FlexiWalker: 226 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M214.8,206.0V119.2Q214.8,116.2 217.8,116.2H225.8Q228.8,116.2 228.8,119.2V206.0Z"><title>com-orkut, Ours, GPU: 463 M steps/s (2.05x FlexiWalker)</title></path>
+<path class="s2" d="M230.8,206.0V95.7Q230.8,92.7 233.8,92.7H241.8Q244.8,92.7 244.8,95.7V206.0Z"><title>com-orkut, Ours, GPU + CPU: 584 M steps/s (2.58x FlexiWalker)</title></path>
+<text class="tick" x="221.8" y="221" text-anchor="middle">OK</text>
+<path class="s0" d="M249.6,206.0V161.7Q249.6,158.7 252.6,158.7H260.6Q263.6,158.7 263.6,161.7V206.0Z"><title>eu-2015-host, FlexiWalker: 244 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M265.6,206.0V118.6Q265.6,115.6 268.6,115.6H276.6Q279.6,115.6 279.6,118.6V206.0Z"><title>eu-2015-host, Ours, GPU: 466 M steps/s (1.91x FlexiWalker)</title></path>
+<path class="s2" d="M281.6,206.0V96.2Q281.6,93.2 284.6,93.2H292.6Q295.6,93.2 295.6,96.2V206.0Z"><title>eu-2015-host, Ours, GPU + CPU: 581 M steps/s (2.38x FlexiWalker)</title></path>
+<text class="tick" x="272.6" y="221" text-anchor="middle">EU</text>
+<path class="s0" d="M300.4,206.0V119.0Q300.4,116.0 303.4,116.0H311.4Q314.4,116.0 314.4,119.0V206.0Z"><title>arabic-2005, FlexiWalker: 464 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M316.4,206.0V66.0Q316.4,63.0 319.4,63.0H327.4Q330.4,63.0 330.4,66.0V206.0Z"><title>arabic-2005, Ours, GPU: 737 M steps/s (1.59x FlexiWalker)</title></path>
+<path class="s2" d="M332.4,206.0V32.0Q332.4,29.0 335.4,29.0H343.4Q346.4,29.0 346.4,32.0V206.0Z"><title>arabic-2005, Ours, GPU + CPU: 912 M steps/s (1.97x FlexiWalker)</title></path>
+<text class="tick" x="323.4" y="221" text-anchor="middle">AB</text>
+<path class="s0" d="M351.2,206.0V191.8Q351.2,188.8 354.2,188.8H362.2Q365.2,188.8 365.2,191.8V206.0Z"><title>uk-2005, FlexiWalker: 89 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M367.2,206.0V190.4Q367.2,187.4 370.2,187.4H378.2Q381.2,187.4 381.2,190.4V206.0Z"><title>uk-2005, Ours, GPU: 96 M steps/s (1.08x FlexiWalker)</title></path>
+<path class="s2" d="M383.2,206.0V150.2Q383.2,147.2 386.2,147.2H394.2Q397.2,147.2 397.2,150.2V206.0Z"><title>uk-2005, Ours, GPU + CPU: 303 M steps/s (3.41x FlexiWalker)</title></path>
+<text class="tick" x="374.2" y="221" text-anchor="middle">UK</text>
+<path class="s0" d="M402.0,206.0V206.0Q402.0,205.5 402.5,205.5H415.5Q416.0,205.5 416.0,206.0V206.0Z"><title>twitter-2010, FlexiWalker: 2 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M418.0,206.0V206.0Q418.0,205.4 418.6,205.4H431.4Q432.0,205.4 432.0,206.0V206.0Z"><title>twitter-2010, Ours, GPU: 3 M steps/s (1.21x FlexiWalker)</title></path>
+<path class="s2" d="M434.0,206.0V203.4Q434.0,200.4 437.0,200.4H445.0Q448.0,200.4 448.0,203.4V206.0Z"><title>twitter-2010, Ours, GPU + CPU: 29 M steps/s (12.04x FlexiWalker)</title></path>
+<text class="tick" x="425.0" y="221" text-anchor="middle">TW</text>
+<path class="s0" d="M452.8,206.0V203.9Q452.8,200.9 455.8,200.9H463.8Q466.8,200.9 466.8,203.9V206.0Z"><title>sk-2005, FlexiWalker: 26 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M468.8,206.0V203.1Q468.8,200.1 471.8,200.1H479.8Q482.8,200.1 482.8,203.1V206.0Z"><title>sk-2005, Ours, GPU: 30 M steps/s (1.16x FlexiWalker)</title></path>
+<path class="s2" d="M484.8,206.0V164.8Q484.8,161.8 487.8,161.8H495.8Q498.8,161.8 498.8,164.8V206.0Z"><title>sk-2005, Ours, GPU + CPU: 228 M steps/s (8.65x FlexiWalker)</title></path>
+<text class="tick" x="475.8" y="221" text-anchor="middle">SK</text>
+<path class="s0" d="M503.6,206.0V206.0Q503.6,205.7 503.9,205.7H517.3Q517.6,205.7 517.6,206.0V206.0Z"><title>com-friendster, FlexiWalker: 2 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M519.6,206.0V206.0Q519.6,205.6 520.0,205.6H533.2Q533.6,205.6 533.6,206.0V206.0Z"><title>com-friendster, Ours, GPU: 2 M steps/s (1.38x FlexiWalker)</title></path>
+<path class="s2" d="M535.6,206.0V204.5Q535.6,201.5 538.6,201.5H546.6Q549.6,201.5 549.6,204.5V206.0Z"><title>com-friendster, Ours, GPU + CPU: 23 M steps/s (14.62x FlexiWalker)</title></path>
+<text class="tick" x="526.6" y="221" text-anchor="middle">FS</text>
+</g></g>
+<g transform="translate(0,262)"><text class="ttl" x="44" y="14">Metapath</text><g transform="translate(0,22)">
+<line class="grid" x1="44" x2="552" y1="206.0" y2="206.0"/>
+<text class="tick" x="38" y="209.5" text-anchor="end">0</text>
+<line class="grid" x1="44" x2="552" y1="141.3" y2="141.3"/>
+<text class="tick" x="38" y="144.8" text-anchor="end">1000</text>
+<line class="grid" x1="44" x2="552" y1="76.7" y2="76.7"/>
+<text class="tick" x="38" y="80.2" text-anchor="end">2000</text>
+<line class="grid" x1="44" x2="552" y1="12.0" y2="12.0"/>
+<text class="tick" x="38" y="15.5" text-anchor="end">3000</text>
+<line class="base" x1="44" x2="552" y1="206" y2="206"/>
+<path class="s0" d="M46.4,206.0V179.2Q46.4,176.2 49.4,176.2H57.4Q60.4,176.2 60.4,179.2V206.0Z"><title>com-youtube, FlexiWalker: 460 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M62.4,206.0V174.2Q62.4,171.2 65.4,171.2H73.4Q76.4,171.2 76.4,174.2V206.0Z"><title>com-youtube, Ours, GPU: 538 M steps/s (1.17x FlexiWalker)</title></path>
+<path class="s2" d="M78.4,206.0V188.8Q78.4,185.8 81.4,185.8H89.4Q92.4,185.8 92.4,188.8V206.0Z"><title>com-youtube, Ours, GPU + CPU: 313 M steps/s (0.68x FlexiWalker)</title></path>
+<text class="tick" x="69.4" y="221" text-anchor="middle">YT</text>
+<path class="s0" d="M97.2,206.0V165.8Q97.2,162.8 100.2,162.8H108.2Q111.2,162.8 111.2,165.8V206.0Z"><title>cit-Patents, FlexiWalker: 668 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M113.2,206.0V155.9Q113.2,152.9 116.2,152.9H124.2Q127.2,152.9 127.2,155.9V206.0Z"><title>cit-Patents, Ours, GPU: 822 M steps/s (1.23x FlexiWalker)</title></path>
+<path class="s2" d="M129.2,206.0V154.2Q129.2,151.2 132.2,151.2H140.2Q143.2,151.2 143.2,154.2V206.0Z"><title>cit-Patents, Ours, GPU + CPU: 848 M steps/s (1.27x FlexiWalker)</title></path>
+<text class="tick" x="120.2" y="221" text-anchor="middle">CP</text>
+<path class="s0" d="M148.0,206.0V171.3Q148.0,168.3 151.0,168.3H159.0Q162.0,168.3 162.0,171.3V206.0Z"><title>soc-LiveJournal1, FlexiWalker: 583 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M164.0,206.0V145.7Q164.0,142.7 167.0,142.7H175.0Q178.0,142.7 178.0,145.7V206.0Z"><title>soc-LiveJournal1, Ours, GPU: 979 M steps/s (1.68x FlexiWalker)</title></path>
+<path class="s2" d="M180.0,206.0V144.3Q180.0,141.3 183.0,141.3H191.0Q194.0,141.3 194.0,144.3V206.0Z"><title>soc-LiveJournal1, Ours, GPU + CPU: 1000 M steps/s (1.72x FlexiWalker)</title></path>
+<text class="tick" x="171.0" y="221" text-anchor="middle">LJ</text>
+<path class="s0" d="M198.8,206.0V179.3Q198.8,176.3 201.8,176.3H209.8Q212.8,176.3 212.8,179.3V206.0Z"><title>com-orkut, FlexiWalker: 459 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M214.8,206.0V132.6Q214.8,129.6 217.8,129.6H225.8Q228.8,129.6 228.8,132.6V206.0Z"><title>com-orkut, Ours, GPU: 1182 M steps/s (2.58x FlexiWalker)</title></path>
+<path class="s2" d="M230.8,206.0V137.1Q230.8,134.1 233.8,134.1H241.8Q244.8,134.1 244.8,137.1V206.0Z"><title>com-orkut, Ours, GPU + CPU: 1113 M steps/s (2.43x FlexiWalker)</title></path>
+<text class="tick" x="221.8" y="221" text-anchor="middle">OK</text>
+<path class="s0" d="M249.6,206.0V167.0Q249.6,164.0 252.6,164.0H260.6Q263.6,164.0 263.6,167.0V206.0Z"><title>eu-2015-host, FlexiWalker: 649 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M265.6,206.0V123.3Q265.6,120.3 268.6,120.3H276.6Q279.6,120.3 279.6,123.3V206.0Z"><title>eu-2015-host, Ours, GPU: 1325 M steps/s (2.04x FlexiWalker)</title></path>
+<path class="s2" d="M281.6,206.0V118.4Q281.6,115.4 284.6,115.4H292.6Q295.6,115.4 295.6,118.4V206.0Z"><title>eu-2015-host, Ours, GPU + CPU: 1400 M steps/s (2.16x FlexiWalker)</title></path>
+<text class="tick" x="272.6" y="221" text-anchor="middle">EU</text>
+<path class="s0" d="M300.4,206.0V139.0Q300.4,136.0 303.4,136.0H311.4Q314.4,136.0 314.4,139.0V206.0Z"><title>arabic-2005, FlexiWalker: 1082 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M316.4,206.0V113.8Q316.4,110.8 319.4,110.8H327.4Q330.4,110.8 330.4,113.8V206.0Z"><title>arabic-2005, Ours, GPU: 1473 M steps/s (1.36x FlexiWalker)</title></path>
+<path class="s2" d="M332.4,206.0V95.3Q332.4,92.3 335.4,92.3H343.4Q346.4,92.3 346.4,95.3V206.0Z"><title>arabic-2005, Ours, GPU + CPU: 1759 M steps/s (1.63x FlexiWalker)</title></path>
+<text class="tick" x="323.4" y="221" text-anchor="middle">AB</text>
+<path class="s0" d="M351.2,206.0V145.9Q351.2,142.9 354.2,142.9H362.2Q365.2,142.9 365.2,145.9V206.0Z"><title>uk-2005, FlexiWalker: 976 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M367.2,206.0V117.8Q367.2,114.8 370.2,114.8H378.2Q381.2,114.8 381.2,117.8V206.0Z"><title>uk-2005, Ours, GPU: 1411 M steps/s (1.45x FlexiWalker)</title></path>
+<path class="s2" d="M383.2,206.0V95.9Q383.2,92.9 386.2,92.9H394.2Q397.2,92.9 397.2,95.9V206.0Z"><title>uk-2005, Ours, GPU + CPU: 1749 M steps/s (1.79x FlexiWalker)</title></path>
+<text class="tick" x="374.2" y="221" text-anchor="middle">UK</text>
+<path class="s0" d="M402.0,206.0V206.0Q402.0,205.6 402.4,205.6H415.6Q416.0,205.6 416.0,206.0V206.0Z"><title>twitter-2010, FlexiWalker: 6 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M418.0,206.0V205.7Q418.0,202.7 421.0,202.7H429.0Q432.0,202.7 432.0,205.7V206.0Z"><title>twitter-2010, Ours, GPU: 51 M steps/s (8.05x FlexiWalker)</title></path>
+<path class="s2" d="M434.0,206.0V187.7Q434.0,184.7 437.0,184.7H445.0Q448.0,184.7 448.0,187.7V206.0Z"><title>twitter-2010, Ours, GPU + CPU: 330 M steps/s (52.37x FlexiWalker)</title></path>
+<text class="tick" x="425.0" y="221" text-anchor="middle">TW</text>
+<path class="s0" d="M452.8,206.0V171.4Q452.8,168.4 455.8,168.4H463.8Q466.8,168.4 466.8,171.4V206.0Z"><title>sk-2005, FlexiWalker: 581 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M468.8,206.0V79.6Q468.8,76.6 471.8,76.6H479.8Q482.8,76.6 482.8,79.6V206.0Z"><title>sk-2005, Ours, GPU: 2001 M steps/s (3.44x FlexiWalker)</title></path>
+<path class="s2" d="M484.8,206.0V58.0Q484.8,55.0 487.8,55.0H495.8Q498.8,55.0 498.8,58.0V206.0Z"><title>sk-2005, Ours, GPU + CPU: 2334 M steps/s (4.02x FlexiWalker)</title></path>
+<text class="tick" x="475.8" y="221" text-anchor="middle">SK</text>
+<path class="s0" d="M503.6,206.0V206.0Q503.6,205.7 503.9,205.7H517.3Q517.6,205.7 517.6,206.0V206.0Z"><title>com-friendster, FlexiWalker: 5 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M519.6,206.0V206.0Q519.6,204.7 520.9,204.7H532.3Q533.6,204.7 533.6,206.0V206.0Z"><title>com-friendster, Ours, GPU: 21 M steps/s (4.31x FlexiWalker)</title></path>
+<path class="s2" d="M535.6,206.0V191.5Q535.6,188.5 538.6,188.5H546.6Q549.6,188.5 549.6,191.5V206.0Z"><title>com-friendster, Ours, GPU + CPU: 271 M steps/s (56.38x FlexiWalker)</title></path>
+<text class="tick" x="526.6" y="221" text-anchor="middle">FS</text>
+</g></g>
+<g transform="translate(560,262)"><text class="ttl" x="44" y="14">Metapath_weighted</text><g transform="translate(0,22)">
+<line class="grid" x1="44" x2="552" y1="206.0" y2="206.0"/>
+<text class="tick" x="38" y="209.5" text-anchor="end">0</text>
+<line class="grid" x1="44" x2="552" y1="157.5" y2="157.5"/>
+<text class="tick" x="38" y="161.0" text-anchor="end">500</text>
+<line class="grid" x1="44" x2="552" y1="109.0" y2="109.0"/>
+<text class="tick" x="38" y="112.5" text-anchor="end">1000</text>
+<line class="grid" x1="44" x2="552" y1="60.5" y2="60.5"/>
+<text class="tick" x="38" y="64.0" text-anchor="end">1500</text>
+<line class="grid" x1="44" x2="552" y1="12.0" y2="12.0"/>
+<text class="tick" x="38" y="15.5" text-anchor="end">2000</text>
+<line class="base" x1="44" x2="552" y1="206" y2="206"/>
+<path class="s0" d="M46.4,206.0V177.7Q46.4,174.7 49.4,174.7H57.4Q60.4,174.7 60.4,177.7V206.0Z"><title>com-youtube, FlexiWalker: 322 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M62.4,206.0V153.6Q62.4,150.6 65.4,150.6H73.4Q76.4,150.6 76.4,153.6V206.0Z"><title>com-youtube, Ours, GPU: 571 M steps/s (1.77x FlexiWalker)</title></path>
+<path class="s2" d="M78.4,206.0V180.6Q78.4,177.6 81.4,177.6H89.4Q92.4,177.6 92.4,180.6V206.0Z"><title>com-youtube, Ours, GPU + CPU: 292 M steps/s (0.91x FlexiWalker)</title></path>
+<text class="tick" x="69.4" y="221" text-anchor="middle">YT</text>
+<path class="s0" d="M97.2,206.0V176.0Q97.2,173.0 100.2,173.0H108.2Q111.2,173.0 111.2,176.0V206.0Z"><title>cit-Patents, FlexiWalker: 340 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M113.2,206.0V128.3Q113.2,125.3 116.2,125.3H124.2Q127.2,125.3 127.2,128.3V206.0Z"><title>cit-Patents, Ours, GPU: 832 M steps/s (2.45x FlexiWalker)</title></path>
+<path class="s2" d="M129.2,206.0V133.6Q129.2,130.6 132.2,130.6H140.2Q143.2,130.6 143.2,133.6V206.0Z"><title>cit-Patents, Ours, GPU + CPU: 777 M steps/s (2.28x FlexiWalker)</title></path>
+<text class="tick" x="120.2" y="221" text-anchor="middle">CP</text>
+<path class="s0" d="M148.0,206.0V187.0Q148.0,184.0 151.0,184.0H159.0Q162.0,184.0 162.0,187.0V206.0Z"><title>soc-LiveJournal1, FlexiWalker: 227 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M164.0,206.0V120.2Q164.0,117.2 167.0,117.2H175.0Q178.0,117.2 178.0,120.2V206.0Z"><title>soc-LiveJournal1, Ours, GPU: 916 M steps/s (4.04x FlexiWalker)</title></path>
+<path class="s2" d="M180.0,206.0V127.0Q180.0,124.0 183.0,124.0H191.0Q194.0,124.0 194.0,127.0V206.0Z"><title>soc-LiveJournal1, Ours, GPU + CPU: 846 M steps/s (3.73x FlexiWalker)</title></path>
+<text class="tick" x="171.0" y="221" text-anchor="middle">LJ</text>
+<path class="s0" d="M198.8,206.0V191.8Q198.8,188.8 201.8,188.8H209.8Q212.8,188.8 212.8,191.8V206.0Z"><title>com-orkut, FlexiWalker: 177 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M214.8,206.0V117.1Q214.8,114.1 217.8,114.1H225.8Q228.8,114.1 228.8,117.1V206.0Z"><title>com-orkut, Ours, GPU: 948 M steps/s (5.36x FlexiWalker)</title></path>
+<path class="s2" d="M230.8,206.0V128.6Q230.8,125.6 233.8,125.6H241.8Q244.8,125.6 244.8,128.6V206.0Z"><title>com-orkut, Ours, GPU + CPU: 829 M steps/s (4.68x FlexiWalker)</title></path>
+<text class="tick" x="221.8" y="221" text-anchor="middle">OK</text>
+<path class="s0" d="M249.6,206.0V185.8Q249.6,182.8 252.6,182.8H260.6Q263.6,182.8 263.6,185.8V206.0Z"><title>eu-2015-host, FlexiWalker: 239 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M265.6,206.0V95.3Q265.6,92.3 268.6,92.3H276.6Q279.6,92.3 279.6,95.3V206.0Z"><title>eu-2015-host, Ours, GPU: 1173 M steps/s (4.90x FlexiWalker)</title></path>
+<path class="s2" d="M281.6,206.0V100.6Q281.6,97.6 284.6,97.6H292.6Q295.6,97.6 295.6,100.6V206.0Z"><title>eu-2015-host, Ours, GPU + CPU: 1118 M steps/s (4.67x FlexiWalker)</title></path>
+<text class="tick" x="272.6" y="221" text-anchor="middle">EU</text>
+<path class="s0" d="M300.4,206.0V172.9Q300.4,169.9 303.4,169.9H311.4Q314.4,169.9 314.4,172.9V206.0Z"><title>arabic-2005, FlexiWalker: 372 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M316.4,206.0V54.8Q316.4,51.8 319.4,51.8H327.4Q330.4,51.8 330.4,54.8V206.0Z"><title>arabic-2005, Ours, GPU: 1589 M steps/s (4.27x FlexiWalker)</title></path>
+<path class="s2" d="M332.4,206.0V49.9Q332.4,46.9 335.4,46.9H343.4Q346.4,46.9 346.4,49.9V206.0Z"><title>arabic-2005, Ours, GPU + CPU: 1640 M steps/s (4.41x FlexiWalker)</title></path>
+<text class="tick" x="323.4" y="221" text-anchor="middle">AB</text>
+<path class="s0" d="M351.2,206.0V191.7Q351.2,188.7 354.2,188.7H362.2Q365.2,188.7 365.2,191.7V206.0Z"><title>uk-2005, FlexiWalker: 178 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M367.2,206.0V137.3Q367.2,134.3 370.2,134.3H378.2Q381.2,134.3 381.2,137.3V206.0Z"><title>uk-2005, Ours, GPU: 739 M steps/s (4.14x FlexiWalker)</title></path>
+<path class="s2" d="M383.2,206.0V123.8Q383.2,120.8 386.2,120.8H394.2Q397.2,120.8 397.2,123.8V206.0Z"><title>uk-2005, Ours, GPU + CPU: 878 M steps/s (4.93x FlexiWalker)</title></path>
+<text class="tick" x="374.2" y="221" text-anchor="middle">UK</text>
+<path class="s0" d="M402.0,206.0V206.0Q402.0,205.9 402.1,205.9H415.9Q416.0,205.9 416.0,206.0V206.0Z"><title>twitter-2010, FlexiWalker: 1 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M418.0,206.0V206.0Q418.0,205.3 418.7,205.3H431.3Q432.0,205.3 432.0,206.0V206.0Z"><title>twitter-2010, Ours, GPU: 8 M steps/s (7.00x FlexiWalker)</title></path>
+<path class="s2" d="M434.0,206.0V201.8Q434.0,198.8 437.0,198.8H445.0Q448.0,198.8 448.0,201.8V206.0Z"><title>twitter-2010, Ours, GPU + CPU: 74 M steps/s (67.55x FlexiWalker)</title></path>
+<text class="tick" x="425.0" y="221" text-anchor="middle">TW</text>
+<path class="s0" d="M452.8,206.0V189.6Q452.8,186.6 455.8,186.6H463.8Q466.8,186.6 466.8,189.6V206.0Z"><title>sk-2005, FlexiWalker: 200 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M468.8,206.0V145.8Q468.8,142.8 471.8,142.8H479.8Q482.8,142.8 482.8,145.8V206.0Z"><title>sk-2005, Ours, GPU: 652 M steps/s (3.26x FlexiWalker)</title></path>
+<path class="s2" d="M484.8,206.0V129.0Q484.8,126.0 487.8,126.0H495.8Q498.8,126.0 498.8,129.0V206.0Z"><title>sk-2005, Ours, GPU + CPU: 825 M steps/s (4.12x FlexiWalker)</title></path>
+<text class="tick" x="475.8" y="221" text-anchor="middle">SK</text>
+<path class="s0" d="M503.6,206.0V206.0Q503.6,205.9 503.7,205.9H517.5Q517.6,205.9 517.6,206.0V206.0Z"><title>com-friendster, FlexiWalker: 1 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M519.6,206.0V206.0Q519.6,205.4 520.2,205.4H533.0Q533.6,205.4 533.6,206.0V206.0Z"><title>com-friendster, Ours, GPU: 6 M steps/s (8.29x FlexiWalker)</title></path>
+<path class="s2" d="M535.6,206.0V202.9Q535.6,199.9 538.6,199.9H546.6Q549.6,199.9 549.6,202.9V206.0Z"><title>com-friendster, Ours, GPU + CPU: 63 M steps/s (90.57x FlexiWalker)</title></path>
+<text class="tick" x="526.6" y="221" text-anchor="middle">FS</text>
+</g></g>
+<g transform="translate(0,524)"><text class="ttl" x="44" y="14">PPR_second</text><g transform="translate(0,22)">
+<line class="grid" x1="44" x2="552" y1="206.0" y2="206.0"/>
+<text class="tick" x="38" y="209.5" text-anchor="end">0</text>
+<line class="grid" x1="44" x2="552" y1="157.5" y2="157.5"/>
+<text class="tick" x="38" y="161.0" text-anchor="end">500</text>
+<line class="grid" x1="44" x2="552" y1="109.0" y2="109.0"/>
+<text class="tick" x="38" y="112.5" text-anchor="end">1000</text>
+<line class="grid" x1="44" x2="552" y1="60.5" y2="60.5"/>
+<text class="tick" x="38" y="64.0" text-anchor="end">1500</text>
+<line class="grid" x1="44" x2="552" y1="12.0" y2="12.0"/>
+<text class="tick" x="38" y="15.5" text-anchor="end">2000</text>
+<line class="base" x1="44" x2="552" y1="206" y2="206"/>
+<path class="s0" d="M46.4,206.0V201.7Q46.4,198.7 49.4,198.7H57.4Q60.4,198.7 60.4,201.7V206.0Z"><title>com-youtube, FlexiWalker: 75 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M62.4,206.0V185.2Q62.4,182.2 65.4,182.2H73.4Q76.4,182.2 76.4,185.2V206.0Z"><title>com-youtube, Ours, GPU: 246 M steps/s (3.26x FlexiWalker)</title></path>
+<path class="s2" d="M78.4,206.0V185.9Q78.4,182.9 81.4,182.9H89.4Q92.4,182.9 92.4,185.9V206.0Z"><title>com-youtube, Ours, GPU + CPU: 238 M steps/s (3.16x FlexiWalker)</title></path>
+<text class="tick" x="69.4" y="221" text-anchor="middle">YT</text>
+<path class="s0" d="M97.2,206.0V148.4Q97.2,145.4 100.2,145.4H108.2Q111.2,145.4 111.2,148.4V206.0Z"><title>cit-Patents, FlexiWalker: 624 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M113.2,206.0V75.9Q113.2,72.9 116.2,72.9H124.2Q127.2,72.9 127.2,75.9V206.0Z"><title>cit-Patents, Ours, GPU: 1373 M steps/s (2.20x FlexiWalker)</title></path>
+<path class="s2" d="M129.2,206.0V38.1Q129.2,35.1 132.2,35.1H140.2Q143.2,35.1 143.2,38.1V206.0Z"><title>cit-Patents, Ours, GPU + CPU: 1762 M steps/s (2.82x FlexiWalker)</title></path>
+<text class="tick" x="120.2" y="221" text-anchor="middle">CP</text>
+<path class="s0" d="M148.0,206.0V173.5Q148.0,170.5 151.0,170.5H159.0Q162.0,170.5 162.0,173.5V206.0Z"><title>soc-LiveJournal1, FlexiWalker: 366 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M164.0,206.0V112.2Q164.0,109.2 167.0,109.2H175.0Q178.0,109.2 178.0,112.2V206.0Z"><title>soc-LiveJournal1, Ours, GPU: 998 M steps/s (2.73x FlexiWalker)</title></path>
+<path class="s2" d="M180.0,206.0V96.7Q180.0,93.7 183.0,93.7H191.0Q194.0,93.7 194.0,96.7V206.0Z"><title>soc-LiveJournal1, Ours, GPU + CPU: 1158 M steps/s (3.17x FlexiWalker)</title></path>
+<text class="tick" x="171.0" y="221" text-anchor="middle">LJ</text>
+<path class="s0" d="M198.8,206.0V170.0Q198.8,167.0 201.8,167.0H209.8Q212.8,167.0 212.8,170.0V206.0Z"><title>com-orkut, FlexiWalker: 402 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M214.8,206.0V129.4Q214.8,126.4 217.8,126.4H225.8Q228.8,126.4 228.8,129.4V206.0Z"><title>com-orkut, Ours, GPU: 821 M steps/s (2.04x FlexiWalker)</title></path>
+<path class="s2" d="M230.8,206.0V122.7Q230.8,119.7 233.8,119.7H241.8Q244.8,119.7 244.8,122.7V206.0Z"><title>com-orkut, Ours, GPU + CPU: 890 M steps/s (2.21x FlexiWalker)</title></path>
+<text class="tick" x="221.8" y="221" text-anchor="middle">OK</text>
+<path class="s0" d="M249.6,206.0V206.0Q249.6,203.6 252.0,203.6H261.2Q263.6,203.6 263.6,206.0V206.0Z"><title>eu-2015-host, FlexiWalker: 25 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M265.6,206.0V203.9Q265.6,200.9 268.6,200.9H276.6Q279.6,200.9 279.6,203.9V206.0Z"><title>eu-2015-host, Ours, GPU: 52 M steps/s (2.14x FlexiWalker)</title></path>
+<path class="s2" d="M281.6,206.0V203.5Q281.6,200.5 284.6,200.5H292.6Q295.6,200.5 295.6,203.5V206.0Z"><title>eu-2015-host, Ours, GPU + CPU: 57 M steps/s (2.31x FlexiWalker)</title></path>
+<text class="tick" x="272.6" y="221" text-anchor="middle">EU</text>
+<path class="s0" d="M300.4,206.0V203.4Q300.4,200.4 303.4,200.4H311.4Q314.4,200.4 314.4,203.4V206.0Z"><title>arabic-2005, FlexiWalker: 57 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M316.4,206.0V199.1Q316.4,196.1 319.4,196.1H327.4Q330.4,196.1 330.4,199.1V206.0Z"><title>arabic-2005, Ours, GPU: 102 M steps/s (1.78x FlexiWalker)</title></path>
+<path class="s2" d="M332.4,206.0V197.8Q332.4,194.8 335.4,194.8H343.4Q346.4,194.8 346.4,197.8V206.0Z"><title>arabic-2005, Ours, GPU + CPU: 116 M steps/s (2.01x FlexiWalker)</title></path>
+<text class="tick" x="323.4" y="221" text-anchor="middle">AB</text>
+<path class="s0" d="M351.2,206.0V206.0Q351.2,204.3 352.9,204.3H363.5Q365.2,204.3 365.2,206.0V206.0Z"><title>uk-2005, FlexiWalker: 17 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M367.2,206.0V206.0Q367.2,204.2 369.0,204.2H379.4Q381.2,204.2 381.2,206.0V206.0Z"><title>uk-2005, Ours, GPU: 18 M steps/s (1.05x FlexiWalker)</title></path>
+<path class="s2" d="M383.2,206.0V206.0Q383.2,204.2 385.0,204.2H395.4Q397.2,204.2 397.2,206.0V206.0Z"><title>uk-2005, Ours, GPU + CPU: 18 M steps/s (1.06x FlexiWalker)</title></path>
+<text class="tick" x="374.2" y="221" text-anchor="middle">UK</text>
+<path class="s0" d="M402.0,206.0V206.0Q402.0,205.9 402.1,205.9H415.9Q416.0,205.9 416.0,206.0V206.0Z"><title>twitter-2010, FlexiWalker: 1 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M418.0,206.0V206.0Q418.0,205.9 418.1,205.9H431.9Q432.0,205.9 432.0,206.0V206.0Z"><title>twitter-2010, Ours, GPU: 2 M steps/s (1.07x FlexiWalker)</title></path>
+<path class="s2" d="M434.0,206.0V206.0Q434.0,205.8 434.2,205.8H447.8Q448.0,205.8 448.0,206.0V206.0Z"><title>twitter-2010, Ours, GPU + CPU: 2 M steps/s (1.57x FlexiWalker)</title></path>
+<text class="tick" x="425.0" y="221" text-anchor="middle">TW</text>
+<path class="s0" d="M452.8,206.0V206.0Q452.8,205.4 453.4,205.4H466.2Q466.8,205.4 466.8,206.0V206.0Z"><title>sk-2005, FlexiWalker: 6 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M468.8,206.0V206.0Q468.8,205.3 469.5,205.3H482.1Q482.8,205.3 482.8,206.0V206.0Z"><title>sk-2005, Ours, GPU: 7 M steps/s (1.06x FlexiWalker)</title></path>
+<path class="s2" d="M484.8,206.0V206.0Q484.8,205.2 485.6,205.2H498.0Q498.8,205.2 498.8,206.0V206.0Z"><title>sk-2005, Ours, GPU + CPU: 8 M steps/s (1.31x FlexiWalker)</title></path>
+<text class="tick" x="475.8" y="221" text-anchor="middle">SK</text>
+<path class="s0" d="M503.6,206.0V206.0Q503.6,205.5 504.1,205.5H517.1Q517.6,205.5 517.6,206.0V206.0Z"><title>com-friendster, FlexiWalker: 5 M steps/s (1.00x FlexiWalker)</title></path>
+<path class="s1" d="M519.6,206.0V206.0Q519.6,205.3 520.3,205.3H532.9Q533.6,205.3 533.6,206.0V206.0Z"><title>com-friendster, Ours, GPU: 7 M steps/s (1.39x FlexiWalker)</title></path>
+<path class="s2" d="M535.6,206.0V201.2Q535.6,198.2 538.6,198.2H546.6Q549.6,198.2 549.6,201.2V206.0Z"><title>com-friendster, Ours, GPU + CPU: 80 M steps/s (15.73x FlexiWalker)</title></path>
+<text class="tick" x="526.6" y="221" text-anchor="middle">FS</text>
+</g></g>
+<rect class="s0" x="620" y="584" width="12" height="12" rx="3"/><text class="val" x="640" y="594">FlexiWalker (GPU)</text>
+<rect class="s1" x="620" y="606" width="12" height="12" rx="3"/><text class="val" x="640" y="616">Ours, GPU</text>
+<rect class="s2" x="620" y="628" width="12" height="12" rx="3"/><text class="val" x="640" y="638">Ours, GPU + CPU</text>
+</svg>

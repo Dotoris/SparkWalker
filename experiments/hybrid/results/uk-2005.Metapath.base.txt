@@ -1,0 +1,8 @@
+Vertex count:39454463 Expected edge count: 1566054250
+Graph load (success): 39454463 verts, 1566054250 edges 9.17481 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/uk-2005/uk-2005_label.bin
+../../include/app.cuh:229 HOST: Metapath
+../../include/app.cuh:229 HOST: Metapath
+# walker=Metapath graph: 39454463 vertices, 1566054250 edges | depth=5 | gpu grid=288 x 512 cost_ratio=3.494 glazy=0 | cpu threads=20 W=64 pre=0 cratio=1.00 | guards=0 sort=1 shuffle=0
+gpu      rep=0  time=   146.6 ms  steps=142265203     970.2 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 970.2 + cpu 0.0 Msteps/s)
+gpu      rep=1  time=   144.9 ms  steps=142275032     982.0 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 982.0 + cpu 0.0 Msteps/s)

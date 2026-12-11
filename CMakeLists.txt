@@ -14,7 +14,9 @@ add_executable(${PROJECT_NAME} ${PROJECT_SOURCE_DIR}/src/main.cu ${PROJECT_SOURC
 include_directories(${HEAD_DIR})
 
 # set gpu architecture
-set_property(TARGET ${PROJECT_NAME} PROPERTY CUDA_ARCHITECTURES "70;75;80;86")
+# Override with -DFLEXIWALKER_CUDA_ARCHS=... (e.g. "121" for GB10 / CUDA 13, which dropped sm_70)
+set(FLEXIWALKER_CUDA_ARCHS "70;75;80;86" CACHE STRING "CUDA architectures to build for")
+set_property(TARGET ${PROJECT_NAME} PROPERTY CUDA_ARCHITECTURES ${FLEXIWALKER_CUDA_ARCHS})
 
 # Link gflags
 target_link_libraries(${PROJECT_NAME} -lgflags)

@@ -1,0 +1,8 @@
+Vertex count:1134890 Expected edge count: 5975248
+Graph load (success): 1134890 verts, 5975248 edges 0.0198529 second(s)
+# com-youtube walker=PPR_second method=cpu-its | 1134890 vertices, 5975248 edges, max degree 28754 | 1134890 walkers (every 1-th vertex), depth 80 | loaded+sorted in 0.0 s
+../../include/app.cuh:303 HOST: PPR_second
+RESULT dataset=com-youtube walker=PPR_second method=cpu-its rep=0 walkers=1134890 steps=90791200 time_ms=11970.8 msteps=7.58 threads=20
+RESULT dataset=com-youtube walker=PPR_second method=cpu-its rep=1 walkers=1134890 steps=90791200 time_ms=11978.3 msteps=7.58 threads=20
+RESULT dataset=com-youtube walker=PPR_second method=cpu-its rep=2 walkers=1134890 steps=90791200 time_ms=11986.6 msteps=7.57 threads=20
+[stats cpu-its  ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.1843  P(common-neighbor)=0.0775  mean_edge_weight=3.0005

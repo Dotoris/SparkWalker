@@ -1,0 +1,23 @@
+Vertex count:22743881 Expected edge count: 1107806146
+Graph load (success): 22743881 verts, 1107806146 edges 3.41095 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/arabic-2005/arabic-2005_label.bin
+# label index built in 1922.6 ms (727.8 MB of offsets)
+../../include/app.cuh:265 HOST: Metapath_weighted
+../../include/app.cuh:265 HOST: Metapath_weighted
+# walker=Metapath_weighted graph: 22743881 vertices, 1107806146 edges | depth=5 | gpu grid=288 x 512 cost_ratio=4.925 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=0 sort=1 shuffle=0
+gpu      rep=0  time=    53.3 ms  steps=83351826    1565.1 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 1565.1 + cpu 0.0 Msteps/s)
+gpu      rep=1  time=    53.2 ms  steps=83349594    1568.0 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 1568.0 + cpu 0.0 Msteps/s)
+[stats gpu ] avg_len=3.808 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.4220  mean_edge_weight=3.3623
+cpu      rep=0  time=   193.0 ms  steps=83351118     431.9 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 431.9 Msteps/s)
+[work cpu ] per step: 3.92 turns, 1.65 trials, 0.00 connectivity lookups, 0.016 scans (1.1 edges each, 0.000 after a spent trial budget)
+cpu      rep=1  time=   193.0 ms  steps=83347534     431.8 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 431.8 Msteps/s)
+[stats cpu ] avg_len=3.809 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.4218  mean_edge_weight=3.3629
+[launch] 6823164 walkers until 18.6 ms (cpu has 1219670 walkers done)
+[launch] 12469434 walkers until 50.8 ms (cpu has 3065702 walkers done)
+[launch] 325024 walkers until 52.8 ms (cpu has 3126236 walkers done)
+hybrid   rep=0  time=    52.8 ms  steps=83350650    1577.4 Msteps/s  (gpu  86.3% of walkers, 3 launches; gpu 1357.5 + cpu 219.9 Msteps/s)
+[hybrid] gpu done at 52.8 ms, cpu done at 52.0 ms
+hybrid   rep=1  time=    52.7 ms  steps=83352034    1581.0 Msteps/s  (gpu  86.3% of walkers, 3 launches; gpu 1361.6 + cpu 219.4 Msteps/s)
+[placement] pilot on 2842984 walkers took 29.0 ms: CPU 214.9, GPU 413.6, both 530.3 Msteps/s (gpu share 78%) -> hybrid
+auto     rep=0  time=    52.8 ms  steps=83352845    1579.3 Msteps/s  (gpu  86.0% of walkers, 2 launches; gpu 1355.0 + cpu 224.3 Msteps/s)
+auto     rep=1  time=    51.9 ms  steps=83354957    1604.6 Msteps/s  (gpu  86.5% of walkers, 2 launches; gpu 1384.9 + cpu 219.7 Msteps/s)

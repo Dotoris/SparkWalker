@@ -1,0 +1,19 @@
+Vertex count:11264052 Expected edge count: 521886106
+Graph load (success): 11264052 verts, 521886106 edges 1.69447 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/eu-2015-host/eu-2015-host_label.bin
+../../include/app.cuh:229 HOST: Metapath
+../../include/app.cuh:229 HOST: Metapath
+# walker=Metapath graph: 11264052 vertices, 521886106 edges | depth=5 | gpu grid=288 x 512 cost_ratio=7.012 glazy=0 | cpu threads=20 W=64 pre=0 cratio=1.00 | guards=0 sort=1 shuffle=0
+gpu      rep=0  time=    47.9 ms  steps=30978180     646.9 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 646.9 + cpu 0.0 Msteps/s)
+gpu      rep=1  time=    47.5 ms  steps=30982732     651.9 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 651.9 + cpu 0.0 Msteps/s)
+[stats gpu ] avg_len=3.458 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.1627  mean_edge_weight=2.9983
+cpu      rep=0  time=   132.5 ms  steps=30988917     233.9 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 233.9 Msteps/s)
+[work cpu ] per step: 5.54 turns, 2.99 trials, 0.00 connectivity lookups, 0.616 scans (10.6 edges each, 0.016 after a spent trial budget)
+cpu      rep=1  time=   130.3 ms  steps=30986397     237.8 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 237.8 Msteps/s)
+[stats cpu ] avg_len=3.461 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.1629  mean_edge_weight=2.9979
+[launch] 3379215 walkers until 22.8 ms (cpu has 1430525 walkers done)
+[launch] 4532809 walkers until 44.1 ms (cpu has 2735389 walkers done)
+[launch] 431548 walkers until 47.4 ms (cpu has 2920460 walkers done)
+hybrid   rep=0  time=    47.4 ms  steps=30984707     653.8 Msteps/s  (gpu  74.1% of walkers, 3 launches; gpu 521.1 + cpu 132.7 Msteps/s)
+[hybrid] gpu done at 47.4 ms, cpu done at 47.3 ms
+hybrid   rep=1  time=    46.7 ms  steps=30984683     663.7 Msteps/s  (gpu  75.0% of walkers, 3 launches; gpu 534.0 + cpu 129.6 Msteps/s)

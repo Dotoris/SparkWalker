@@ -342,4 +342,5 @@ class PPR_second : public WalkerMeta {
 #include "generated/fill_dummy.cuh"
 #include "generated/get_max_weight.cuh"
 #include "generated/get_sum_weight.cuh"
+#include "generated/device_fns.cuh"
 #endif

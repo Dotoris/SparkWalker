@@ -1,0 +1,21 @@
+Vertex count:3072441 Expected edge count: 234370166
+Graph load (success): 3072441 verts, 234370166 edges 0.664919 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/com-orkut/com-orkut_label.bin
+../../include/app.cuh:265 HOST: Metapath_weighted
+../../include/app.cuh:265 HOST: Metapath_weighted
+# walker=Metapath_weighted graph: 3072441 vertices, 234370166 edges | depth=5 | gpu grid=288 x 512 cost_ratio=11.488 glazy=0 | cpu threads=20 W=64 pre=0 cratio=1.00 | guards=0 sort=1 shuffle=0
+gpu      rep=0  time=    83.3 ms  steps=14281779     171.5 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 171.5 + cpu 0.0 Msteps/s)
+gpu      rep=1  time=    82.1 ms  steps=14281607     174.0 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 174.0 + cpu 0.0 Msteps/s)
+gpu      rep=2  time=    82.5 ms  steps=14282098     173.2 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 173.2 + cpu 0.0 Msteps/s)
+[stats gpu ] avg_len=4.787 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.1482  mean_edge_weight=3.4062
+cpu      rep=0  time=   104.9 ms  steps=14281349     136.2 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 136.2 Msteps/s)
+[work cpu ] per step: 6.63 trials, 0.00 connectivity lookups, 0.249 scans (31.0 edges each, 0.077 after a spent trial budget)
+cpu      rep=1  time=   106.1 ms  steps=14280433     134.6 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 134.6 Msteps/s)
+cpu      rep=2  time=   104.8 ms  steps=14281660     136.3 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 136.3 Msteps/s)
+[stats cpu ] avg_len=4.789 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.1487  mean_edge_weight=3.4050
+[launch] 921732 walkers until 32.6 ms (cpu has 493572 walkers done)
+[launch] 1077772 walkers until 72.6 ms (cpu has 1072917 walkers done)
+hybrid   rep=0  time=    72.6 ms  steps=14280506     196.8 Msteps/s  (gpu  65.1% of walkers, 2 launches; gpu 131.2 + cpu 65.6 Msteps/s)
+[hybrid] gpu done at 72.6 ms, cpu done at 72.2 ms
+hybrid   rep=1  time=    72.1 ms  steps=14281065     197.9 Msteps/s  (gpu  65.3% of walkers, 2 launches; gpu 132.5 + cpu 65.5 Msteps/s)
+hybrid   rep=2  time=    72.4 ms  steps=14282724     197.2 Msteps/s  (gpu  64.7% of walkers, 2 launches; gpu 130.8 + cpu 66.4 Msteps/s)

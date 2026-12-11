@@ -1,0 +1,19 @@
+Vertex count:4846609 Expected edge count: 85702474
+Graph load (success): 4846609 verts, 85702474 edges 0.237497 second(s)
+../../include/app.cuh:303 HOST: PPR_second
+../../include/app.cuh:303 HOST: PPR_second
+# walker=PPR_second graph: 4846609 vertices, 85702474 edges | depth=80 | gpu grid=288 x 512 cost_ratio=2.364 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=1 sort=1 shuffle=0
+gpu      rep=0  time=   393.1 ms  steps=387728720     986.4 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 986.4 + cpu 0.0 Msteps/s)
+gpu      rep=1  time=   397.6 ms  steps=387728720     975.1 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 975.1 + cpu 0.0 Msteps/s)
+gpu      rep=2  time=   394.4 ms  steps=387728720     983.0 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 983.0 + cpu 0.0 Msteps/s)
+[stats gpu ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.0618  P(common-neighbor)=0.1992  mean_edge_weight=2.9993
+cpu      rep=0  time=  1776.6 ms  steps=387728720     218.2 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 218.2 Msteps/s)
+[work cpu ] per step: 2.36 trials, 1.41 connectivity lookups, 0.022 scans (9.6 edges each)
+cpu      rep=1  time=  1771.3 ms  steps=387728720     218.9 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 218.9 Msteps/s)
+cpu      rep=2  time=  1783.4 ms  steps=387728720     217.4 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 217.4 Msteps/s)
+[stats cpu ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.0619  P(common-neighbor)=0.1991  mean_edge_weight=3.0004
+[placement] walks/s: GPU alone 11.72 M, GPU+CPU 14.37 M -> hybrid
+hybrid   rep=0  time=   366.4 ms  steps=387728720    1058.2 Msteps/s  (gpu  81.1% of walkers, 4 launches; gpu 858.0 + cpu 200.2 Msteps/s)
+[hybrid] gpu done at 366.4 ms, cpu done at 353.3 ms
+hybrid   rep=1  time=   369.0 ms  steps=387728720    1050.7 Msteps/s  (gpu  81.0% of walkers, 4 launches; gpu 851.2 + cpu 199.4 Msteps/s)
+hybrid   rep=2  time=   369.7 ms  steps=387728720    1048.9 Msteps/s  (gpu  80.8% of walkers, 4 launches; gpu 847.9 + cpu 200.9 Msteps/s)

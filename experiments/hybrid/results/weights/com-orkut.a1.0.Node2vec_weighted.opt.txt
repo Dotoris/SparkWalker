@@ -1,0 +1,9 @@
+Vertex count:3072441 Expected edge count: 234370166
+Graph load (success): 3072441 verts, 234370166 edges 0.662809 second(s)
+../../include/app.cuh:184 HOST: Node2vec_weighted
+../../include/app.cuh:184 HOST: Node2vec_weighted
+# walker=Node2vec_weighted graph: 3072441 vertices, 234370166 edges | depth=80 | gpu grid=288 x 512 cost_ratio=9.024 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=1 sort=1 shuffle=0
+gpu      rep=0  time=  5135.0 ms  steps=245795280      47.9 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 47.9 + cpu 0.0 Msteps/s)
+gpu      rep=1  time=  5143.4 ms  steps=245795280      47.8 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 47.8 + cpu 0.0 Msteps/s)
+gpu      rep=2  time=  5148.8 ms  steps=245795280      47.7 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 47.7 + cpu 0.0 Msteps/s)
+[stats gpu ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.0086  P(common-neighbor)=0.0913  mean_edge_weight=1906.5033

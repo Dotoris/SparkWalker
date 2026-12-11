@@ -1,0 +1,20 @@
+Vertex count:3072441 Expected edge count: 234370166
+Graph load (success): 3072441 verts, 234370166 edges 0.726054 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/com-orkut/com-orkut_label.bin
+# label index built in 442.6 ms (98.3 MB of offsets)
+../../include/app.cuh:229 HOST: Metapath
+../../include/app.cuh:229 HOST: Metapath
+# walker=Metapath graph: 3072441 vertices, 234370166 edges | depth=5 | gpu grid=288 x 512 cost_ratio=14.844 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=0 sort=1 shuffle=0
+cpu      rep=0  time=    42.6 ms  steps=14282540     334.9 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 334.9 Msteps/s)
+[work cpu ] per step: 2.22 turns, 0.98 trials, 0.00 connectivity lookups, 0.023 scans (1.0 edges each, 0.000 after a spent trial budget)
+cpu      rep=1  time=    42.5 ms  steps=14281290     336.3 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 336.3 Msteps/s)
+cpu      rep=2  time=    42.4 ms  steps=14280976     336.7 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 336.7 Msteps/s)
+[stats cpu ] avg_len=4.788 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.1491  mean_edge_weight=2.9998
+[split] pilot on 384052 walkers took 6.8 ms: CPU 204.5, GPU 299.8, both 333.8 Msteps/s; GPU served 48% -> first launch 43% of the walkers
+[launch] 1315105 walkers until 6.5 ms (cpu has 289030 walkers done)
+[launch] 1201974 walkers until 11.8 ms (cpu has 539328 walkers done)
+[launch] 12770 walkers until 13.0 ms (cpu has 542518 walkers done)
+hybrid   rep=0  time=    13.0 ms  steps=14283030    1095.2 Msteps/s  (gpu  82.3% of walkers, 3 launches; gpu 915.0 + cpu 180.2 Msteps/s)
+[hybrid] gpu done at 13.0 ms, cpu done at 12.1 ms
+hybrid   rep=1  time=    11.4 ms  steps=14281157    1250.5 Msteps/s  (gpu  84.1% of walkers, 2 launches; gpu 1066.4 + cpu 184.1 Msteps/s)
+hybrid   rep=2  time=    11.4 ms  steps=14282623    1248.0 Msteps/s  (gpu  83.9% of walkers, 2 launches; gpu 1061.9 + cpu 186.2 Msteps/s)

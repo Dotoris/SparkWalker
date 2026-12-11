@@ -35,3 +35,14 @@ synchronization_warnings.txt
 
 # Superpowers brainstorming/specs/plans (dev-only)
 docs/superpowers/
+
+# Compiled experiment binaries (rebuild with experiments/hybrid/build.sh)
+experiments/hybrid/devprops
+experiments/hybrid/hw_noconn
+experiments/hybrid/hybrid_walk
+experiments/hybrid/hybrid_walk_*
+!experiments/hybrid/hybrid_walk.cu
+experiments/hybrid/membench
+experiments/hybrid/renumber
+experiments/hybrid/sampler_bench
+experiments/hybrid/tlb_probe

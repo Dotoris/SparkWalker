@@ -1,0 +1,9 @@
+Vertex count:22743881 Expected edge count: 1107806146
+Graph load (success): 22743881 verts, 1107806146 edges 2.82076 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/arabic-2005/arabic-2005_label.bin
+# arabic-2005 walker=Metapath_weighted method=cpu-its | 22743881 vertices, 1107806146 edges, max degree 575628 | 988865 walkers (every 23-th vertex), depth 5 | loaded+sorted in 4.8 s
+../../include/app.cuh:265 HOST: Metapath_weighted
+RESULT dataset=arabic-2005 walker=Metapath_weighted method=cpu-its rep=0 walkers=988865 steps=3625086 time_ms=1524.1 msteps=2.38 threads=20
+RESULT dataset=arabic-2005 walker=Metapath_weighted method=cpu-its rep=1 walkers=988865 steps=3625170 time_ms=1534.1 msteps=2.36 threads=20
+RESULT dataset=arabic-2005 walker=Metapath_weighted method=cpu-its rep=2 walkers=988865 steps=3626009 time_ms=1526.1 msteps=2.38 threads=20
+[stats cpu-its  ] avg_len=3.679 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.4376  mean_edge_weight=3.3605

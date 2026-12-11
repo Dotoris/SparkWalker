@@ -32,8 +32,8 @@ class Task {
                // empty.
 
  public:
-  __device__ Task() {}
-  __device__ Task(gpu_graph* graph, vtx_t _current_vertex, int _walker_id) {
+  __host__ __device__ Task() {}
+  __host__ __device__ Task(gpu_graph* graph, vtx_t _current_vertex, int _walker_id) {
     walker_id = _walker_id;
     prev_vertex = -1;
     current_vertex = _current_vertex;
@@ -42,7 +42,7 @@ class Task {
     length = 1;
   }
 
-  __device__ void update(gpu_graph* graph, vtx_t selected_id) {
+  __host__ __device__ void update(gpu_graph* graph, vtx_t selected_id) {
     prev_vertex = current_vertex;
     current_vertex = selected_id;
     neighbor_offset = graph->xadj[selected_id];
@@ -58,16 +58,16 @@ class PPRSecondTask : public Task {
     vtx_t prev_degree;   
   
   public:
-  __device__ PPRSecondTask() : Task() {
+  __host__ __device__ PPRSecondTask() : Task() {
     prev_neighbor_offset = static_cast<edge_t>(-1);
     prev_degree = static_cast<vtx_t>(-1);
   }
-  __device__ PPRSecondTask(gpu_graph* graph, vtx_t _current_vertex, int _walker_id)
+  __host__ __device__ PPRSecondTask(gpu_graph* graph, vtx_t _current_vertex, int _walker_id)
       : Task(graph, _current_vertex, _walker_id) {
     prev_neighbor_offset = static_cast<edge_t>(-1);
     prev_degree = static_cast<vtx_t>(-1);
   }
-  __device__ void update(gpu_graph* graph, vtx_t selected_id) {
+  __host__ __device__ void update(gpu_graph* graph, vtx_t selected_id) {
     prev_degree = degree;
     prev_neighbor_offset = neighbor_offset;
     Task::update(graph, selected_id);

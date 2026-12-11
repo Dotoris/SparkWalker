@@ -1,0 +1,181 @@
+walker,dataset,config,msteps_per_s,speedup_vs_gpu,gpu_walker_share_pct
+Node2vec,com-youtube,GPU,981.5,1.0,100.0
+Node2vec,com-youtube,CPU,249.7,0.254,0.0
+Node2vec,com-youtube,hybrid,1067.7,1.088,83.1
+Node2vec,com-youtube,GPU opt,1029.7,1.049,100.0
+Node2vec,com-youtube,CPU opt,382.0,0.389,0.0
+Node2vec,com-youtube,hybrid opt,1197.9,1.22,76.8
+Node2vec,cit-Patents,GPU,688.3,1.0,100.0
+Node2vec,cit-Patents,CPU,305.8,0.444,0.0
+Node2vec,cit-Patents,hybrid,826.9,1.201,71.9
+Node2vec,cit-Patents,GPU opt,760.3,1.105,100.0
+Node2vec,cit-Patents,CPU opt,446.6,0.649,0.0
+Node2vec,cit-Patents,hybrid opt,968.7,1.407,66.8
+Node2vec,soc-LiveJournal1,GPU,525.1,1.0,100.0
+Node2vec,soc-LiveJournal1,CPU,208.7,0.397,0.0
+Node2vec,soc-LiveJournal1,hybrid,595.6,1.134,71.9
+Node2vec,soc-LiveJournal1,GPU opt,725.6,1.382,100.0
+Node2vec,soc-LiveJournal1,CPU opt,326.5,0.622,0.0
+Node2vec,soc-LiveJournal1,hybrid opt,839.0,1.598,69.9
+Node2vec,com-orkut,GPU,394.6,1.0,100.0
+Node2vec,com-orkut,CPU,181.9,0.461,0.0
+Node2vec,com-orkut,hybrid,431.9,1.095,69.3
+Node2vec,com-orkut,GPU opt,606.0,1.536,100.0
+Node2vec,com-orkut,CPU opt,293.5,0.744,0.0
+Node2vec,com-orkut,hybrid opt,665.1,1.686,70.5
+Node2vec,eu-2015-host,GPU,408.4,1.0,100.0
+Node2vec,eu-2015-host,CPU,171.7,0.42,0.0
+Node2vec,eu-2015-host,hybrid,458.25,1.122,71.55
+Node2vec,eu-2015-host,GPU opt,569.5,1.394,100.0
+Node2vec,eu-2015-host,CPU opt,281.1,0.688,0.0
+Node2vec,eu-2015-host,hybrid opt,651.45,1.595,69.45
+Node2vec,arabic-2005,GPU,952.95,1.0,100.0
+Node2vec,arabic-2005,CPU,162.25,0.17,0.0
+Node2vec,arabic-2005,hybrid,1069.75,1.123,87.7
+Node2vec,arabic-2005,GPU opt,1369.6,1.437,100.0
+Node2vec,arabic-2005,CPU opt,266.0,0.279,0.0
+Node2vec,arabic-2005,hybrid opt,1534.35,1.61,86.1
+Node2vec_weighted,com-youtube,GPU,496.8,1.0,100.0
+Node2vec_weighted,com-youtube,CPU,158.1,0.318,0.0
+Node2vec_weighted,com-youtube,hybrid,550.4,1.108,83.1
+Node2vec_weighted,com-youtube,GPU opt,515.9,1.038,100.0
+Node2vec_weighted,com-youtube,CPU opt,280.4,0.564,0.0
+Node2vec_weighted,com-youtube,hybrid opt,610.6,1.229,74.2
+Node2vec_weighted,cit-Patents,GPU,330.1,1.0,100.0
+Node2vec_weighted,cit-Patents,CPU,161.7,0.49,0.0
+Node2vec_weighted,cit-Patents,hybrid,374.2,1.134,77.5
+Node2vec_weighted,cit-Patents,GPU opt,355.8,1.078,100.0
+Node2vec_weighted,cit-Patents,CPU opt,249.7,0.756,0.0
+Node2vec_weighted,cit-Patents,hybrid opt,414.1,1.254,72.7
+Node2vec_weighted,soc-LiveJournal1,GPU,275.8,1.0,100.0
+Node2vec_weighted,soc-LiveJournal1,CPU,115.3,0.418,0.0
+Node2vec_weighted,soc-LiveJournal1,hybrid,308.1,1.117,76.3
+Node2vec_weighted,soc-LiveJournal1,GPU opt,344.5,1.249,100.0
+Node2vec_weighted,soc-LiveJournal1,CPU opt,204.1,0.74,0.0
+Node2vec_weighted,soc-LiveJournal1,hybrid opt,385.0,1.396,72.9
+Node2vec_weighted,com-orkut,GPU,220.9,1.0,100.0
+Node2vec_weighted,com-orkut,CPU,95.3,0.431,0.0
+Node2vec_weighted,com-orkut,hybrid,233.9,1.059,77.1
+Node2vec_weighted,com-orkut,GPU opt,297.9,1.349,100.0
+Node2vec_weighted,com-orkut,CPU opt,182.9,0.828,0.0
+Node2vec_weighted,com-orkut,hybrid opt,320.7,1.452,73.5
+Node2vec_weighted,eu-2015-host,GPU,235.4,1.0,100.0
+Node2vec_weighted,eu-2015-host,CPU,92.95,0.395,0.0
+Node2vec_weighted,eu-2015-host,hybrid,255.9,1.087,78.3
+Node2vec_weighted,eu-2015-host,GPU opt,315.1,1.339,100.0
+Node2vec_weighted,eu-2015-host,CPU opt,174.5,0.741,0.0
+Node2vec_weighted,eu-2015-host,hybrid opt,341.6,1.451,75.9
+Node2vec_weighted,arabic-2005,GPU,468.5,1.0,100.0
+Node2vec_weighted,arabic-2005,CPU,101.15,0.216,0.0
+Node2vec_weighted,arabic-2005,hybrid,527.6,1.126,86.3
+Node2vec_weighted,arabic-2005,GPU opt,618.85,1.321,100.0
+Node2vec_weighted,arabic-2005,CPU opt,212.95,0.455,0.0
+Node2vec_weighted,arabic-2005,hybrid opt,712.45,1.521,80.75
+Metapath,com-youtube,GPU,447.4,1.0,100.0
+Metapath,com-youtube,CPU,34.3,0.077,0.0
+Metapath,com-youtube,hybrid,303.9,0.679,100.0
+Metapath,com-youtube,GPU opt,464.2,1.038,100.0
+Metapath,com-youtube,CPU opt,34.2,0.076,0.0
+Metapath,com-youtube,hybrid opt,322.7,0.721,100.0
+Metapath,cit-Patents,GPU,685.9,1.0,100.0
+Metapath,cit-Patents,CPU,244.6,0.357,0.0
+Metapath,cit-Patents,hybrid,580.3,0.846,86.0
+Metapath,cit-Patents,GPU opt,704.9,1.028,100.0
+Metapath,cit-Patents,CPU opt,245.0,0.357,0.0
+Metapath,cit-Patents,hybrid opt,589.9,0.86,85.2
+Metapath,soc-LiveJournal1,GPU,598.6,1.0,100.0
+Metapath,soc-LiveJournal1,CPU,78.2,0.131,0.0
+Metapath,soc-LiveJournal1,hybrid,514.0,0.859,77.2
+Metapath,soc-LiveJournal1,GPU opt,606.9,1.014,100.0
+Metapath,soc-LiveJournal1,CPU opt,78.4,0.131,0.0
+Metapath,soc-LiveJournal1,hybrid opt,515.8,0.862,77.8
+Metapath,com-orkut,GPU,446.0,1.0,100.0
+Metapath,com-orkut,CPU,39.6,0.089,0.0
+Metapath,com-orkut,hybrid,394.6,0.885,94.7
+Metapath,com-orkut,GPU opt,451.1,1.011,100.0
+Metapath,com-orkut,CPU opt,39.6,0.089,0.0
+Metapath,com-orkut,hybrid opt,402.2,0.902,95.0
+Metapath,eu-2015-host,GPU,632.65,1.0,100.0
+Metapath,eu-2015-host,CPU,4.9,0.008,0.0
+Metapath,eu-2015-host,hybrid,559.05,0.884,96.3
+Metapath,eu-2015-host,GPU opt,628.85,0.994,100.0
+Metapath,eu-2015-host,CPU opt,5.0,0.008,0.0
+Metapath,eu-2015-host,hybrid opt,579.55,0.916,96.35
+Metapath,arabic-2005,GPU,1128.7,1.0,100.0
+Metapath,arabic-2005,CPU,2.8,0.002,0.0
+Metapath,arabic-2005,hybrid,917.85,0.813,99.2
+Metapath,arabic-2005,GPU opt,1115.55,0.988,100.0
+Metapath,arabic-2005,CPU opt,2.8,0.002,0.0
+Metapath,arabic-2005,hybrid opt,927.3,0.822,99.2
+Metapath_weighted,com-youtube,GPU,330.9,1.0,100.0
+Metapath_weighted,com-youtube,CPU,32.6,0.099,0.0
+Metapath_weighted,com-youtube,hybrid,192.3,0.581,83.1
+Metapath_weighted,com-youtube,GPU opt,327.6,0.99,100.0
+Metapath_weighted,com-youtube,CPU opt,32.7,0.099,0.0
+Metapath_weighted,com-youtube,hybrid opt,236.2,0.714,100.0
+Metapath_weighted,cit-Patents,GPU,351.4,1.0,100.0
+Metapath_weighted,cit-Patents,CPU,163.0,0.464,0.0
+Metapath_weighted,cit-Patents,hybrid,325.2,0.925,85.5
+Metapath_weighted,cit-Patents,GPU opt,351.4,1.0,100.0
+Metapath_weighted,cit-Patents,CPU opt,163.1,0.464,0.0
+Metapath_weighted,cit-Patents,hybrid opt,334.0,0.95,85.4
+Metapath_weighted,soc-LiveJournal1,GPU,231.7,1.0,100.0
+Metapath_weighted,soc-LiveJournal1,CPU,64.7,0.279,0.0
+Metapath_weighted,soc-LiveJournal1,hybrid,221.1,0.954,72.0
+Metapath_weighted,soc-LiveJournal1,GPU opt,231.6,1.0,100.0
+Metapath_weighted,soc-LiveJournal1,CPU opt,65.3,0.282,0.0
+Metapath_weighted,soc-LiveJournal1,hybrid opt,225.7,0.974,72.5
+Metapath_weighted,com-orkut,GPU,173.1,1.0,100.0
+Metapath_weighted,com-orkut,CPU,33.1,0.191,0.0
+Metapath_weighted,com-orkut,hybrid,161.0,0.93,90.4
+Metapath_weighted,com-orkut,GPU opt,171.6,0.991,100.0
+Metapath_weighted,com-orkut,CPU opt,33.0,0.191,0.0
+Metapath_weighted,com-orkut,hybrid opt,161.3,0.932,90.6
+Metapath_weighted,eu-2015-host,GPU,224.6,1.0,100.0
+Metapath_weighted,eu-2015-host,CPU,4.6,0.02,0.0
+Metapath_weighted,eu-2015-host,hybrid,212.75,0.947,93.0
+Metapath_weighted,eu-2015-host,GPU opt,227.25,1.012,100.0
+Metapath_weighted,eu-2015-host,CPU opt,4.6,0.02,0.0
+Metapath_weighted,eu-2015-host,hybrid opt,209.6,0.933,92.75
+Metapath_weighted,arabic-2005,GPU,383.2,1.0,100.0
+Metapath_weighted,arabic-2005,CPU,2.6,0.007,0.0
+Metapath_weighted,arabic-2005,hybrid,319.1,0.833,98.6
+Metapath_weighted,arabic-2005,GPU opt,384.15,1.002,100.0
+Metapath_weighted,arabic-2005,CPU opt,2.6,0.007,0.0
+Metapath_weighted,arabic-2005,hybrid opt,316.3,0.825,98.6
+PPR_second,com-youtube,GPU,75.2,1.0,100.0
+PPR_second,com-youtube,CPU,36.0,0.479,0.0
+PPR_second,com-youtube,hybrid,95.7,1.273,70.1
+PPR_second,com-youtube,GPU opt,213.4,2.838,100.0
+PPR_second,com-youtube,CPU opt,37.8,0.503,0.0
+PPR_second,com-youtube,hybrid opt,200.1,2.661,83.6
+PPR_second,cit-Patents,GPU,625.4,1.0,100.0
+PPR_second,cit-Patents,CPU,249.7,0.399,0.0
+PPR_second,cit-Patents,hybrid,565.0,0.903,60.0
+PPR_second,cit-Patents,GPU opt,1304.6,2.086,100.0
+PPR_second,cit-Patents,CPU opt,484.3,0.774,0.0
+PPR_second,cit-Patents,hybrid opt,1601.3,2.56,76.6
+PPR_second,soc-LiveJournal1,GPU,366.6,1.0,100.0
+PPR_second,soc-LiveJournal1,CPU,134.1,0.366,0.0
+PPR_second,soc-LiveJournal1,hybrid,464.3,1.267,74.5
+PPR_second,soc-LiveJournal1,GPU opt,983.0,2.681,100.0
+PPR_second,soc-LiveJournal1,CPU opt,218.2,0.595,0.0
+PPR_second,soc-LiveJournal1,hybrid opt,1050.7,2.866,81.0
+PPR_second,com-orkut,GPU,403.5,1.0,100.0
+PPR_second,com-orkut,CPU,111.5,0.276,0.0
+PPR_second,com-orkut,hybrid,403.0,0.999,76.7
+PPR_second,com-orkut,GPU opt,842.8,2.089,100.0
+PPR_second,com-orkut,CPU opt,195.3,0.484,0.0
+PPR_second,com-orkut,hybrid opt,796.0,1.973,79.3
+PPR_second,eu-2015-host,GPU,24.6,1.0,100.0
+PPR_second,eu-2015-host,CPU,10.35,0.421,0.0
+PPR_second,eu-2015-host,hybrid,32.05,1.303,72.4
+PPR_second,eu-2015-host,GPU opt,51.55,2.096,100.0
+PPR_second,eu-2015-host,CPU opt,9.7,0.394,0.0
+PPR_second,eu-2015-host,hybrid opt,50.4,2.049,85.5
+PPR_second,arabic-2005,GPU,57.35,1.0,100.0
+PPR_second,arabic-2005,CPU,12.5,0.218,0.0
+PPR_second,arabic-2005,hybrid,61.85,1.078,89.7
+PPR_second,arabic-2005,GPU opt,101.2,1.765,100.0
+PPR_second,arabic-2005,CPU opt,12.45,0.217,0.0
+PPR_second,arabic-2005,hybrid opt,104.95,1.83,91.3

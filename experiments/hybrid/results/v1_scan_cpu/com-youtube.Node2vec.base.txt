@@ -1,0 +1,19 @@
+Vertex count:1134890 Expected edge count: 5975248
+Graph load (success): 1134890 verts, 5975248 edges 0.0253479 second(s)
+../../include/app.cuh:141 HOST: Node2vec
+../../include/app.cuh:141 HOST: Node2vec
+# walker=Node2vec graph: 1134890 vertices, 5975248 edges | depth=80 | gpu grid=288 x 512 cost_ratio=13.849 glazy=0 | cpu threads=20 W=64 pre=0 cratio=1.00 | guards=1 sort=1 shuffle=0
+gpu      rep=0  time=    92.5 ms  steps=90791200     981.5 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 981.5 + cpu 0.0 Msteps/s)
+gpu      rep=1  time=    91.5 ms  steps=90791200     992.4 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 992.4 + cpu 0.0 Msteps/s)
+gpu      rep=2  time=    93.0 ms  steps=90791200     975.8 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 975.8 + cpu 0.0 Msteps/s)
+[stats gpu ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.1350  P(common-neighbor)=0.0453  mean_edge_weight=3.0000
+cpu      rep=0  time=   364.1 ms  steps=90791200     249.4 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 249.4 Msteps/s)
+[work cpu ] per step: 1.04 trials, 1.02 connectivity lookups, 0.116 scans (1.0 edges each)
+cpu      rep=1  time=   362.5 ms  steps=90791200     250.5 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 250.5 Msteps/s)
+cpu      rep=2  time=   363.7 ms  steps=90791200     249.7 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 249.7 Msteps/s)
+[stats cpu ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.1347  P(common-neighbor)=0.0454  mean_edge_weight=3.0007
+[placement] walks/s: GPU alone 24.48 M, GPU+CPU 11.26 M -> hybrid
+hybrid   rep=0  time=    78.5 ms  steps=90791200    1156.0 Msteps/s  (gpu  83.1% of walkers, 2 launches; gpu 960.6 + cpu 195.4 Msteps/s)
+[hybrid] gpu done at 78.5 ms, cpu done at 64.6 ms
+hybrid   rep=1  time=    85.0 ms  steps=90791200    1067.7 Msteps/s  (gpu  83.1% of walkers, 2 launches; gpu 887.3 + cpu 180.5 Msteps/s)
+hybrid   rep=2  time=    85.7 ms  steps=90791200    1058.9 Msteps/s  (gpu  83.1% of walkers, 2 launches; gpu 879.9 + cpu 179.0 Msteps/s)

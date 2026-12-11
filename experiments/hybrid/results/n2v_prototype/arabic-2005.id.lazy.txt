@@ -1,0 +1,15 @@
+Vertex count:22743881 Expected edge count: 1107806146
+Graph load (success): 22743881 verts, 1107806146 edges 2.69805 second(s)
+# sorted adjacency lists in memory: 17552817 of 22743881 were out of order
+../../include/app.cuh:141 HOST: Node2vec
+# graph: 22743881 vertices, 1107806146 edges | d=80 p=2 q=0.5 | gpu grid=288 x 512, cost_ratio=4.509 glazy=1 | cpu threads=20 W=64 pre=1 sort=1 shuffle=0
+gpu      rep=0  time=  1344.5 ms  steps=1819510480    1353.3 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 1353.3 + cpu 0.0 Msteps/s)
+gpu      rep=1  time=  1335.6 ms  steps=1819510480    1362.3 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 1362.3 + cpu 0.0 Msteps/s)
+gpu      rep=2  time=  1340.3 ms  steps=1819510480    1357.5 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 1357.5 + cpu 0.0 Msteps/s)
+[stats gpu ] walkers=200000 avg_len=80.00 non_edges=0  P(return)=0.0257  P(common-neighbor)=0.3546  P(away)=0.6197
+hybrid   rep=0  time=  1146.2 ms  steps=1819510480    1587.4 Msteps/s  (gpu  81.1% of walkers, 9 launches; gpu 1287.7 + cpu 299.7 Msteps/s)
+         gpu done at 1146.2 ms, cpu done at 1129.8 ms
+hybrid   rep=1  time=  1139.4 ms  steps=1819510480    1596.9 Msteps/s  (gpu  81.2% of walkers, 9 launches; gpu 1295.9 + cpu 301.0 Msteps/s)
+         gpu done at 1139.4 ms, cpu done at 1125.1 ms
+hybrid   rep=2  time=  1143.4 ms  steps=1819510480    1591.3 Msteps/s  (gpu  81.1% of walkers, 9 launches; gpu 1290.7 + cpu 300.5 Msteps/s)
+         gpu done at 1143.4 ms, cpu done at 1129.0 ms

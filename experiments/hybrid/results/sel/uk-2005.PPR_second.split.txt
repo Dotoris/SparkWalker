@@ -1,0 +1,10 @@
+Vertex count:39454463 Expected edge count: 1566054250
+Graph load (success): 39454463 verts, 1566054250 edges 10.6474 second(s)
+../../include/app.cuh:303 HOST: PPR_second
+../../include/app.cuh:303 HOST: PPR_second
+# walker=PPR_second graph: 39454463 vertices, 1566054250 edges | depth=80 | gpu grid=288 x 512 cost_ratio=0.585 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=1 sort=1 shuffle=0
+[split] pilot on 4931804 walkers took 37728.3 ms: CPU 4.7, GPU 17.9, both 17.7 Msteps/s; GPU served 93% -> first launch 84% of the walkers
+[launch] 33145168 walkers until 4338.9 ms (cpu has 890508 walkers done)
+[launch] 5275214 walkers until 173491.0 ms (cpu has 1034061 walkers done)
+hybrid   rep=0  time=173491.0 ms  steps=3156357040      18.2 Msteps/s  (gpu  97.4% of walkers, 2 launches; gpu 17.7 + cpu 0.5 Msteps/s)
+[hybrid] gpu done at 173491.0 ms, cpu done at 5117.6 ms

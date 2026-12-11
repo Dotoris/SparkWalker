@@ -1,0 +1,8 @@
+Vertex count:3774768 Expected edge count: 33037894
+Graph load (success): 3774768 verts, 33037894 edges 0.0998442 second(s)
+# cit-Patents walker=Node2vec method=gpu-als | 3774768 vertices, 33037894 edges, max degree 793 | 3774768 walkers (every 1-th vertex), depth 80 | loaded+sorted in 0.1 s
+../../include/app.cuh:141 HOST: Node2vec
+RESULT dataset=cit-Patents walker=Node2vec method=gpu-als rep=0 walkers=3774768 steps=301981440 time_ms=1392.2 msteps=216.91 grid=96x512 scratch=0.02GB(cudaMalloc)
+RESULT dataset=cit-Patents walker=Node2vec method=gpu-als rep=1 walkers=3774768 steps=301981440 time_ms=1391.8 msteps=216.97 grid=96x512 scratch=0.02GB(cudaMalloc)
+RESULT dataset=cit-Patents walker=Node2vec method=gpu-als rep=2 walkers=3774768 steps=301981440 time_ms=1391.4 msteps=217.03 grid=96x512 scratch=0.02GB(cudaMalloc)
+[stats gpu-als  ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.0665  P(common-neighbor)=0.0426  mean_edge_weight=2.9993

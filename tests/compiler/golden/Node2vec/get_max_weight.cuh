@@ -4,7 +4,7 @@
 #include "generated/gpu_graph.cuh"
 
 __inline__ __device__ weight_t Deepwalk::get_max_weight(TaskType* task, int i) {
-    weight_t max_val = graph->adjwgt_MAX[task->current_vertex];
+    weight_t max_val = (graph->alias_tab != nullptr ? (weight_t)1 : graph->adjwgt_MAX[task->current_vertex]);
     return max_val;
 }
 
@@ -15,7 +15,7 @@ __inline__ __device__ weight_t Metapath::get_max_weight(TaskType* task, int i) {
 
 __inline__ __device__ weight_t Metapath_weighted::get_max_weight(TaskType* task, int i) {
     edge_t offset = task->current_vertex;
-    weight_t w = graph->adjwgt_MAX[offset];
+    weight_t w = (graph->alias_tab != nullptr ? (weight_t)1 : graph->adjwgt_MAX[offset]);
     weight_t max_val = w;
     return max_val;
 }
@@ -28,7 +28,7 @@ __inline__ __device__ weight_t Node2vec::get_max_weight(TaskType* task, int i) {
 }
 
 __inline__ __device__ weight_t Node2vec_weighted::get_max_weight(TaskType* task, int i) {
-    weight_t w = graph->adjwgt_MAX[task->current_vertex];
+    weight_t w = (graph->alias_tab != nullptr ? (weight_t)1 : graph->adjwgt_MAX[task->current_vertex]);
     weight_t max_val = w;
     max_val = max(max_val, w / p);
     max_val = max(max_val, w / q);
@@ -36,7 +36,7 @@ __inline__ __device__ weight_t Node2vec_weighted::get_max_weight(TaskType* task,
 }
 
 __inline__ __device__ weight_t PPR::get_max_weight(TaskType* task, int i) {
-    weight_t max_val = graph->adjwgt_MAX[task->current_vertex];
+    weight_t max_val = (graph->alias_tab != nullptr ? (weight_t)1 : graph->adjwgt_MAX[task->current_vertex]);
     return max_val;
 }
 

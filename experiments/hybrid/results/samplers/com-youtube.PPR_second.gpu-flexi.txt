@@ -1,0 +1,8 @@
+Vertex count:1134890 Expected edge count: 5975248
+Graph load (success): 1134890 verts, 5975248 edges 0.0202019 second(s)
+# com-youtube walker=PPR_second method=gpu-flexi | 1134890 vertices, 5975248 edges, max degree 28754 | 1134890 walkers (every 1-th vertex), depth 80 | loaded+sorted in 0.0 s
+../../include/app.cuh:303 HOST: PPR_second
+RESULT dataset=com-youtube walker=PPR_second method=gpu-flexi rep=0 walkers=1134890 steps=90791200 time_ms=379.2 msteps=239.43 cost_ratio=8.016484
+RESULT dataset=com-youtube walker=PPR_second method=gpu-flexi rep=1 walkers=1134890 steps=90791200 time_ms=384.6 msteps=236.07 cost_ratio=8.016484
+RESULT dataset=com-youtube walker=PPR_second method=gpu-flexi rep=2 walkers=1134890 steps=90791200 time_ms=385.2 msteps=235.72 cost_ratio=8.016484
+[stats gpu-flexi] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.1841  P(common-neighbor)=0.0776  mean_edge_weight=2.9997

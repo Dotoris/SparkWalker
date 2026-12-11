@@ -1,0 +1,23 @@
+Vertex count:39454463 Expected edge count: 1566054250
+Graph load (success): 39454463 verts, 1566054250 edges 10.818 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/uk-2005/uk-2005_label.bin
+# label index built in 3171.6 ms (1262.5 MB of offsets)
+../../include/app.cuh:229 HOST: Metapath
+../../include/app.cuh:229 HOST: Metapath
+# proposal index built in 22.4 ms (0.0 MB of prefix sums)
+# walker=Metapath graph: 39454463 vertices, 1566054250 edges | depth=5 | gpu grid=288 x 512 cost_ratio=13.354 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=0 sort=1 shuffle=0
+[sampler model] Metapath: methods uniform scan | test reads 1 (full) / 1 (after a static proposal), 0 lookups | scan by merge: no
+[sampler model]   uniform everywhere              181.8 M steps/s
+[sampler model]   scan up to degree 8             182.9 M steps/s
+[sampler model]   scan up to degree 64            158.7 M steps/s
+[sampler model] trials per step by degree class (1, 2-3, 4-7, ... 512+): 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+[sampler model] unit costs (thread-ns): uniform 121.5 per trial | scan 82.9 + 3.72 per edge
+[sampler model]   model's per-vertex choice       177.5 M steps/s
+[sampler model] choice by edges: 69% uniform, 0% ITS, 0% alias, 31% scan 
+[sampler model] a single-method policy measured faster; keeping it
+[sampler model] took 389.3 ms
+[split] pilot on 4931804 walkers took 36.2 ms: CPU 216.2, GPU 814.7, both 1014.2 Msteps/s; GPU served 89% -> first launch 80% of the walkers
+[launch] 31503970 walkers until 79.5 ms (cpu has 6359939 walkers done)
+[launch] 1320997 walkers until 84.5 ms (cpu has 6629425 walkers done)
+hybrid   rep=0  time=    84.5 ms  steps=142278776    1684.4 Msteps/s  (gpu  83.2% of walkers, 2 launches; gpu 1375.9 + cpu 308.4 Msteps/s)
+[hybrid] gpu done at 84.5 ms, cpu done at 82.4 ms

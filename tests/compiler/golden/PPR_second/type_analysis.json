@@ -42,6 +42,55 @@
         "return_expr": "(1.0 - alpha) / degree * max_degree"
       }
     ],
+    "device_fns": {
+      "accept_body": "{\n    if (task->prev_vertex == -1) {\n      return (__y <= (weight_t)((__k.c0)));\n    }\n    vtx_t next = walker->graph->adjncy[task->neighbor_offset + i];\n    vtx_t degree = task->degree;\n    vtx_t prev_degree = task->prev_degree;\n    vtx_t max_degree = max(degree, prev_degree);\n\n    if (next == task->prev_vertex) {\n      return (__y <= (weight_t)((__s.s0)));\n    } else { weight_t __lo = (__s.s1), __hi = __lo; { weight_t __w = (__s.s0); if (__w < __lo) __lo = __w; if (__w > __hi) __hi = __w; } if (__y <= __lo) return true; if (__y > __hi) return false; if (walker->graph->check_connect(task->prev_vertex, next)) {\n      return (__y <= (weight_t)((__s.s1)));\n    } else {\n      return (__y <= (weight_t)((__s.s0)));\n    } }\n  }",
+      "consts": [
+        {
+          "init": "(1.0 - walker->alpha)",
+          "type": "float"
+        },
+        {
+          "init": "(1.0 - walker->alpha)",
+          "type": "double"
+        }
+      ],
+      "decide_body": "{\n    if (task->prev_vertex == -1) {\n      return ((__y <= (weight_t)((__k.c0))) ? 1 : 0);\n    }\n    vtx_t next = walker->graph->adjncy[task->neighbor_offset + i];\n    vtx_t degree = task->degree;\n    vtx_t prev_degree = task->prev_degree;\n    vtx_t max_degree = max(degree, prev_degree);\n\n    if (next == task->prev_vertex) {\n      return ((__y <= (weight_t)((__s.s0))) ? 1 : 0);\n    } else { weight_t __lo = (__s.s1), __hi = __lo; { weight_t __w = (__s.s0); if (__w < __lo) __lo = __w; if (__w > __hi) __hi = __w; } if (__y <= __lo) return 1; if (__y > __hi) return 0; return -1; if (walker->graph->check_connect(task->prev_vertex, next)) {\n      return ((__y <= (weight_t)((__s.s1))) ? 1 : 0);\n    } else {\n      return ((__y <= (weight_t)((__s.s0))) ? 1 : 0);\n    } }\n  }",
+      "guards": 1,
+      "label_index": {
+        "field": "",
+        "inner_nonzero": false,
+        "key_body": "",
+        "ok": false,
+        "reason": "calls a graph method (needs the id-sorted layout)"
+      },
+      "members": [
+        "alpha",
+        "max_depth",
+        "graph"
+      ],
+      "ok": true,
+      "params": "PPRSecondTask * task, int i",
+      "reason": "",
+      "resolve_body": "{\n    if (task->prev_vertex == -1) {\n      return (__y <= (weight_t)((__k.c0)));\n    }\n    vtx_t next = walker->graph->adjncy[task->neighbor_offset + i];\n    vtx_t degree = task->degree;\n    vtx_t prev_degree = task->prev_degree;\n    vtx_t max_degree = max(degree, prev_degree);\n\n    if (next == task->prev_vertex) {\n      return (__y <= (weight_t)((__s.s0)));\n    } else { weight_t __lo = (__s.s1), __hi = __lo; { weight_t __w = (__s.s0); if (__w < __lo) __lo = __w; if (__w > __hi) __hi = __w; } if (__y <= __lo) return true; if (__y > __hi) return false; if (__cc) {\n      return (__y <= (weight_t)((__s.s1)));\n    } else {\n      return (__y <= (weight_t)((__s.s0)));\n    } }\n  }",
+      "return_type": "weight_t",
+      "scale": {
+        "field": "",
+        "ok": false,
+        "reason": "no per-edge floating-point factor"
+      },
+      "step_consts": [
+        {
+          "init": "((__k.c1 / ((int)(task->degree))) * ((int)(max(((int)(task->degree)), ((int)(task->prev_degree))))))",
+          "type": "float"
+        },
+        {
+          "init": "((((__k.c1 / ((int)(task->degree))) + (walker->alpha / ((int)(task->prev_degree))))) * ((int)(max(((int)(task->degree)), ((int)(task->prev_degree))))))",
+          "type": "float"
+        }
+      ],
+      "uses_check_connect": true,
+      "weight_body": "{\n    if (task->prev_vertex == -1) {\n      return (1.0 - walker->alpha);\n    }\n    vtx_t next = walker->graph->adjncy[task->neighbor_offset + i];\n    vtx_t degree = task->degree;\n    vtx_t prev_degree = task->prev_degree;\n    vtx_t max_degree = max(degree, prev_degree);\n\n    if (next == task->prev_vertex) {\n      return (1.0 - walker->alpha) / degree * max_degree;\n    } else if (walker->graph->check_connect(task->prev_vertex, next)) {\n      return ((1.0 - walker->alpha) / degree + walker->alpha / prev_degree) * max_degree;\n    } else {\n      return (1.0 - walker->alpha) / degree * max_degree;\n    }\n  }"
+    },
     "task_fields": [
       "degree",
       "neighbor_offset",

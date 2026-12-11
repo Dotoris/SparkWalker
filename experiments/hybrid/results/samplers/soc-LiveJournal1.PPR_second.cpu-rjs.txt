@@ -1,0 +1,8 @@
+Vertex count:4846609 Expected edge count: 85702474
+Graph load (success): 4846609 verts, 85702474 edges 0.238281 second(s)
+# soc-LiveJournal1 walker=PPR_second method=cpu-rjs | 4846609 vertices, 85702474 edges, max degree 20333 | 4846609 walkers (every 1-th vertex), depth 80 | loaded+sorted in 0.3 s
+../../include/app.cuh:303 HOST: PPR_second
+RESULT dataset=soc-LiveJournal1 walker=PPR_second method=cpu-rjs rep=0 walkers=4846609 steps=387728720 time_ms=3373.6 msteps=114.93 threads=20 trials_per_step=2.387
+RESULT dataset=soc-LiveJournal1 walker=PPR_second method=cpu-rjs rep=1 walkers=4846609 steps=387728720 time_ms=3372.0 msteps=114.99 threads=20 trials_per_step=2.386
+RESULT dataset=soc-LiveJournal1 walker=PPR_second method=cpu-rjs rep=2 walkers=4846609 steps=387728720 time_ms=3374.6 msteps=114.90 threads=20 trials_per_step=2.384
+[stats cpu-rjs  ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.0617  P(common-neighbor)=0.1991  mean_edge_weight=2.9994

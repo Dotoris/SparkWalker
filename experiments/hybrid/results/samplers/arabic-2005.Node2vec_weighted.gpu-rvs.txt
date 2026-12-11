@@ -1,0 +1,8 @@
+Vertex count:22743881 Expected edge count: 1107806146
+Graph load (success): 22743881 verts, 1107806146 edges 2.4828 second(s)
+# arabic-2005 walker=Node2vec_weighted method=gpu-rvs | 22743881 vertices, 1107806146 edges, max degree 575628 | 988865 walkers (every 23-th vertex), depth 80 | loaded+sorted in 3.3 s
+../../include/app.cuh:184 HOST: Node2vec_weighted
+RESULT dataset=arabic-2005 walker=Node2vec_weighted method=gpu-rvs rep=0 walkers=988865 steps=79109200 time_ms=7980.3 msteps=9.91
+RESULT dataset=arabic-2005 walker=Node2vec_weighted method=gpu-rvs rep=1 walkers=988865 steps=79109200 time_ms=7992.4 msteps=9.90
+RESULT dataset=arabic-2005 walker=Node2vec_weighted method=gpu-rvs rep=2 walkers=988865 steps=79109200 time_ms=8024.9 msteps=9.86
+[stats gpu-rvs  ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.0421  P(common-neighbor)=0.3676  mean_edge_weight=3.4311

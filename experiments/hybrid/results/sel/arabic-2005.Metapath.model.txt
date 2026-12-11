@@ -1,0 +1,28 @@
+Vertex count:22743881 Expected edge count: 1107806146
+Graph load (success): 22743881 verts, 1107806146 edges 3.33326 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/arabic-2005/arabic-2005_label.bin
+# label index built in 1916.9 ms (727.8 MB of offsets)
+../../include/app.cuh:229 HOST: Metapath
+../../include/app.cuh:229 HOST: Metapath
+# proposal index built in 12.7 ms (0.0 MB of prefix sums)
+# walker=Metapath graph: 22743881 vertices, 1107806146 edges | depth=5 | gpu grid=288 x 512 cost_ratio=13.278 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=0 sort=1 shuffle=0
+[sampler model] Metapath: methods uniform scan | test reads 1 (full) / 1 (after a static proposal), 0 lookups | scan by merge: no
+[sampler model]   uniform everywhere              191.0 M steps/s
+[sampler model]   scan up to degree 8             190.3 M steps/s
+[sampler model]   scan up to degree 64            182.9 M steps/s
+[sampler model] trials per step by degree class (1, 2-3, 4-7, ... 512+): 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+[sampler model] unit costs (thread-ns): uniform 113.7 per trial | scan 85.9 + 2.17 per edge
+[sampler model]   model's per-vertex choice       181.2 M steps/s
+[sampler model] choice by edges: 69% uniform, 0% ITS, 0% alias, 31% scan 
+[sampler model] a single-method policy measured faster; keeping it
+[sampler model] took 226.9 ms
+cpu      rep=0  time=   144.2 ms  steps=83347020     578.0 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 578.0 Msteps/s)
+[work cpu ] per step: 2.27 turns, 0.92 trials, 0.00 connectivity lookups, 0.079 scans (1.0 edges each, 0.000 after a spent trial budget)
+cpu      rep=1  time=   143.5 ms  steps=83352250     580.8 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 580.8 Msteps/s)
+[stats cpu ] avg_len=3.808 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.4223  mean_edge_weight=2.9999
+[split] pilot on 2842984 walkers took 22.9 ms: CPU 232.2, GPU 679.7, both 800.2 Msteps/s; GPU served 83% -> first launch 75% of the walkers
+[launch] 16963638 walkers until 41.0 ms (cpu has 4353260 walkers done)
+[launch] 1133669 walkers until 44.9 ms (cpu has 4646517 walkers done)
+hybrid   rep=0  time=    44.9 ms  steps=83348495    1857.1 Msteps/s  (gpu  79.6% of walkers, 2 launches; gpu 1474.3 + cpu 382.7 Msteps/s)
+[hybrid] gpu done at 44.9 ms, cpu done at 44.3 ms
+hybrid   rep=1  time=    50.6 ms  steps=83351045    1647.8 Msteps/s  (gpu  76.7% of walkers, 2 launches; gpu 1256.8 + cpu 391.0 Msteps/s)

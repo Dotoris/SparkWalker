@@ -54,6 +54,37 @@ JsonEmitter::~JsonEmitter() {
       j[cls]["branches"].push_back(branchJson);
     }
 
+    {
+      const auto &d = methodInfo.deviceFns;
+      j[cls]["device_fns"] = {
+        {"ok", d.ok}, {"reason", d.reason}, {"params", d.params},
+        {"weight_body", d.weightBody}, {"accept_body", d.acceptBody},
+        {"decide_body", d.decideBody}, {"resolve_body", d.resolveBody}, {"given_body", d.givenBody},
+        {"adjncy_loads", d.adjncyLoads}, {"nb_param", d.nbParam},
+        {"return_type", d.returnType}, {"guards", d.guards},
+        {"uses_check_connect", d.usesCheckConnect}, {"members", d.members},
+      };
+    }
+
+    {
+      const auto &d = methodInfo.deviceFns;
+      j[cls]["device_fns"]["label_index"] = {
+        {"ok", d.labelOk}, {"reason", d.labelReason}, {"field", d.labelField},
+        {"key_body", d.labelKeyBody}, {"inner_nonzero", d.labelInnerNonzero},
+      };
+      j[cls]["device_fns"]["scale"] = {
+        {"ok", d.scaleOk}, {"reason", d.scaleReason}, {"field", d.scaleField},
+      };
+    }
+
+    j[cls]["device_fns"]["consts"] = nlohmann::json::array();
+    for (const auto &c : methodInfo.deviceFns.consts)
+      j[cls]["device_fns"]["consts"].push_back({{"type", c.first}, {"init", c.second}});
+
+    j[cls]["device_fns"]["step_consts"] = nlohmann::json::array();
+    for (const auto &c : methodInfo.deviceFns.stepConsts)
+      j[cls]["device_fns"]["step_consts"].push_back({{"type", c.first}, {"init", c.second}});
+
     // Emit task_fields used in the entire get_weight method
     j[cls]["task_fields"] = std::vector<std::string>(
       methodInfo.taskFields.begin(),

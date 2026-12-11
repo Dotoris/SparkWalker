@@ -1,0 +1,26 @@
+Vertex count:3774768 Expected edge count: 33037894
+Graph load (success): 3774768 verts, 33037894 edges 0.100379 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/cit-Patents/cit-Patents_label.bin
+../../include/app.cuh:265 HOST: Metapath_weighted
+../../include/app.cuh:265 HOST: Metapath_weighted
+# walker=Metapath_weighted graph: 3774768 vertices, 33037894 edges | depth=5 | gpu grid=288 x 512 cost_ratio=7.755 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=0 sort=1 shuffle=0
+gpu      rep=0  time=    26.2 ms  steps=8918343     340.1 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 340.1 + cpu 0.0 Msteps/s)
+gpu      rep=1  time=    26.3 ms  steps=8920096     339.4 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 339.4 + cpu 0.0 Msteps/s)
+gpu      rep=2  time=    26.9 ms  steps=8921107     331.4 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 331.4 + cpu 0.0 Msteps/s)
+[stats gpu ] avg_len=1.805 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.0827  mean_edge_weight=3.2247
+cpu      rep=0  time=    53.7 ms  steps=8918585     166.0 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 166.0 Msteps/s)
+[work cpu ] per step: 3.52 turns, 0.81 trials, 0.00 connectivity lookups, 1.191 scans (12.1 edges each, 0.031 after a spent trial budget)
+cpu      rep=1  time=    53.9 ms  steps=8920180     165.4 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 165.4 Msteps/s)
+cpu      rep=2  time=    53.8 ms  steps=8919816     165.8 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 165.8 Msteps/s)
+[stats cpu ] avg_len=1.808 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.0829  mean_edge_weight=3.2251
+[launch] 1132430 walkers until 7.6 ms (cpu has 222534 walkers done)
+[launch] 2020434 walkers until 24.2 ms (cpu has 595230 walkers done)
+[launch] 24400 walkers until 25.9 ms (cpu has 597480 walkers done)
+hybrid   rep=0  time=    25.9 ms  steps=8918729     343.9 Msteps/s  (gpu  84.2% of walkers, 3 launches; gpu 276.1 + cpu 67.9 Msteps/s)
+[hybrid] gpu done at 25.9 ms, cpu done at 24.7 ms
+hybrid   rep=1  time=    26.1 ms  steps=8920360     341.1 Msteps/s  (gpu  83.5% of walkers, 3 launches; gpu 270.8 + cpu 70.4 Msteps/s)
+hybrid   rep=2  time=    25.8 ms  steps=8919824     345.7 Msteps/s  (gpu  83.7% of walkers, 3 launches; gpu 275.2 + cpu 70.5 Msteps/s)
+[placement] pilot on 471844 walkers took 8.7 ms: CPU 97.6, GPU 138.3, both 163.5 Msteps/s (gpu share 70%) -> hybrid
+auto     rep=0  time=    25.2 ms  steps=8920604     353.9 Msteps/s  (gpu  85.3% of walkers, 2 launches; gpu 289.5 + cpu 64.3 Msteps/s)
+auto     rep=1  time=    26.0 ms  steps=8923005     343.0 Msteps/s  (gpu  81.3% of walkers, 2 launches; gpu 262.0 + cpu 81.0 Msteps/s)
+auto     rep=2  time=    24.7 ms  steps=8921055     360.8 Msteps/s  (gpu  85.3% of walkers, 2 launches; gpu 295.3 + cpu 65.6 Msteps/s)

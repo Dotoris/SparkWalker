@@ -1,0 +1,20 @@
+Vertex count:22743881 Expected edge count: 1107806146
+Graph load (success): 22743881 verts, 1107806146 edges 3.44551 second(s)
+../../include/app.cuh:303 HOST: PPR_second
+../../include/app.cuh:303 HOST: PPR_second
+# walker=PPR_second graph: 22743881 vertices, 1107806146 edges | depth=80 | gpu grid=288 x 512 cost_ratio=0.901 glazy=0 | cpu threads=20 W=64 pre=0 cratio=1.00 | guards=1 sort=1 shuffle=0
+gpu      rep=0  time= 31638.4 ms  steps=1819510480      57.5 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 57.5 + cpu 0.0 Msteps/s)
+gpu      rep=1  time= 31689.5 ms  steps=1819510480      57.4 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 57.4 + cpu 0.0 Msteps/s)
+[stats gpu ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.0436  P(common-neighbor)=0.4839  mean_edge_weight=2.9986
+cpu      rep=0  time=143107.7 ms  steps=1819510480      12.7 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 12.7 Msteps/s)
+[work cpu ] per step: 121.26 turns, 43.34 trials, 43.34 connectivity lookups, 0.020 scans (1.9 edges each, 0.000 after a spent trial budget)
+cpu      rep=1  time=142624.8 ms  steps=1819510480      12.8 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 12.8 Msteps/s)
+[stats cpu ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.0437  P(common-neighbor)=0.4837  mean_edge_weight=2.9990
+[launch] 6823164 walkers until 9664.9 ms (cpu has 1739044 walkers done)
+[launch] 11299724 walkers until 23838.1 ms (cpu has 2285486 walkers done)
+[launch] 1859655 walkers until 26478.2 ms (cpu has 2341206 walkers done)
+[launch] 333236 walkers until 27673.9 ms (cpu has 2366488 walkers done)
+[launch] 59654 walkers until 28481.5 ms (cpu has 2368428 walkers done)
+hybrid   rep=0  time= 28481.5 ms  steps=1819510480      63.9 Msteps/s  (gpu  89.6% of walkers, 5 launches; gpu 57.2 + cpu 6.7 Msteps/s)
+[hybrid] gpu done at 28481.5 ms, cpu done at 27792.8 ms
+hybrid   rep=1  time= 28320.0 ms  steps=1819510480      64.2 Msteps/s  (gpu  89.6% of walkers, 5 launches; gpu 57.6 + cpu 6.7 Msteps/s)

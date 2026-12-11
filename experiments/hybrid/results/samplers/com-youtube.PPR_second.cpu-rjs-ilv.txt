@@ -1,0 +1,10 @@
+Vertex count:1134890 Expected edge count: 5975248
+Graph load (success): 1134890 verts, 5975248 edges 0.019634 second(s)
+../../include/app.cuh:303 HOST: PPR_second
+../../include/app.cuh:303 HOST: PPR_second
+# walker=PPR_second graph: 1134890 vertices, 5975248 edges | depth=80 | gpu grid=288 x 512 cost_ratio=7.948 glazy=1 | cpu threads=20 W=64 pre=1 cratio=0.00 | guards=1 sort=1 shuffle=0
+cpu      rep=0  time=  2087.3 ms  steps=90791200      43.5 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 43.5 Msteps/s)
+[work cpu ] per step: 66.21 turns, 31.74 trials, 30.71 connectivity lookups, 0.000 scans (13.7 edges each, 0.000 after a spent trial budget)
+cpu      rep=1  time=  2100.6 ms  steps=90791200      43.2 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 43.2 Msteps/s)
+cpu      rep=2  time=  2111.1 ms  steps=90791200      43.0 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 43.0 Msteps/s)
+[stats cpu ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.1843  P(common-neighbor)=0.0774  mean_edge_weight=3.0001

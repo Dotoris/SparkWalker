@@ -76,7 +76,8 @@ class CodeGenerator(PipelineStage):
             self.config.get_generated_path('fill_dummy'),
             self.config.get_generated_path('get_max_weight'),
             self.config.get_generated_path('get_sum_weight'),
-            self.config.get_generated_path('walker_traits')
+            self.config.get_generated_path('walker_traits'),
+            self.config.get_generated_path('device_fns')
         ]
     
     def _load_analysis_data(self) -> Tuple[Dict[str, Any], Dict[str, Any]]:
@@ -343,6 +344,8 @@ class CodeGenerator(PipelineStage):
                             initial_expr=initial_expr,
                             remaining_exprs=remaining_exprs,
                         )
+                        function_code = self._alias_aware_bound(function_code, content)
+                        self._rendered_bounds[("max", class_name)] = function_code
                         f.write(function_code + "\n\n")
                     except TemplateError as e:
                         raise PipelineError(f"Template rendering failed for {class_name}: {e}")
@@ -423,6 +426,7 @@ class CodeGenerator(PipelineStage):
                             needs_division=(num_terms > 1),
                             multiply_by_degree=(not uses_sum_field)
                         )
+                        self._rendered_bounds[("sum", class_name)] = function_code
                         f.write(function_code + "\n\n")
                     except TemplateError as e:
                         raise PipelineError(f"Template rendering failed for {class_name}: {e}")
@@ -841,6 +845,282 @@ class CodeGenerator(PipelineStage):
         except IOError as e:
             raise PipelineError(f"Failed to write walker traits file: {e}")
     
+    @staticmethod
+    def _free_twin(member_code: str, class_name: str, method: str,
+                   free_name: str, members: List[str]) -> Optional[str]:
+        """
+        Turn a rendered ``Class::get_{max,sum}_weight`` member definition into a
+        free function taking the walker explicitly, callable on host and device.
+
+        Returns None when a helper local shadows a data member, since the
+        textual member qualification below would then be wrong.
+        """
+        head = f"__inline__ __device__ weight_t {class_name}::{method}(TaskType* task, int i) {{"
+        if not member_code.startswith(head):
+            return None
+        body = member_code[len(head):]
+        declared = set(re.findall(r'^\s*[\w:]+(?:\s*\*)?\s+(\w+)\s*=', body, flags=re.M))
+        if declared & set(members):
+            return None
+        if members:
+            names = "|".join(re.escape(m) for m in sorted(members, key=len, reverse=True))
+            body = re.sub(rf'(?<![\w.>])({names})\b', r'walker->\1', body)
+        return (f"__host__ __device__ __forceinline__ weight_t {free_name}("
+                f"{class_name}* walker, {class_name}::TaskType* task, int i) {{" + body)
+
+    def _generate_device_fns(self, data: Dict[str, Any], llvm_data: Dict[str, Any]) -> None:
+        """
+        Generate device_fns.cuh: each walker's sampling functions as free
+        functions that compile for both the GPU and the CPU.
+
+          weight_of / max_weight_of / sum_weight_of   same values as the members
+          lazy_accept(walker, task, i, y)             the rejection test
+              ``y <= weight``, decided from bounds on the reachable return
+              values before any branch that needs a graph lookup.
+          lazy_decide(walker, task, i, y)             same, but returns -1
+              where that lookup would start (1 accept, 0 reject).
+          walker_consts(walker)                       subexpressions that only
+              depend on walker parameters (e.g. ``1.0 / q``), evaluated once;
+              lazy_accept / lazy_decide take the result as ``__k``.
+
+        Walkers the analyzer could not rewrite get no overloads here; the
+        generic templates in sampler.cuh then call get_weight().
+        """
+        output_file = self.config.get_generated_path('device_fns')
+        try:
+            with open(output_file, "w") as f:
+                f.write("// Auto-generated host+device sampling functions\n\n")
+                f.write("#include \"app.cuh\"\n#include \"generated/gpu_graph.cuh\"\n\n")
+                f.write("template <typename T>\nstruct DeviceFnTraits {\n"
+                        "    static constexpr bool HAS_DEVICE_FNS = false;\n"
+                        "    static constexpr bool HAS_BOUND_FNS = false;\n"
+                        "    static constexpr int LAZY_GUARDS = 0;\n"
+                        "    static constexpr bool USES_CHECK_CONNECT = false;\n"
+                        "    static constexpr bool USES_ADJWGT = false;\n"
+                        "    static constexpr bool USES_EDGE_LABEL = false;\n"
+                        "    static constexpr bool USES_ADJNCY = false;\n"
+                        "    static constexpr bool HAS_RESOLVE = false;\n"
+                        "    static constexpr bool DECIDE_READS_ADJNCY = false;\n"
+                        "    static constexpr bool HAS_ALIAS = false;\n"
+                        "    static constexpr bool HAS_LABEL_INDEX = false;\n"
+                        "    static constexpr bool LABEL_INNER_NONZERO = false;\n};\n\n")
+                f.write("// Which samplers can serve a walker's step and what each one reads,\n"
+                        "// derived from get_weight. A runtime turns this into a per-vertex choice.\n"
+                        "//   uniform: propose any neighbor, test the full weight\n"
+                        "//   ITS / alias: propose by the weight's static per-edge factor, test the rest\n"
+                        "//   scan: one pass over the list (inverse transform on computed weights)\n"
+                        "enum : unsigned { SM_UNIFORM = 1, SM_ITS = 2, SM_ALIAS = 4, SM_SCAN = 8 };\n"
+                        "template <typename W>\nstruct SamplerModel {\n"
+                        "    static constexpr unsigned METHODS = SM_SCAN;\n"
+                        "    static constexpr int READS_FULL = 1;\n"
+                        "    static constexpr int READS_REST = 1;\n"
+                        "    static constexpr int LOOKUPS = 0;\n"
+                        "    static constexpr bool SCAN_MERGE = false;\n"
+                        "    static constexpr bool REST_CONSTANT = false;\n};\n\n")
+                for class_name, content in self._iter_walker_classes(data):
+                    d = content.get("device_fns") or {}
+                    if not d.get("ok"):
+                        if d.get("reason"):
+                            f.write(f"// {class_name}: not generated ({d['reason']})\n\n")
+                        continue
+                    params = d["params"]
+                    names = ", ".join(p.split()[-1] for p in params.split(","))
+                    q = "__host__ __device__ __forceinline__"
+                    f.write(f"{q} {d['return_type']} weight_of({class_name}* walker, {params}) "
+                            f"{d['weight_body']}\n\n")
+                    # Run-constant subexpressions (they depend only on walker
+                    # parameters), computed once per kernel/thread.
+                    consts = d.get("consts", [])
+                    kt = f"{class_name}_consts"
+                    # grp / als: the graph is label-grouped / carries alias
+                    # tables (see _label_index_fns and "Alias proposal").
+                    f.write(f"struct {kt} {{\n" +
+                            "".join(f"    {c['type']} c{n};\n" for n, c in enumerate(consts)) +
+                            "    bool grp;\n    bool als;\n};\n")
+                    f.write(f"{q} {kt} walker_consts({class_name}* walker) {{\n    {kt} __k;\n" +
+                            "".join(f"    __k.c{n} = ({c['type']})({c['init']});\n"
+                                    for n, c in enumerate(consts)) +
+                            "    __k.grp = walker->graph->label_off != nullptr;\n"
+                            "    __k.als = walker->graph->alias_tab != nullptr;\n"
+                            "    return __k;\n}\n\n")
+                    # Per-step constants: subexpressions that depend on the task
+                    # but not on the neighbor, computed once per step.
+                    steps = d.get("step_consts", [])
+                    st = f"{class_name}_step"
+                    task_param = params.split(",")[0].strip()
+                    f.write(f"struct {st} {{\n" +
+                            "".join(f"    {c['type']} s{n};\n" for n, c in enumerate(steps)) +
+                            "};\n")
+                    f.write(f"{q} {st} step_consts({class_name}* walker, const {kt}& __k, {task_param}) {{\n"
+                            f"    {st} __s;\n" +
+                            "".join(f"    __s.s{n} = ({c['type']})({c['init']});\n"
+                                    for n, c in enumerate(steps)) +
+                            "    return __s;\n}\n\n")
+                    f.write(f"{q} bool lazy_accept({class_name}* walker, const {kt}& __k, const {st}& __s, {params}, "
+                            f"{d['return_type']} __y) {d['accept_body']}\n\n")
+                    f.write(f"// __nb: id of neighbor i, supplied by the caller (used instead of a load"
+                            f" when NB_PARAM).\n"
+                            f"{q} int lazy_decide({class_name}* walker, const {kt}& __k, const {st}& __s, {params}, "
+                            f"{d['return_type']} __y, vtx_t __nb) {d['decide_body']}\n\n")
+                    if d.get("resolve_body"):
+                        f.write(f"// lazy_accept for a caller that already knows __cc = "
+                                f"check_connect(prev_vertex, candidate).\n"
+                                f"{q} bool lazy_resolve({class_name}* walker, const {kt}& __k, const {st}& __s, {params}, "
+                                f"{d['return_type']} __y, vtx_t __nb, bool __cc) {d['resolve_body']}\n\n")
+                    if d.get("given_body"):
+                        f.write(f"// weight_of for a caller that already holds neighbor i's id and "
+                                f"__cc = check_connect(prev_vertex, id).\n"
+                                f"{q} {d['return_type']} weight_given({class_name}* walker, {params}, "
+                                f"vtx_t __nb, bool __cc) {d['given_body']}\n\n")
+                    li = d.get("label_index") or {}
+                    if li.get("ok"):
+                        f.write(self._label_index_fns(class_name, params, li, q))
+                    elif li.get("reason"):
+                        f.write(f"// {class_name}: no label index ({li['reason']})\n\n")
+                    sc = d.get("scale") or {}
+                    max_code = self._rendered_bounds.get(("max", class_name)) or ""
+                    has_alias = bool(sc.get("ok")) and "graph->alias_tab" in max_code
+                    if has_alias:
+                        pn = [p.split()[-1] for p in params.split(",")]
+                        host_field = "weight" if sc["field"] == "adjwgt" else sc["field"]
+                        f.write(f"// Static factor of the weight (what the alias tables are built over).\n"
+                                f"{q} weight_t scale_of({class_name}* walker, {params}) {{\n"
+                                f"    return walker->graph->{sc['field']}[{pn[0]}->neighbor_offset + {pn[1]}];\n}}\n\n"
+                                f"// Host: builds the alias tables this walker proposes from.\n"
+                                f"inline bool build_alias_for({class_name}*, graph* g) {{\n"
+                                f"    return g->build_alias(g->{host_field});\n}}\n\n")
+                    elif sc.get("reason") or sc.get("ok"):
+                        why = sc.get("reason") or "the weight bound does not use the factor's per-vertex maximum"
+                        f.write(f"// {class_name}: no alias proposal ({why})\n\n")
+                    twins = []
+                    for kind, method in (("max", "get_max_weight"), ("sum", "get_sum_weight")):
+                        code = self._rendered_bounds.get((kind, class_name))
+                        twin = self._free_twin(code, class_name, method, f"{kind}_weight_of",
+                                               d.get("members", [])) if code else None
+                        if twin:
+                            twins.append(twin)
+                    has_bounds = len(twins) == 2
+                    if has_bounds:
+                        f.write("\n\n".join(twins) + "\n\n")
+                    f.write(f"template <>\nstruct DeviceFnTraits<{class_name}> {{\n"
+                            f"    static constexpr bool HAS_DEVICE_FNS = true;\n"
+                            f"    static constexpr bool HAS_BOUND_FNS = {'true' if has_bounds else 'false'};\n"
+                            f"    static constexpr int LAZY_GUARDS = {int(d.get('guards', 0))};\n"
+                            f"    static constexpr bool USES_CHECK_CONNECT = "
+                            f"{'true' if d.get('uses_check_connect') else 'false'};\n"
+                            f"    static constexpr bool USES_ADJWGT = "
+                            f"{'true' if 'graph->adjwgt[' in d['weight_body'] else 'false'};\n"
+                            f"    static constexpr bool USES_EDGE_LABEL = "
+                            f"{'true' if 'graph->edge_label[' in d['weight_body'] else 'false'};\n"
+                            f"    static constexpr bool USES_ADJNCY = "
+                            f"{'true' if 'graph->adjncy[' in d['weight_body'] else 'false'};\n"
+                            f"    static constexpr bool HAS_RESOLVE = {'true' if d.get('resolve_body') else 'false'};\n"
+                            f"    static constexpr bool DECIDE_READS_ADJNCY = "
+                            f"{'true' if d.get('adjncy_loads', 0) and not d.get('nb_param') else 'false'};\n"
+                            f"    static constexpr bool HAS_ALIAS = {'true' if has_alias else 'false'};\n"
+                            f"    static constexpr bool HAS_LABEL_INDEX = "
+                            f"{'true' if li.get('ok') else 'false'};\n"
+                            f"    static constexpr bool LABEL_INNER_NONZERO = "
+                            f"{'true' if li.get('ok') and li.get('inner_nonzero') else 'false'};\n}};\n\n")
+                    # Sampler model. Per-edge arrays the weight reads: all of
+                    # them for a uniform proposal, all but the static factor
+                    # when the proposal already follows that factor.
+                    import re as _re
+                    arrays = set(_re.findall(r"graph->(\w+)\[", d["weight_body"]))
+                    arrays = {a for a in arrays if not a.endswith(("_MAX", "_MIN", "_SUM"))}
+                    sc_field = (d.get("scale") or {}).get("field") if has_alias else None
+                    rest = arrays - {sc_field}
+                    # With the label index the gate is settled by the range,
+                    # so the label array is not read either.
+                    if li.get("ok"):
+                        rest_idx = rest - {li.get("field")}
+                    else:
+                        rest_idx = rest
+                    lookups = 1 if d.get("uses_check_connect") else 0
+                    # Nothing walk-dependent is left when the weight reads no
+                    # other array, makes no lookup and has no task-dependent
+                    # terms: a proposal by the static factor is then exact.
+                    rest_const = (has_alias and not rest_idx and not lookups and
+                                  not d.get("step_consts") and
+                                  "task->prev" not in d["weight_body"])
+                    methods = ["SM_SCAN"]
+                    if has_bounds:
+                        methods.insert(0, "SM_UNIFORM")
+                    if has_alias:
+                        methods[1:1] = ["SM_ITS", "SM_ALIAS"]
+                    f.write(f"template <>\nstruct SamplerModel<{class_name}> {{\n"
+                            f"    static constexpr unsigned METHODS = {' | '.join(methods)};\n"
+                            f"    static constexpr int READS_FULL = {len(arrays)};"
+                            f"  // {', '.join(sorted(arrays)) or 'none'}\n"
+                            f"    static constexpr int READS_REST = {len(rest)};"
+                            f"  // {', '.join(sorted(rest)) or 'none'}\n"
+                            f"    static constexpr int LOOKUPS = {lookups};\n"
+                            f"    static constexpr bool SCAN_MERGE = "
+                            f"{'true' if d.get('given_body') else 'false'};\n"
+                            f"    static constexpr bool REST_CONSTANT = "
+                            f"{'true' if rest_const else 'false'};\n}};\n\n")
+            self.logger.info(f"Generated device functions: {output_file}")
+        except IOError as e:
+            raise PipelineError(f"Failed to write device_fns file: {e}")
+
+    @staticmethod
+    def _alias_aware_bound(code: str, content: dict) -> str:
+        """Makes a rendered get_max_weight() bound the dynamic factor only when
+        the graph carries alias tables: the static factor's per-vertex maximum
+        (``<field>_MAX[v]``) then reads as 1, like the factor itself does in
+        the weight functions. Returns the code unchanged if the walker has no
+        static factor or the bound does not go through ``<field>_MAX``."""
+        sc = (content.get("device_fns") or {}).get("scale") or {}
+        if not sc.get("ok"):
+            return code
+        pat = re.compile(r"graph->" + re.escape(sc["field"]) + r"_MAX\[[^\]]*\]")
+        return pat.sub(lambda m: f"(graph->alias_tab != nullptr ? (weight_t)1 : {m.group(0)})", code)
+
+    @staticmethod
+    def _label_index_fns(class_name: str, params: str, li: dict, q: str) -> str:
+        """Functions that let a kernel run on a label-grouped graph.
+
+        The analyzer found that get_weight() is zero unless one per-edge label
+        equals a value fixed for the step (``label_key_of``). When the graph
+        carries a label index (graph->label_off), ``task_begin`` and
+        ``task_advance`` point the task at that label's group instead of the
+        whole neighbor list, so samplers only ever see matching edges; the
+        weight functions above skip the label read in that case (``__grp``).
+        """
+        tt = f"{class_name}::TaskType"
+        plain_task = params.split(",")[0].split()[0] == "Task"
+        zero = ", ".join(["task"] + ["0"] * (len(params.split(",")) - 1))
+        out = (f"{q} int label_key_of({class_name}* walker, {params}) {li['key_body']}\n\n"
+               f"{q} void task_narrow({class_name}* walker, {tt}* task) {{\n"
+               f"    gpu_graph* __g = walker->graph;\n"
+               f"    const int __key = (int)label_key_of(walker, {zero});\n"
+               f"    if ((unsigned)__key >= (unsigned)__g->label_num) {{ task->degree = 0; return; }}\n"
+               f"    const edge_t* __o = __g->label_off + (size_t)task->current_vertex * "
+               f"__g->label_stride + __key;\n"
+               f"    task->neighbor_offset = __o[0];\n"
+               f"    task->degree = (vtx_t)(__o[1] - __o[0]);\n}}\n\n")
+        if plain_task:
+            # Task's own constructor/update would read xadj for a range that
+            # is replaced at once; set the fields directly instead.
+            begin = ("    task->walker_id = id;\n    task->prev_vertex = -1;\n"
+                     "    task->current_vertex = start;\n    task->length = 1;\n"
+                     "    task->neighbor_offset = 0;  // defined while label_key_of runs\n")
+            adv = ("    task->prev_vertex = task->current_vertex;\n"
+                   "    task->current_vertex = selected;\n    task->length++;\n")
+        else:
+            begin = f"    *task = {tt}(walker->graph, start, id);\n"
+            adv = "    task->update(walker->graph, selected);\n"
+        out += (f"{q} void task_begin({class_name}* walker, {tt}* task, vtx_t start, int id) {{\n"
+                f"    if (walker->graph->label_off == nullptr) {{ *task = {tt}(walker->graph, start, id); return; }}\n"
+                f"{begin}    task_narrow(walker, task);\n}}\n\n"
+                f"{q} void task_advance({class_name}* walker, {tt}* task, vtx_t selected) {{\n"
+                f"    if (walker->graph->label_off == nullptr) {{ task->update(walker->graph, selected); return; }}\n"
+                f"{adv}    task_narrow(walker, task);\n}}\n\n"
+                f"// Host: groups the graph by the label this walker tests.\n"
+                f"inline bool build_label_index_for({class_name}*, graph* g) {{\n"
+                f"    return g->build_label_index(g->{li['field']});\n}}\n\n")
+        return out
+
     def execute(self) -> None:
         """
         Execute code generation.
@@ -881,6 +1161,7 @@ class CodeGenerator(PipelineStage):
             _, all_class_names = self._extract_struct_fields(data)
 
             # Generate all output files
+            self._rendered_bounds = {}
             self.logger.info("Starting code generation for all output files")
             self._generate_graph(all_class_names)  # Generate graph first (needed by gpu_graph)
             self._generate_get_max_weight(data, headers, env)
@@ -888,6 +1169,7 @@ class CodeGenerator(PipelineStage):
             self._generate_fill_dummy(data, headers, env)
             self._generate_gpu_graph(data, env)
             self._generate_traits(llvm_data, data)
+            self._generate_device_fns(data, llvm_data)
             
             # Validate all outputs were created
             missing_outputs = []

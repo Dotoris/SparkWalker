@@ -1,0 +1,6 @@
+Vertex count:11264052 Expected edge count: 521886106
+Graph load (success): 11264052 verts, 521886106 edges 1.35433 second(s)
+# eu-2015-host walker=PPR_second method=gpu-als | 11264052 vertices, 521886106 edges, max degree 398605 | 938671 walkers (every 12-th vertex), depth 80 | loaded+sorted in 2.7 s
+../../include/app.cuh:303 HOST: PPR_second
+RESULT dataset=eu-2015-host walker=PPR_second method=gpu-als rep=0 walkers=938671 steps=75093680 time_ms=73340.3 msteps=1.02 grid=96x512 scratch=12.25GB(managed)
+[stats gpu-als  ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.0525  P(common-neighbor)=0.2246  mean_edge_weight=2.9999

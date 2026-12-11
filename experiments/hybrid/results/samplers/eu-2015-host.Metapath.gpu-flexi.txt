@@ -1,0 +1,9 @@
+Vertex count:11264052 Expected edge count: 521886106
+Graph load (success): 11264052 verts, 521886106 edges 1.27278 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/eu-2015-host/eu-2015-host_label.bin
+# eu-2015-host walker=Metapath method=gpu-flexi | 11264052 vertices, 521886106 edges, max degree 398605 | 938671 walkers (every 12-th vertex), depth 5 | loaded+sorted in 3.2 s
+../../include/app.cuh:229 HOST: Metapath
+RESULT dataset=eu-2015-host walker=Metapath method=gpu-flexi rep=0 walkers=938671 steps=2582307 time_ms=6.8 msteps=378.03 cost_ratio=7.023740
+RESULT dataset=eu-2015-host walker=Metapath method=gpu-flexi rep=1 walkers=938671 steps=2583021 time_ms=6.7 msteps=386.21 cost_ratio=7.023740
+RESULT dataset=eu-2015-host walker=Metapath method=gpu-flexi rep=2 walkers=938671 steps=2581809 time_ms=6.7 msteps=383.23 cost_ratio=7.023740
+[stats gpu-flexi] avg_len=3.442 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.1819  mean_edge_weight=2.9986

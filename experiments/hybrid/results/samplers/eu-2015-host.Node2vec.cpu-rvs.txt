@@ -1,0 +1,7 @@
+Vertex count:11264052 Expected edge count: 521886106
+Graph load (success): 11264052 verts, 521886106 edges 1.27992 second(s)
+# eu-2015-host walker=Node2vec method=cpu-rvs | 11264052 vertices, 521886106 edges, max degree 398605 | 938671 walkers (every 12-th vertex), depth 80 | loaded+sorted in 2.5 s
+../../include/app.cuh:141 HOST: Node2vec
+RESULT dataset=eu-2015-host walker=Node2vec method=cpu-rvs rep=0 walkers=938671 steps=75093680 time_ms=53935.9 msteps=1.39 threads=20
+RESULT dataset=eu-2015-host walker=Node2vec method=cpu-rvs rep=1 walkers=938671 steps=75093680 time_ms=53940.5 msteps=1.39 threads=20
+[stats cpu-rvs  ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.0274  P(common-neighbor)=0.1434  mean_edge_weight=3.0001

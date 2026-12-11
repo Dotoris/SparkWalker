@@ -1,0 +1,20 @@
+Vertex count:1134890 Expected edge count: 5975248
+Graph load (success): 1134890 verts, 5975248 edges 0.0225 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/com-youtube/com-youtube_label.bin
+../../include/app.cuh:229 HOST: Metapath
+../../include/app.cuh:229 HOST: Metapath
+# walker=Metapath graph: 1134890 vertices, 5975248 edges | depth=5 | gpu grid=288 x 512 cost_ratio=15.747 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=0 sort=1 shuffle=0
+gpu      rep=0  time=     2.8 ms  steps=1286806     460.6 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 460.6 + cpu 0.0 Msteps/s)
+gpu      rep=1  time=     2.8 ms  steps=1286552     464.6 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 464.6 + cpu 0.0 Msteps/s)
+gpu      rep=2  time=     2.8 ms  steps=1286294     464.2 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 464.2 + cpu 0.0 Msteps/s)
+[stats gpu ] avg_len=2.047 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.0728  mean_edge_weight=3.0026
+cpu      rep=0  time=    37.9 ms  steps=1288380      34.0 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 34.0 Msteps/s)
+[work cpu ] per step: 0.00 trials, 0.00 connectivity lookups, 1.777 scans (258.8 edges each)
+cpu      rep=1  time=    37.6 ms  steps=1287423      34.2 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 34.2 Msteps/s)
+cpu      rep=2  time=    37.5 ms  steps=1286753      34.3 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 34.3 Msteps/s)
+[stats cpu ] avg_len=2.043 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.0731  mean_edge_weight=3.0008
+[placement] walks/s: GPU alone 0.00 M, GPU+CPU 0.00 M -> GPU only
+hybrid   rep=0  time=     4.4 ms  steps=1285357     289.7 Msteps/s  (gpu 100.0% of walkers, 2 launches; gpu 289.7 + cpu 0.0 Msteps/s)
+[hybrid] gpu done at 4.4 ms, cpu done at 2.6 ms
+hybrid   rep=1  time=     4.0 ms  steps=1287646     322.7 Msteps/s  (gpu 100.0% of walkers, 2 launches; gpu 322.7 + cpu 0.0 Msteps/s)
+hybrid   rep=2  time=     4.0 ms  steps=1286226     323.7 Msteps/s  (gpu 100.0% of walkers, 2 launches; gpu 323.7 + cpu 0.0 Msteps/s)

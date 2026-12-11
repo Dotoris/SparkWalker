@@ -1,0 +1,9 @@
+Vertex count:3774768 Expected edge count: 33037894
+Graph load (success): 3774768 verts, 33037894 edges 0.102719 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/cit-Patents/cit-Patents_label.bin
+# cit-Patents walker=Metapath_weighted method=cpu-its | 3774768 vertices, 33037894 edges, max degree 793 | 3774768 walkers (every 1-th vertex), depth 5 | loaded+sorted in 0.2 s
+../../include/app.cuh:265 HOST: Metapath_weighted
+RESULT dataset=cit-Patents walker=Metapath_weighted method=cpu-its rep=0 walkers=3774768 steps=8920155 time_ms=115.4 msteps=77.27 threads=20
+RESULT dataset=cit-Patents walker=Metapath_weighted method=cpu-its rep=1 walkers=3774768 steps=8920089 time_ms=115.8 msteps=77.05 threads=20
+RESULT dataset=cit-Patents walker=Metapath_weighted method=cpu-its rep=2 walkers=3774768 steps=8917118 time_ms=115.3 msteps=77.31 threads=20
+[stats cpu-its  ] avg_len=1.806 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.0837  mean_edge_weight=3.2239

@@ -48,6 +48,18 @@ DECLARE_bool(syn);
 DECLARE_int32(block_multi);
 
 // Profiling function for kernels
+// Set once the host graph has been grouped by edge label.
+static bool g_label_grouped = false;
+
+// The rejection kernels first scan for a non-zero weight when a walker may
+// return 0 for every neighbor. On a label-grouped graph the task only covers
+// matching edges, so that scan is skipped if a match never weighs 0.
+template <typename walker_t>
+static bool zero_scan_needed() {
+  return WalkerTraits<walker_t>::POSSIBLE_ZERO &&
+         !(g_label_grouped && DeviceFnTraits<walker_t>::LABEL_INNER_NONZERO);
+}
+
 template <typename walker_t, typename TaskType = typename walker_t::TaskType>
 weight_t profile_kernels(walker_t* walker_ptr) {
 
@@ -85,11 +97,15 @@ weight_t profile_kernels(walker_t* walker_ptr) {
   CUDA_RT_CALL(cudaEventElapsedTime(&reservior_total_time, start, stop));
 
   CUDA_RT_CALL(cudaEventRecord(start));
-  walker_scattered_thread_profile<walker_t,
-    WalkerTraits<walker_t>::UPDATE_FLAG,
-    WalkerTraits<walker_t>::POSSIBLE_ZERO>
-    <<<profile_block, BLOCK_SIZE, 0>>>
-  (walker_ptr, reject_total_edges);
+  if (zero_scan_needed<walker_t>()) {
+    walker_scattered_thread_profile<walker_t, WalkerTraits<walker_t>::UPDATE_FLAG, true>
+      <<<profile_block, BLOCK_SIZE, 0>>>
+      (walker_ptr, reject_total_edges);
+  } else {
+    walker_scattered_thread_profile<walker_t, WalkerTraits<walker_t>::UPDATE_FLAG, false>
+      <<<profile_block, BLOCK_SIZE, 0>>>
+      (walker_ptr, reject_total_edges);
+  }
   CUDA_RT_CALL(cudaEventRecord(stop));
   CUDA_RT_CALL(cudaEventSynchronize(stop));
   CUDA_RT_CALL(cudaEventElapsedTime(&reject_total_time, start, stop));
@@ -110,6 +126,40 @@ weight_t profile_kernels(walker_t* walker_ptr) {
 }
 
 // Helper function to profile the current walker type
+bool build_label_index_current(graph* ginst) {
+  if (FLAGS_Deepwalk) g_label_grouped = build_label_index_for((Deepwalk*)nullptr, ginst);
+  else if (FLAGS_PPR) g_label_grouped = build_label_index_for((PPR*)nullptr, ginst);
+  else if (FLAGS_Node2vec) g_label_grouped = build_label_index_for((Node2vec*)nullptr, ginst);
+  else if (FLAGS_Node2vec_weighted) g_label_grouped = build_label_index_for((Node2vec_weighted*)nullptr, ginst);
+  else if (FLAGS_Metapath) g_label_grouped = build_label_index_for((Metapath*)nullptr, ginst);
+  else if (FLAGS_Metapath_weighted) g_label_grouped = build_label_index_for((Metapath_weighted*)nullptr, ginst);
+  else if (FLAGS_PPR_second) g_label_grouped = build_label_index_for((PPR_second*)nullptr, ginst);
+  return g_label_grouped;
+}
+
+// Alias proposals need the generated rejection test (it returns only the
+// state-dependent factor on such a graph) and a walker that may use rejection.
+template <typename walker_t>
+static bool build_alias_checked(graph* ginst) {
+#ifdef FLEXI_NO_LAZY_ACCEPT
+  return false;
+#else
+  if (WalkerTraits<walker_t>::ERVS_ONLY || !DeviceFnTraits<walker_t>::HAS_ALIAS) return false;
+  return build_alias_for((walker_t*)nullptr, ginst);
+#endif
+}
+
+bool build_alias_current(graph* ginst) {
+  if (FLAGS_Deepwalk) return build_alias_checked<Deepwalk>(ginst);
+  if (FLAGS_PPR) return build_alias_checked<PPR>(ginst);
+  if (FLAGS_Node2vec) return build_alias_checked<Node2vec>(ginst);
+  if (FLAGS_Node2vec_weighted) return build_alias_checked<Node2vec_weighted>(ginst);
+  if (FLAGS_Metapath) return build_alias_checked<Metapath>(ginst);
+  if (FLAGS_Metapath_weighted) return build_alias_checked<Metapath_weighted>(ginst);
+  if (FLAGS_PPR_second) return build_alias_checked<PPR_second>(ginst);
+  return false;
+}
+
 weight_t profile_current_walker(gpu_graph* graph_ptr, int max_depth,
                                 int* schema, int schema_len) {
   weight_t ratio = 0;
@@ -183,12 +233,17 @@ double timing(walker_t* walker_ptr, vtx_t* start_points_ptr,
     (walker_ptr, start_points_ptr, start_pointer, result_pool_ptr,
       num_walkers, global_chunk_idx);
   } else {
-    walker_select_algo<walker_t,
-    WalkerTraits<walker_t>::UPDATE_FLAG,
-    WalkerTraits<walker_t>::POSSIBLE_ZERO>
-    <<<block_num, BLOCK_SIZE, BLOCK_SIZE/WARP_SIZE*sizeof(int)>>>
-    (walker_ptr, start_points_ptr, start_pointer, result_pool_ptr,
+    if (zero_scan_needed<walker_t>()) {
+      walker_select_algo<walker_t, WalkerTraits<walker_t>::UPDATE_FLAG, true>
+        <<<block_num, BLOCK_SIZE, BLOCK_SIZE/WARP_SIZE*sizeof(int)>>>
+        (walker_ptr, start_points_ptr, start_pointer, result_pool_ptr,
       num_walkers, global_chunk_idx, select_algo_cost_ratio);
+    } else {
+      walker_select_algo<walker_t, WalkerTraits<walker_t>::UPDATE_FLAG, false>
+        <<<block_num, BLOCK_SIZE, BLOCK_SIZE/WARP_SIZE*sizeof(int)>>>
+        (walker_ptr, start_points_ptr, start_pointer, result_pool_ptr,
+      num_walkers, global_chunk_idx, select_algo_cost_ratio);
+    }
   }
   CUDA_RT_CALL(cudaDeviceSynchronize());
   total_time = wtime() - start_time;
@@ -242,12 +297,17 @@ double timing_batch_async(walker_t* walker_ptr, vtx_t* start_points,
       (walker_ptr, start_points_ptr, start_pointer, result_pool_ptr,
         batch_num1, global_chunk_idx);
     } else {
-      walker_select_algo<walker_t,
-        WalkerTraits<walker_t>::UPDATE_FLAG,
-        WalkerTraits<walker_t>::POSSIBLE_ZERO>
-        <<<block_num, BLOCK_SIZE, BLOCK_SIZE/WARP_SIZE*sizeof(int), streams[0]>>>
-        (walker_ptr, start_points_ptr, start_pointer, result_pool_ptr,
+      if (zero_scan_needed<walker_t>()) {
+        walker_select_algo<walker_t, WalkerTraits<walker_t>::UPDATE_FLAG, true>
+          <<<block_num, BLOCK_SIZE, BLOCK_SIZE/WARP_SIZE*sizeof(int), streams[0]>>>
+          (walker_ptr, start_points_ptr, start_pointer, result_pool_ptr,
           batch_num1, global_chunk_idx, select_algo_cost_ratio);
+      } else {
+        walker_select_algo<walker_t, WalkerTraits<walker_t>::UPDATE_FLAG, false>
+          <<<block_num, BLOCK_SIZE, BLOCK_SIZE/WARP_SIZE*sizeof(int), streams[0]>>>
+          (walker_ptr, start_points_ptr, start_pointer, result_pool_ptr,
+          batch_num1, global_chunk_idx, select_algo_cost_ratio);
+      }
     }
 
     CUDA_RT_CALL(cudaMemcpyAsync(result_pool + (u64)i * max_depth,
@@ -276,12 +336,17 @@ double timing_batch_async(walker_t* walker_ptr, vtx_t* start_points,
           (walker_ptr, b_start_points_ptr, start_pointer + 1, b_result_pool_ptr,
             batch_num2, global_chunk_idx + 1);
       } else {
-        walker_select_algo<walker_t,
-          WalkerTraits<walker_t>::UPDATE_FLAG,
-          WalkerTraits<walker_t>::POSSIBLE_ZERO>
-          <<<block_num, BLOCK_SIZE, BLOCK_SIZE/WARP_SIZE*sizeof(int), streams[1]>>>
-          (walker_ptr, b_start_points_ptr, start_pointer + 1, b_result_pool_ptr,
+        if (zero_scan_needed<walker_t>()) {
+          walker_select_algo<walker_t, WalkerTraits<walker_t>::UPDATE_FLAG, true>
+            <<<block_num, BLOCK_SIZE, BLOCK_SIZE/WARP_SIZE*sizeof(int), streams[1]>>>
+            (walker_ptr, b_start_points_ptr, start_pointer + 1, b_result_pool_ptr,
             batch_num2, global_chunk_idx + 1, select_algo_cost_ratio);
+        } else {
+          walker_select_algo<walker_t, WalkerTraits<walker_t>::UPDATE_FLAG, false>
+            <<<block_num, BLOCK_SIZE, BLOCK_SIZE/WARP_SIZE*sizeof(int), streams[1]>>>
+            (walker_ptr, b_start_points_ptr, start_pointer + 1, b_result_pool_ptr,
+            batch_num2, global_chunk_idx + 1, select_algo_cost_ratio);
+        }
       }
       CUDA_RT_CALL(cudaMemcpyAsync(result_pool + (u64)j * max_depth,
                                    b_result_pool_ptr,
@@ -344,12 +409,17 @@ double timing_batch_sync(walker_t* walker_ptr, vtx_t* start_points,
         (walker_ptr, start_points_ptr, start_pointer, result_pool_ptr,
           batch_num, global_chunk_idx);
     } else {
-      walker_select_algo<walker_t,
-        WalkerTraits<walker_t>::UPDATE_FLAG,
-        WalkerTraits<walker_t>::POSSIBLE_ZERO>
-        <<<block_num, BLOCK_SIZE, BLOCK_SIZE/WARP_SIZE*sizeof(int)>>>
-        (walker_ptr, start_points_ptr, start_pointer, result_pool_ptr,
+      if (zero_scan_needed<walker_t>()) {
+        walker_select_algo<walker_t, WalkerTraits<walker_t>::UPDATE_FLAG, true>
+          <<<block_num, BLOCK_SIZE, BLOCK_SIZE/WARP_SIZE*sizeof(int)>>>
+          (walker_ptr, start_points_ptr, start_pointer, result_pool_ptr,
           batch_num, global_chunk_idx, select_algo_cost_ratio);
+      } else {
+        walker_select_algo<walker_t, WalkerTraits<walker_t>::UPDATE_FLAG, false>
+          <<<block_num, BLOCK_SIZE, BLOCK_SIZE/WARP_SIZE*sizeof(int)>>>
+          (walker_ptr, start_points_ptr, start_pointer, result_pool_ptr,
+          batch_num, global_chunk_idx, select_algo_cost_ratio);
+      }
     }
 
     CUDA_RT_CALL(cudaDeviceSynchronize());

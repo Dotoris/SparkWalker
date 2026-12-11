@@ -38,6 +38,28 @@ using vtx_t = int;
 using edge_t = unsigned int;
 using weight_t = float;
 
+// One slot of an alias table (see docs/WALKER_API.md, "Alias proposal"):
+// slot j of a range stands for neighbor j with probability `prob`, otherwise
+// for neighbor `alias` (both relative to the start of the range).
+// Connectivity table (see docs/WALKER_API.md, "Connectivity table"): the
+// neighbors of every vertex hashed into buckets of 16 ids (one cache line).
+// Vertex v owns buckets [conn_first(xadj[v], v), conn_first(xadj[v+1], v+1)),
+// which follows from its CSR offsets alone, so a lookup needs no extra index.
+// That is one bucket per vertex plus one per 8 edges: load factor at most 1/2.
+#define CONN_BUCKET 16
+#define CONN_EMPTY (-1)
+inline __host__ __device__ size_t conn_first(edge_t offset, vtx_t v) {
+  return (size_t)(offset >> 3) + (size_t)v;
+}
+inline __host__ __device__ unsigned conn_slot(vtx_t id, unsigned buckets) {
+  return (unsigned)(((unsigned long long)((unsigned)id * 2654435761u) * buckets) >> 32);
+}
+
+struct AliasEntry {
+  float prob;
+  unsigned int alias;
+};
+
 #define TID (threadIdx.x + blockIdx.x * blockDim.x)
 #define LTID (threadIdx.x)
 #define BID (blockIdx.x)

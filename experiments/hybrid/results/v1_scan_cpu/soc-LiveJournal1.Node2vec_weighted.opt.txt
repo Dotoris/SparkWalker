@@ -1,0 +1,18 @@
+Vertex count:4846609 Expected edge count: 85702474
+Graph load (success): 4846609 verts, 85702474 edges 0.215127 second(s)
+../../include/app.cuh:184 HOST: Node2vec_weighted
+../../include/app.cuh:184 HOST: Node2vec_weighted
+# walker=Node2vec_weighted graph: 4846609 vertices, 85702474 edges | depth=80 | gpu grid=288 x 512 cost_ratio=5.336 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=1 sort=1 shuffle=0
+gpu      rep=0  time=  1126.5 ms  steps=387728720     344.2 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 344.2 + cpu 0.0 Msteps/s)
+gpu      rep=1  time=  1125.1 ms  steps=387728720     344.6 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 344.6 + cpu 0.0 Msteps/s)
+gpu      rep=2  time=  1125.3 ms  steps=387728720     344.5 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 344.5 + cpu 0.0 Msteps/s)
+[stats gpu ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.0375  P(common-neighbor)=0.1154  mean_edge_weight=3.4282
+cpu      rep=0  time=  1900.6 ms  steps=387728720     204.0 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 204.0 Msteps/s)
+[work cpu ] per step: 1.84 trials, 0.53 connectivity lookups, 0.030 scans (1.4 edges each)
+cpu      rep=1  time=  1898.0 ms  steps=387728720     204.3 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 204.3 Msteps/s)
+cpu      rep=2  time=  1900.0 ms  steps=387728720     204.1 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 204.1 Msteps/s)
+[stats cpu ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.0376  P(common-neighbor)=0.1148  mean_edge_weight=3.4282
+hybrid   rep=0  time=  1071.3 ms  steps=387728720     361.9 Msteps/s  (gpu  70.6% of walkers, 3 launches; gpu 255.4 + cpu 106.5 Msteps/s)
+[hybrid] gpu done at 1071.3 ms, cpu done at 952.9 ms
+hybrid   rep=1  time=  1006.3 ms  steps=387728720     385.3 Msteps/s  (gpu  73.0% of walkers, 3 launches; gpu 281.2 + cpu 104.1 Msteps/s)
+hybrid   rep=2  time=  1007.1 ms  steps=387728720     385.0 Msteps/s  (gpu  72.9% of walkers, 3 launches; gpu 280.8 + cpu 104.2 Msteps/s)

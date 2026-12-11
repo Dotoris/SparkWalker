@@ -1,0 +1,56 @@
+<svg viewBox="0 0 1000 340" width="1000" height="340" role="img" aria-label="Geometric-mean speedup over FlexiWalker as optimizations are added" xmlns="http://www.w3.org/2000/svg"><style>.grid{stroke:#e6e8eb;stroke-width:1}.base{stroke:#9aa0a6;stroke-width:1}text{font-family:Inter,Helvetica,Arial,sans-serif;fill:#666666;font-size:11px}.val{fill:#191919;font-size:11px}.cat,.ttl{fill:#191919;font-size:12px;font-weight:600}.s0{fill:#8b9199}.s1{fill:#257de0}.s2{fill:#f47230}.s3{fill:#00b894}.s4{fill:#f2a600}.s5{fill:#ee7fac}</style>
+<line class="grid" x1="44" x2="990" y1="306.0" y2="306.0"/>
+<text class="tick" x="38" y="309.5" text-anchor="end">0x</text>
+<line class="grid" x1="44" x2="990" y1="210.0" y2="210.0"/>
+<text class="tick" x="38" y="213.5" text-anchor="end">1x</text>
+<line class="grid" x1="44" x2="990" y1="114.0" y2="114.0"/>
+<text class="tick" x="38" y="117.5" text-anchor="end">2x</text>
+<line class="grid" x1="44" x2="990" y1="18.0" y2="18.0"/>
+<text class="tick" x="38" y="21.5" text-anchor="end">3x</text>
+<line class="base" x1="44" x2="990" y1="306" y2="306"/>
+<path class="s0" d="M81.6,306.0V213.0Q81.6,210.0 84.6,210.0H105.6Q108.6,210.0 108.6,213.0V306.0Z"><title>Node2vec, FlexiWalker: 1.00x</title></path>
+<text class="val" x="95.1" y="205.0" text-anchor="middle">1.00</text>
+<path class="s1" d="M110.6,306.0V183.3Q110.6,180.3 113.6,180.3H134.6Q137.6,180.3 137.6,183.3V306.0Z"><title>Node2vec, Ours (+Lazy Accept, Constant): 1.31x</title></path>
+<text class="val" x="124.1" y="175.3" text-anchor="middle">1.31</text>
+<path class="s2" d="M139.6,306.0V183.3Q139.6,180.3 142.6,180.3H163.6Q166.6,180.3 166.6,183.3V306.0Z"><title>Node2vec, Ours (+Alias Proposal): 1.31x</title></path>
+<text class="val" x="153.1" y="175.3" text-anchor="middle">1.31</text>
+<path class="s3" d="M168.6,306.0V151.1Q168.6,148.1 171.6,148.1H192.6Q195.6,148.1 195.6,151.1V306.0Z"><title>Node2vec, Ours (+Hybrid Execution): 1.65x</title></path>
+<text class="val" x="182.1" y="143.1" text-anchor="middle">1.65</text>
+<text class="cat" x="138.6" y="326" text-anchor="middle">Node2vec</text>
+<path class="s0" d="M270.8,306.0V213.0Q270.8,210.0 273.8,210.0H294.8Q297.8,210.0 297.8,213.0V306.0Z"><title>Node2vec_weighted, FlexiWalker: 1.00x</title></path>
+<text class="val" x="284.3" y="205.0" text-anchor="middle">1.00</text>
+<path class="s1" d="M299.8,306.0V191.8Q299.8,188.8 302.8,188.8H323.8Q326.8,188.8 326.8,191.8V306.0Z"><title>Node2vec_weighted, Ours (+Lazy Accept, Constant): 1.22x</title></path>
+<text class="val" x="313.3" y="183.8" text-anchor="middle">1.22</text>
+<path class="s2" d="M328.8,306.0V132.0Q328.8,129.0 331.8,129.0H352.8Q355.8,129.0 355.8,132.0V306.0Z"><title>Node2vec_weighted, Ours (+Alias Proposal): 1.84x</title></path>
+<text class="val" x="342.3" y="124.0" text-anchor="middle">1.84</text>
+<path class="s3" d="M357.8,306.0V104.6Q357.8,101.6 360.8,101.6H381.8Q384.8,101.6 384.8,104.6V306.0Z"><title>Node2vec_weighted, Ours (+Hybrid Execution): 2.13x</title></path>
+<text class="val" x="371.3" y="96.6" text-anchor="middle">2.13</text>
+<text class="cat" x="327.8" y="326" text-anchor="middle">Node2vec_weighted</text>
+<path class="s0" d="M460.0,306.0V213.0Q460.0,210.0 463.0,210.0H484.0Q487.0,210.0 487.0,213.0V306.0Z"><title>Metapath, FlexiWalker: 1.00x</title></path>
+<text class="val" x="473.5" y="205.0" text-anchor="middle">1.00</text>
+<path class="s1" d="M489.0,306.0V216.4Q489.0,213.4 492.0,213.4H513.0Q516.0,213.4 516.0,216.4V306.0Z"><title>Metapath, Ours (+Lazy Accept, Constant): 0.96x</title></path>
+<text class="val" x="502.5" y="208.4" text-anchor="middle">0.96</text>
+<path class="s2" d="M518.0,306.0V216.4Q518.0,213.4 521.0,213.4H542.0Q545.0,213.4 545.0,216.4V306.0Z"><title>Metapath, Ours (+Alias Proposal): 0.96x</title></path>
+<text class="val" x="531.5" y="208.4" text-anchor="middle">0.96</text>
+<path class="s3" d="M547.0,306.0V220.1Q547.0,217.1 550.0,217.1H571.0Q574.0,217.1 574.0,220.1V306.0Z"><title>Metapath, Ours (+Hybrid Execution): 0.93x</title></path>
+<text class="val" x="560.5" y="212.1" text-anchor="middle">0.93</text>
+<text class="cat" x="517.0" y="326" text-anchor="middle">Metapath</text>
+<path class="s0" d="M649.2,306.0V213.0Q649.2,210.0 652.2,210.0H673.2Q676.2,210.0 676.2,213.0V306.0Z"><title>Metapath_weighted, FlexiWalker: 1.00x</title></path>
+<text class="val" x="662.7" y="205.0" text-anchor="middle">1.00</text>
+<path class="s1" d="M678.2,306.0V212.9Q678.2,209.9 681.2,209.9H702.2Q705.2,209.9 705.2,212.9V306.0Z"><title>Metapath_weighted, Ours (+Lazy Accept, Constant): 1.00x</title></path>
+<text class="val" x="691.7" y="204.9" text-anchor="middle">1.00</text>
+<path class="s2" d="M707.2,306.0V203.6Q707.2,200.6 710.2,200.6H731.2Q734.2,200.6 734.2,203.6V306.0Z"><title>Metapath_weighted, Ours (+Alias Proposal): 1.10x</title></path>
+<text class="val" x="720.7" y="195.6" text-anchor="middle">1.10</text>
+<path class="s3" d="M736.2,306.0V200.1Q736.2,197.1 739.2,197.1H760.2Q763.2,197.1 763.2,200.1V306.0Z"><title>Metapath_weighted, Ours (+Hybrid Execution): 1.13x</title></path>
+<text class="val" x="749.7" y="192.1" text-anchor="middle">1.13</text>
+<text class="cat" x="706.2" y="326" text-anchor="middle">Metapath_weighted</text>
+<path class="s0" d="M838.4,306.0V213.0Q838.4,210.0 841.4,210.0H862.4Q865.4,210.0 865.4,213.0V306.0Z"><title>PPR_second, FlexiWalker: 1.00x</title></path>
+<text class="val" x="851.9" y="205.0" text-anchor="middle">1.00</text>
+<path class="s1" d="M867.4,306.0V87.2Q867.4,84.2 870.4,84.2H891.4Q894.4,84.2 894.4,87.2V306.0Z"><title>PPR_second, Ours (+Lazy Accept, Constant): 2.31x</title></path>
+<text class="val" x="880.9" y="79.2" text-anchor="middle">2.31</text>
+<path class="s2" d="M896.4,306.0V87.2Q896.4,84.2 899.4,84.2H920.4Q923.4,84.2 923.4,87.2V306.0Z"><title>PPR_second, Ours (+Alias Proposal): 2.31x</title></path>
+<text class="val" x="909.9" y="79.2" text-anchor="middle">2.31</text>
+<path class="s3" d="M925.4,306.0V62.0Q925.4,59.0 928.4,59.0H949.4Q952.4,59.0 952.4,62.0V306.0Z"><title>PPR_second, Ours (+Hybrid Execution): 2.57x</title></path>
+<text class="val" x="938.9" y="54.0" text-anchor="middle">2.57</text>
+<text class="cat" x="895.4" y="326" text-anchor="middle">PPR_second</text>
+</svg>

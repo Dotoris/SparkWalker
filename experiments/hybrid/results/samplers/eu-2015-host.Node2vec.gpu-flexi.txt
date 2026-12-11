@@ -1,0 +1,8 @@
+Vertex count:11264052 Expected edge count: 521886106
+Graph load (success): 11264052 verts, 521886106 edges 1.47009 second(s)
+# eu-2015-host walker=Node2vec method=gpu-flexi | 11264052 vertices, 521886106 edges, max degree 398605 | 938671 walkers (every 12-th vertex), depth 80 | loaded+sorted in 2.8 s
+../../include/app.cuh:141 HOST: Node2vec
+RESULT dataset=eu-2015-host walker=Node2vec method=gpu-flexi rep=0 walkers=938671 steps=75093680 time_ms=130.9 msteps=573.73 cost_ratio=5.647406
+RESULT dataset=eu-2015-host walker=Node2vec method=gpu-flexi rep=1 walkers=938671 steps=75093680 time_ms=130.0 msteps=577.85 cost_ratio=5.647406
+RESULT dataset=eu-2015-host walker=Node2vec method=gpu-flexi rep=2 walkers=938671 steps=75093680 time_ms=130.6 msteps=574.89 cost_ratio=5.647406
+[stats gpu-flexi] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.0275  P(common-neighbor)=0.1437  mean_edge_weight=2.9997

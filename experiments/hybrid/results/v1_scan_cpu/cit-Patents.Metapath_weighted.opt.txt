@@ -1,0 +1,19 @@
+Vertex count:3774768 Expected edge count: 33037894
+Graph load (success): 3774768 verts, 33037894 edges 0.104122 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/cit-Patents/cit-Patents_label.bin
+../../include/app.cuh:265 HOST: Metapath_weighted
+../../include/app.cuh:265 HOST: Metapath_weighted
+# walker=Metapath_weighted graph: 3774768 vertices, 33037894 edges | depth=5 | gpu grid=288 x 512 cost_ratio=8.360 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=0 sort=1 shuffle=0
+gpu      rep=0  time=    25.4 ms  steps=8920967     350.9 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 350.9 + cpu 0.0 Msteps/s)
+gpu      rep=1  time=    25.4 ms  steps=8923225     351.4 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 351.4 + cpu 0.0 Msteps/s)
+gpu      rep=2  time=    25.3 ms  steps=8919224     352.2 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 352.2 + cpu 0.0 Msteps/s)
+[stats gpu ] avg_len=1.807 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.0841  mean_edge_weight=3.2260
+cpu      rep=0  time=    54.8 ms  steps=8919909     162.8 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 162.8 Msteps/s)
+[work cpu ] per step: 0.00 trials, 0.00 connectivity lookups, 1.284 scans (15.9 edges each)
+cpu      rep=1  time=    54.5 ms  steps=8922031     163.6 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 163.6 Msteps/s)
+cpu      rep=2  time=    54.7 ms  steps=8917277     163.1 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 163.1 Msteps/s)
+[stats cpu ] avg_len=1.805 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.0828  mean_edge_weight=3.2247
+hybrid   rep=0  time=    38.2 ms  steps=8919900     233.6 Msteps/s  (gpu  60.0% of walkers, 1 launch; gpu 122.7 + cpu 110.9 Msteps/s)
+[hybrid] gpu done at 38.2 ms, cpu done at 37.1 ms
+hybrid   rep=1  time=    26.7 ms  steps=8918786     334.0 Msteps/s  (gpu  86.1% of walkers, 4 launches; gpu 276.7 + cpu 57.3 Msteps/s)
+hybrid   rep=2  time=    26.3 ms  steps=8922093     339.3 Msteps/s  (gpu  85.4% of walkers, 4 launches; gpu 278.2 + cpu 61.2 Msteps/s)

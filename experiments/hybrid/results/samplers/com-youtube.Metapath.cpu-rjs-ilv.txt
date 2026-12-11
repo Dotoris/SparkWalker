@@ -1,0 +1,11 @@
+Vertex count:1134890 Expected edge count: 5975248
+Graph load (success): 1134890 verts, 5975248 edges 0.0213768 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/com-youtube/com-youtube_label.bin
+../../include/app.cuh:229 HOST: Metapath
+../../include/app.cuh:229 HOST: Metapath
+# walker=Metapath graph: 1134890 vertices, 5975248 edges | depth=5 | gpu grid=288 x 512 cost_ratio=17.269 glazy=1 | cpu threads=20 W=64 pre=1 cratio=0.00 | guards=0 sort=1 shuffle=0
+cpu      rep=0  time=     6.0 ms  steps=1287588     215.6 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 215.6 Msteps/s)
+[work cpu ] per step: 5.64 turns, 1.98 trials, 0.00 connectivity lookups, 1.396 scans (5.4 edges each, 0.013 after a spent trial budget)
+cpu      rep=1  time=     5.8 ms  steps=1286357     222.7 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 222.7 Msteps/s)
+cpu      rep=2  time=     6.3 ms  steps=1288008     205.8 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 205.8 Msteps/s)
+[stats cpu ] avg_len=2.047 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.0725  mean_edge_weight=3.0007

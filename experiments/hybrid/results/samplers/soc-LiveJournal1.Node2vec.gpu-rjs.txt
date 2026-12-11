@@ -1,0 +1,8 @@
+Vertex count:4846609 Expected edge count: 85702474
+Graph load (success): 4846609 verts, 85702474 edges 0.597092 second(s)
+# soc-LiveJournal1 walker=Node2vec method=gpu-rjs | 4846609 vertices, 85702474 edges, max degree 20333 | 4846609 walkers (every 1-th vertex), depth 80 | loaded+sorted in 0.7 s
+../../include/app.cuh:141 HOST: Node2vec
+RESULT dataset=soc-LiveJournal1 walker=Node2vec method=gpu-rjs rep=0 walkers=4846609 steps=387728720 time_ms=466.6 msteps=831.01 cost_ratio=0.000000
+RESULT dataset=soc-LiveJournal1 walker=Node2vec method=gpu-rjs rep=1 walkers=4846609 steps=387728720 time_ms=465.5 msteps=832.92 cost_ratio=0.000000
+RESULT dataset=soc-LiveJournal1 walker=Node2vec method=gpu-rjs rep=2 walkers=4846609 steps=387728720 time_ms=465.6 msteps=832.74 cost_ratio=0.000000
+[stats gpu-rjs  ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.0348  P(common-neighbor)=0.1156  mean_edge_weight=2.9999

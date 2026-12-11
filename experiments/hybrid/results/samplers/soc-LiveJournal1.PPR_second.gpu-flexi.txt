@@ -1,0 +1,8 @@
+Vertex count:4846609 Expected edge count: 85702474
+Graph load (success): 4846609 verts, 85702474 edges 0.257383 second(s)
+# soc-LiveJournal1 walker=PPR_second method=gpu-flexi | 4846609 vertices, 85702474 edges, max degree 20333 | 4846609 walkers (every 1-th vertex), depth 80 | loaded+sorted in 0.3 s
+../../include/app.cuh:303 HOST: PPR_second
+RESULT dataset=soc-LiveJournal1 walker=PPR_second method=gpu-flexi rep=0 walkers=4846609 steps=387728720 time_ms=371.8 msteps=1042.79 cost_ratio=2.383053
+RESULT dataset=soc-LiveJournal1 walker=PPR_second method=gpu-flexi rep=1 walkers=4846609 steps=387728720 time_ms=373.2 msteps=1038.95 cost_ratio=2.383053
+RESULT dataset=soc-LiveJournal1 walker=PPR_second method=gpu-flexi rep=2 walkers=4846609 steps=387728720 time_ms=373.4 msteps=1038.26 cost_ratio=2.383053
+[stats gpu-flexi] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.0616  P(common-neighbor)=0.1993  mean_edge_weight=3.0001

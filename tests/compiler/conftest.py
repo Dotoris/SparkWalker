@@ -27,6 +27,7 @@ GENERATED_FILES = [
     "get_max_weight.cuh",
     "get_sum_weight.cuh",
     "walker_traits.cuh",
+    "device_fns.cuh",
 ]
 
 INTERMEDIATE_JSONS = [

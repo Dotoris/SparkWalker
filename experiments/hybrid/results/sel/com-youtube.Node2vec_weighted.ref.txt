@@ -1,0 +1,17 @@
+Vertex count:1134890 Expected edge count: 5975248
+Graph load (success): 1134890 verts, 5975248 edges 0.0177231 second(s)
+# alias tables built in 5.5 ms (47.8 MB per device)
+../../include/app.cuh:184 HOST: Node2vec_weighted
+../../include/app.cuh:184 HOST: Node2vec_weighted
+# walker=Node2vec_weighted graph: 1134890 vertices, 5975248 edges | depth=80 | gpu grid=288 x 512 cost_ratio=13.874 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=1 sort=1 shuffle=0
+cpu      rep=0  time=   217.4 ms  steps=90791200     417.7 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 417.7 Msteps/s)
+[work cpu ] per step: 5.25 turns, 1.50 trials, 0.44 connectivity lookups, 0.000 scans (0.0 edges each, 0.000 after a spent trial budget)
+cpu      rep=1  time=   216.4 ms  steps=90791200     419.6 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 419.6 Msteps/s)
+cpu      rep=2  time=   218.7 ms  steps=90791200     415.2 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 415.2 Msteps/s)
+[stats cpu ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.1394  P(common-neighbor)=0.0447  mean_edge_weight=3.4097
+[launch] 340467 walkers until 35.3 ms (cpu has 98209 walkers done)
+[launch] 538933 walkers until 89.8 ms (cpu has 255470 walkers done)
+hybrid   rep=0  time=    89.8 ms  steps=90791200    1011.2 Msteps/s  (gpu  77.5% of walkers, 2 launches; gpu 783.6 + cpu 227.7 Msteps/s)
+[hybrid] gpu done at 89.8 ms, cpu done at 89.4 ms
+hybrid   rep=1  time=    91.1 ms  steps=90791200     996.9 Msteps/s  (gpu  76.7% of walkers, 3 launches; gpu 764.9 + cpu 232.0 Msteps/s)
+hybrid   rep=2  time=    90.5 ms  steps=90791200    1002.8 Msteps/s  (gpu  76.9% of walkers, 3 launches; gpu 771.6 + cpu 231.2 Msteps/s)

@@ -581,6 +581,151 @@ Triggers:
 
 How to tell: `artifacts/type_analysis.json` records a `fallback_reason` per walker branch. `include/generated/walker_traits.cuh` has an `ERVS_ONLY` entry per walker. Pipeline verbose logs (`--verbose`) print the reason at the type-analysis stage.
 
+### Lazy accept and run-constants (`device_fns.cuh`)
+
+For every walker the pipeline also re-emits `get_weight` as free functions in
+`include/generated/device_fns.cuh`. They take the walker explicitly and are
+`__host__ __device__`, so the same text runs in GPU kernels and on CPU threads.
+Nothing has to be declared in the walker class.
+
+| Function | Meaning |
+| --- | --- |
+| `weight_of(walker, task, i)` | `get_weight` verbatim |
+| `max_weight_of`, `sum_weight_of` | the same bounds as `get_max_weight` / `get_sum_weight` |
+| `walker_consts(walker)` | subexpressions that depend only on walker parameters (`1.0 / q`), evaluated once per kernel |
+| `lazy_accept(walker, consts, step, task, i, y)` | the rejection test `y <= weight` |
+| `lazy_decide(...)` | same, but returns `-1` where a graph lookup would start (`1` accept, `0` reject) |
+
+`lazy_accept` is what the rejection sampler calls. Before any `if` whose
+condition calls a method of the graph object (for example `check_connect`), the
+generator inserts a *guard*: it takes the minimum and maximum of every value
+that can still be returned from that point, accepts if `y` is below the
+minimum and rejects if it is above the maximum. Only an undecided trial pays for the
+lookup. The sampled distribution is unchanged.
+
+A guard is emitted only when the bounds are known where it sits: every
+reachable `return` expression must be free of member calls and assignments, and
+may only use locals that are declared, and no longer written, before the `if`.
+Loops, `switch` and `goto` around the lookup disable the guard for that `if`.
+Lookups that are not inside an `if` condition (for example stored in a local
+first) get no guard. A walker the generator cannot rewrite at all gets no
+overloads; `sampler.cuh` then falls back to calling `get_weight()`.
+`DeviceFnTraits<Walker>::LAZY_GUARDS` reports how many guards were placed.
+`USES_ADJNCY`, `USES_ADJWGT`, `USES_EDGE_LABEL` and `USES_CHECK_CONNECT` in the
+same struct say which graph arrays `get_weight()` reads, so a host kernel can
+prefetch exactly those (for example, fetch the neighbor id only after a trial
+was accepted when `USES_ADJNCY` is false).
+Building with `-DFLEXI_NO_LAZY_ACCEPT` restores the plain comparison.
+
+### Per-step constants and `lazy_resolve`
+
+Two more things are generated from `get_weight()` so that a rejection trial
+does as little as possible:
+
+- **`step_consts(walker, consts, task)`** evaluates, once per step, the largest
+  floating-point subexpressions that depend on the task but not on the neighbor
+  and contain a division (`PPR_second`: `(1 - alpha) / degree * max_degree` and
+  the like). `lazy_accept`, `lazy_decide` and `lazy_resolve` take the result as
+  `__s` and read `__s.sN` instead of dividing in every trial. The expressions
+  may use literals, walker parameters, task members, unwritten locals of that
+  kind, `+ - * /` and `min` / `max`; integer division is never moved. They are
+  evaluated even on branches a step does not take, so a division by a zero
+  degree yields `inf` there rather than being skipped. The samplers in
+  `sampler.cuh` call it once per entry.
+- **`lazy_resolve(walker, consts, step, task, i, y, cc)`** is `lazy_accept` with
+  the single call `check_connect(task->prev_vertex, <neighbor i>)` replaced by
+  the argument `cc`. A caller that has already searched the previous vertex's
+  list (a host kernel does, one cache line per turn) passes the result instead
+  of having the search repeated. It is generated only when there is exactly one
+  such call with exactly those arguments (`DeviceFnTraits<W>::HAS_RESOLVE`).
+
+### Label index (`--label_index`)
+
+Some walkers give weight 0 to every edge whose label is not the one the current
+step asks for (Metapath: `edge_label[offset] == schema[...] ? w : 0`). Sampling
+such a step from the whole neighbor list wastes most of the work: a scan reads
+every edge, rejection discards every non-matching pick.
+
+The pipeline detects this shape in `get_weight()` and, for those walkers, emits
+functions that let every kernel run on a graph whose neighbor lists are grouped
+by that label:
+
+- `label_key_of(walker, task, 0)` returns the label the step wants.
+- `task_begin(walker, &task, start, id)` / `task_advance(walker, &task, next)`
+  replace `Task(graph, ...)` / `task.update(...)` in the kernels. On a grouped
+  graph they set `neighbor_offset` / `degree` to the wanted label's group, so
+  the samplers, `get_max_weight()` and `fill_dummy()` work unchanged on matching
+  edges only. An empty group ends the walk.
+- `weight_of`, `lazy_accept` and `lazy_decide` test `(__grp || label == key)`,
+  where `__grp` is "the graph is grouped", so the label is not read there.
+- `build_label_index_for((Walker*)nullptr, host_graph)` groups the host graph
+  (`graph::build_label_index`, generated so that it reorders every per-edge
+  array) and fills `label_off`, `label_num`, `label_stride`.
+
+Walkers without the shape get the fallbacks in `sampler.cuh`, which do exactly
+what the kernels did before. `flowwalker --label_index` builds the index for the
+selected walker before the graph is copied to the GPU; without the flag nothing
+changes. `DeviceFnTraits<Walker>::HAS_LABEL_INDEX` says whether a walker
+qualifies, and `LABEL_INNER_NONZERO` whether a matching edge can still weigh 0
+(if not, the rejection kernel skips its scan for a non-zero weight).
+
+Recognized shapes (`label` is `graph-><field>[...]` with an integer element and
+an index that depends on `i`, read once, directly or through a local; `key` must
+not depend on `i`):
+
+```cpp
+return label == key ? W : 0;        // or: label != key ? 0 : W; the only return
+if (label != key) return 0;  ...    // top-level statement before any other return
+```
+
+No index is generated when `get_weight()` calls a graph method such as
+`check_connect()` (it binary-searches id-sorted lists, and grouping reorders
+them), when the key depends on the neighbor, or when a non-zero weight can be
+returned without passing the label test. The reason is written as a comment in
+`device_fns.cuh` and in `artifacts/type_analysis.json` (`label_index.reason`).
+At run time the index is skipped if labels are negative or exceed 14.
+
+### Alias proposal (`--alias`)
+
+Rejection sampling proposes a neighbor uniformly and accepts it with
+probability `weight / max_weight`. When edge weights are skewed most proposals
+are rejected. If the weight is a static per-edge value times a factor that
+depends on the walk (`Node2vec_weighted`: `adjwgt[e]` times 1, 1/p or 1/q), the
+static part can be sampled exactly and in O(1) from an alias table, leaving
+rejection only for the other factor:
+
+    propose i with probability  s_i / sum(s)          (alias table, one read)
+    accept with probability     d_i / max(d)          (d = weight / s)
+
+The accepted neighbor is distributed as `s_i * d_i`, i.e. as the weight.
+
+The pipeline looks for one floating-point load `graph-><field>[task->
+neighbor_offset + i]` such that every non-zero `return` is that value
+multiplied or divided by expressions that do not use it. For such walkers:
+
+- `weight_of`, `lazy_accept` and `lazy_decide` read the factor as
+  `(__als ? 1 : graph-><field>[...])`, where `__als` is "the graph carries alias
+  tables" (`graph->alias_tab`), so they return the dynamic factor `d` there.
+- `get_max_weight()` / `max_weight_of()` read `<field>_MAX[v]` as 1 in the same
+  case, which makes them a bound on `d`.
+- `scale_of(walker, task, i)` returns the static factor (a full scan still
+  needs `weight_of * scale_of`), and `build_alias_for((Walker*)nullptr, g)`
+  builds the tables on the host graph (`graph::build_alias`): one table per
+  neighbor list, or per label group if the label index was built first.
+
+`alias_pick()` in `sampler.cuh` turns a uniform slot into a neighbor; the
+rejection kernels call it when `alias_tab` is set, and `pick_res()` then never
+chooses reservoir sampling (it would need the full weight). `flowwalker --alias`
+builds the tables for the selected walker; it does nothing for walkers without
+a static factor, for eRVS-only walkers, and in `-DFLEXI_NO_LAZY_ACCEPT` builds.
+Tables take 8 bytes per edge. Weights are assumed non-negative; a list whose
+static weights sum to 0 gets a uniform table.
+
+No alias proposal is generated when the factor is added rather than multiplied,
+is used in a condition, is read more than once, or is not indexed by
+`task->neighbor_offset + i` (reason in `scale.reason` and as a comment in
+`device_fns.cuh`). `DeviceFnTraits<Walker>::HAS_ALIAS` reports the result.
+
 ### Where generated files live
 
 All pipeline output lands in `include/generated/`:
@@ -588,5 +733,6 @@ All pipeline output lands in `include/generated/`:
 - `fill_dummy.cuh` — pipeline-generated task fillers
 - `get_max_weight.cuh`, `get_sum_weight.cuh` — generated aggregate functions
 - `walker_traits.cuh` — per-walker flags (ERVS_ONLY, has_update_weight, …)
+- `device_fns.cuh` — host+device free functions per walker (lazy accept, run-constants)
 
 These are regenerated on every `run_pipeline.py` invocation; do not edit them by hand.

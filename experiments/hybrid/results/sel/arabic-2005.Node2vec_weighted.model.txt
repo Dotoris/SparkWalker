@@ -1,0 +1,30 @@
+Vertex count:22743881 Expected edge count: 1107806146
+Graph load (success): 22743881 verts, 1107806146 edges 3.23417 second(s)
+# alias tables built in 637.5 ms (8862.4 MB per device)
+../../include/app.cuh:184 HOST: Node2vec_weighted
+../../include/app.cuh:184 HOST: Node2vec_weighted
+# proposal index built in 139.4 ms (4431.2 MB of prefix sums)
+# walker=Node2vec_weighted graph: 22743881 vertices, 1107806146 edges | depth=80 | gpu grid=288 x 512 cost_ratio=4.758 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=1 sort=1 shuffle=0
+[sampler model] Node2vec_weighted: methods uniform ITS alias scan | test reads 2 (full) / 1 (after a static proposal), 1 lookup | scan by merge: yes
+[sampler model]   uniform everywhere              181.0 M steps/s
+[sampler model]   alias everywhere                246.2 M steps/s
+[sampler model]   ITS up to degree 16             223.4 M steps/s
+[sampler model]   ITS up to degree 1024           142.9 M steps/s
+[sampler model]   scan up to degree 8             231.9 M steps/s
+[sampler model]   scan up to degree 64             60.0 M steps/s
+[sampler model] trials per step by degree class (1, 2-3, 4-7, ... 512+): 2.06 2.06 1.78 1.71 1.68 1.62 1.54 1.34 1.25 1.15
+[sampler model] unit costs (thread-ns): uniform 48.2 per trial | alias 57.1 per trial | ITS 84.7 + 20.2 per extra line | scan 52.1 + 20.61 per edge
+[sampler model]   model's per-vertex choice       244.8 M steps/s
+[sampler model] choice by edges: 0% uniform, 0% ITS, 99% alias, 1% scan 
+[sampler model] a single-method policy measured faster; keeping it
+[sampler model] took 2891.4 ms
+cpu      rep=0  time=  6328.6 ms  steps=1819510480     287.5 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 287.5 Msteps/s)
+[work cpu ] per step: 7.03 turns, 1.42 trials, 0.66 connectivity lookups, 0.019 scans (1.0 edges each, 0.000 after a spent trial budget)
+cpu      rep=1  time=  6340.3 ms  steps=1819510480     287.0 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 287.0 Msteps/s)
+[stats cpu ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.0284  P(common-neighbor)=0.3537  mean_edge_weight=3.4320
+[split] pilot on 2842984 walkers took 692.1 ms: CPU 256.7, GPU 236.7, both 499.4 Msteps/s; GPU served 61% -> first launch 54% of the walkers
+[launch] 12393508 walkers until 1398.1 ms (cpu has 3041831 walkers done)
+[launch] 5866742 walkers until 2003.3 ms (cpu has 4483611 walkers done)
+hybrid   rep=0  time=  2003.3 ms  steps=1819510480     908.2 Msteps/s  (gpu  80.3% of walkers, 2 launches; gpu 729.2 + cpu 179.0 Msteps/s)
+[hybrid] gpu done at 2003.3 ms, cpu done at 1991.3 ms
+hybrid   rep=1  time=  2002.8 ms  steps=1819510480     908.5 Msteps/s  (gpu  80.3% of walkers, 2 launches; gpu 729.3 + cpu 179.2 Msteps/s)

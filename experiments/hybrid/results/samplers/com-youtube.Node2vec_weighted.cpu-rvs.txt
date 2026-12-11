@@ -1,0 +1,8 @@
+Vertex count:1134890 Expected edge count: 5975248
+Graph load (success): 1134890 verts, 5975248 edges 0.0184491 second(s)
+# com-youtube walker=Node2vec_weighted method=cpu-rvs | 1134890 vertices, 5975248 edges, max degree 28754 | 1134890 walkers (every 1-th vertex), depth 80 | loaded+sorted in 0.0 s
+../../include/app.cuh:184 HOST: Node2vec_weighted
+RESULT dataset=com-youtube walker=Node2vec_weighted method=cpu-rvs rep=0 walkers=1134890 steps=90791200 time_ms=10359.8 msteps=8.76 threads=20
+RESULT dataset=com-youtube walker=Node2vec_weighted method=cpu-rvs rep=1 walkers=1134890 steps=90791200 time_ms=10354.0 msteps=8.77 threads=20
+RESULT dataset=com-youtube walker=Node2vec_weighted method=cpu-rvs rep=2 walkers=1134890 steps=90791200 time_ms=10356.5 msteps=8.77 threads=20
+[stats cpu-rvs  ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.1394  P(common-neighbor)=0.0449  mean_edge_weight=3.4093

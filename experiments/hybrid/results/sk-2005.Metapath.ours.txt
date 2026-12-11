@@ -1,0 +1,19 @@
+Vertex count:50636059 Expected edge count: 3620126660
+Graph load (success): 50636059 verts, 3620126660 edges 23.9745 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/sk-2005/sk-2005_label.bin
+# label index built in 6773.2 ms (1620.4 MB of offsets)
+../../include/app.cuh:229 HOST: Metapath
+../../include/app.cuh:229 HOST: Metapath
+# walker=Metapath graph: 50636059 vertices, 3620126660 edges | depth=5 | gpu grid=288 x 512 cost_ratio=3.678 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=0 sort=1 shuffle=0
+gpu      rep=0  time=   100.6 ms  steps=201355742    2000.6 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 2000.6 + cpu 0.0 Msteps/s)
+Vertex count:50636059 Expected edge count: 3620126660
+Graph load (success): 50636059 verts, 3620126660 edges 23.0995 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/sk-2005/sk-2005_label.bin
+# label index built in 6503.2 ms (1620.4 MB of offsets)
+../../include/app.cuh:229 HOST: Metapath
+../../include/app.cuh:229 HOST: Metapath
+# walker=Metapath graph: 50636059 vertices, 3620126660 edges | depth=5 | gpu grid=288 x 512 cost_ratio=3.070 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=0 sort=1 shuffle=0
+[launch] 5063605 walkers until 12.2 ms (cpu has 812779 walkers done)
+[launch] 38566714 walkers until 86.3 ms (cpu has 7005668 walkers done)
+hybrid   rep=0  time=    86.3 ms  steps=201355801    2334.4 Msteps/s  (gpu  86.2% of walkers, 2 launches; gpu 2034.7 + cpu 299.7 Msteps/s)
+[hybrid] gpu done at 86.3 ms, cpu done at 84.5 ms

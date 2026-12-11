@@ -1,0 +1,505 @@
+<svg style="background:#ffffff" viewBox="0 0 1000 1718" width="1000" height="1718" role="img" aria-label="Throughput of ITS, ALS, RJS and RVS per walker, GPU only and CPU only" xmlns="http://www.w3.org/2000/svg"><style>.grid{stroke:#e6e8eb;stroke-width:1}.base{stroke:#9aa0a6;stroke-width:1}text{font-family:Inter,Helvetica,Arial,sans-serif;fill:#666666;font-size:11px}.val{fill:#191919;font-size:10.5px}.leg{fill:#191919;font-size:12px}.ttl{fill:#191919;font-size:13px;font-weight:600}.row{fill:#191919;font-size:15px;font-weight:600}.s0{fill:#8b9199}.s1{fill:#257de0}.s2{fill:#f47230}.s3{fill:#00b894}.s4{fill:#f2a600}.s5{fill:#ee7fac}</style>
+<rect class="s1" x="46.0" y="2.0" width="12" height="12" rx="3"/>
+<text class="leg" x="64.0" y="12.0" text-anchor="start">ITS (inverse transform)</text>
+<rect class="s2" x="227.8" y="2.0" width="12" height="12" rx="3"/>
+<text class="leg" x="245.8" y="12.0" text-anchor="start">ALS (alias table)</text>
+<rect class="s3" x="370.0" y="2.0" width="12" height="12" rx="3"/>
+<text class="leg" x="388.0" y="12.0" text-anchor="start">RJS (rejection)</text>
+<rect class="s4" x="499.0" y="2.0" width="12" height="12" rx="3"/>
+<text class="leg" x="517.0" y="12.0" text-anchor="start">RVS (reservoir)</text>
+<text class="row" x="46.0" y="46.0" text-anchor="start">Node2vec</text>
+<text class="tick" x="126.8" y="46.0" text-anchor="start">p = 2, q = 0.5, 80 steps</text>
+<text class="ttl" x="46.0" y="72.0" text-anchor="start">GPU only</text>
+<text class="tick" x="40.0" y="331.5" text-anchor="end">0.1</text>
+<line class="grid" x1="46.0" x2="488.0" y1="277.9" y2="277.9"/>
+<text class="tick" x="40.0" y="281.4" text-anchor="end">1</text>
+<line class="grid" x1="46.0" x2="488.0" y1="227.7" y2="227.7"/>
+<text class="tick" x="40.0" y="231.2" text-anchor="end">10</text>
+<line class="grid" x1="46.0" x2="488.0" y1="177.6" y2="177.6"/>
+<text class="tick" x="40.0" y="181.1" text-anchor="end">100</text>
+<line class="grid" x1="46.0" x2="488.0" y1="127.5" y2="127.5"/>
+<text class="tick" x="40.0" y="131.0" text-anchor="end">1,000</text>
+<line class="base" x1="46.0" x2="488.0" y1="328.0" y2="328.0"/>
+<path data-tip="com-youtube, GPU ITS: 96.0 M steps/s, 0.0451× RJS" class="s1" d="M53.8,328.0V181.5Q53.8,178.5 56.8,178.5H63.8Q66.8,178.5 66.8,181.5V328.0Z"><title>com-youtube, GPU ITS: 96.0 M steps/s, 0.0451× RJS</title></path>
+<path data-tip="com-youtube, GPU ALS: 11.1 M steps/s, 0.00523× RJS" class="s2" d="M68.8,328.0V228.4Q68.8,225.4 71.8,225.4H78.8Q81.8,225.4 81.8,228.4V328.0Z"><title>com-youtube, GPU ALS: 11.1 M steps/s, 0.00523× RJS</title></path>
+<text class="val" x="90.3" y="106.1" text-anchor="middle">16×</text>
+<path data-tip="com-youtube, GPU RJS: 2,126.8 M steps/s, 15.66× the fastest other method" class="s3" d="M83.8,328.0V114.1Q83.8,111.1 86.8,111.1H93.8Q96.8,111.1 96.8,114.1V328.0Z"><title>com-youtube, GPU RJS: 2,126.8 M steps/s, 15.66× the fastest other method</title></path>
+<path data-tip="com-youtube, GPU RVS: 135.8 M steps/s, 0.0639× RJS" class="s4" d="M98.8,328.0V174.0Q98.8,171.0 101.8,171.0H108.8Q111.8,171.0 111.8,174.0V328.0Z"><title>com-youtube, GPU RVS: 135.8 M steps/s, 0.0639× RJS</title></path>
+<text class="tick" x="82.8" y="345.0" text-anchor="middle">YT</text>
+<path data-tip="cit-Patents, GPU ITS: 467.2 M steps/s, 0.44× RJS" class="s1" d="M127.5,328.0V147.1Q127.5,144.1 130.5,144.1H137.5Q140.5,144.1 140.5,147.1V328.0Z"><title>cit-Patents, GPU ITS: 467.2 M steps/s, 0.44× RJS</title></path>
+<path data-tip="cit-Patents, GPU ALS: 217.0 M steps/s, 0.205× RJS" class="s2" d="M142.5,328.0V163.7Q142.5,160.7 145.5,160.7H152.5Q155.5,160.7 155.5,163.7V328.0Z"><title>cit-Patents, GPU ALS: 217.0 M steps/s, 0.205× RJS</title></path>
+<text class="val" x="164.0" y="121.2" text-anchor="middle">2.0×</text>
+<path data-tip="cit-Patents, GPU RJS: 1,060.8 M steps/s, 2.01× the fastest other method" class="s3" d="M157.5,328.0V129.2Q157.5,126.2 160.5,126.2H167.5Q170.5,126.2 170.5,129.2V328.0Z"><title>cit-Patents, GPU RJS: 1,060.8 M steps/s, 2.01× the fastest other method</title></path>
+<path data-tip="cit-Patents, GPU RVS: 529.1 M steps/s, 0.499× RJS" class="s4" d="M172.5,328.0V144.3Q172.5,141.3 175.5,141.3H182.5Q185.5,141.3 185.5,144.3V328.0Z"><title>cit-Patents, GPU RVS: 529.1 M steps/s, 0.499× RJS</title></path>
+<text class="tick" x="156.5" y="345.0" text-anchor="middle">CP</text>
+<path data-tip="soc-LiveJournal1, GPU ITS: 224.8 M steps/s, 0.27× RJS" class="s1" d="M201.2,328.0V163.0Q201.2,160.0 204.2,160.0H211.2Q214.2,160.0 214.2,163.0V328.0Z"><title>soc-LiveJournal1, GPU ITS: 224.8 M steps/s, 0.27× RJS</title></path>
+<path data-tip="soc-LiveJournal1, GPU ALS: 58.0 M steps/s, 0.0696× RJS" class="s2" d="M216.2,328.0V192.5Q216.2,189.5 219.2,189.5H226.2Q229.2,189.5 229.2,192.5V328.0Z"><title>soc-LiveJournal1, GPU ALS: 58.0 M steps/s, 0.0696× RJS</title></path>
+<text class="val" x="237.7" y="126.5" text-anchor="middle">3.6×</text>
+<path data-tip="soc-LiveJournal1, GPU RJS: 832.9 M steps/s, 3.65× the fastest other method" class="s3" d="M231.2,328.0V134.5Q231.2,131.5 234.2,131.5H241.2Q244.2,131.5 244.2,134.5V328.0Z"><title>soc-LiveJournal1, GPU RJS: 832.9 M steps/s, 3.65× the fastest other method</title></path>
+<path data-tip="soc-LiveJournal1, GPU RVS: 228.5 M steps/s, 0.274× RJS" class="s4" d="M246.2,328.0V162.6Q246.2,159.6 249.2,159.6H256.2Q259.2,159.6 259.2,162.6V328.0Z"><title>soc-LiveJournal1, GPU RVS: 228.5 M steps/s, 0.274× RJS</title></path>
+<text class="tick" x="230.2" y="345.0" text-anchor="middle">LJ</text>
+<path data-tip="com-orkut, GPU ITS: 73.7 M steps/s, 0.115× RJS" class="s1" d="M274.8,328.0V187.3Q274.8,184.3 277.8,184.3H284.8Q287.8,184.3 287.8,187.3V328.0Z"><title>com-orkut, GPU ITS: 73.7 M steps/s, 0.115× RJS</title></path>
+<path data-tip="com-orkut, GPU ALS: 16.9 M steps/s, 0.0264× RJS" class="s2" d="M289.8,328.0V219.3Q289.8,216.3 292.8,216.3H299.8Q302.8,216.3 302.8,219.3V328.0Z"><title>com-orkut, GPU ALS: 16.9 M steps/s, 0.0264× RJS</title></path>
+<text class="val" x="311.3" y="132.2" text-anchor="middle">6.5×</text>
+<path data-tip="com-orkut, GPU RJS: 641.1 M steps/s, 6.54× the fastest other method" class="s3" d="M304.8,328.0V140.2Q304.8,137.2 307.8,137.2H314.8Q317.8,137.2 317.8,140.2V328.0Z"><title>com-orkut, GPU RJS: 641.1 M steps/s, 6.54× the fastest other method</title></path>
+<path data-tip="com-orkut, GPU RVS: 98.1 M steps/s, 0.153× RJS" class="s4" d="M319.8,328.0V181.0Q319.8,178.0 322.8,178.0H329.8Q332.8,178.0 332.8,181.0V328.0Z"><title>com-orkut, GPU RVS: 98.1 M steps/s, 0.153× RJS</title></path>
+<text class="tick" x="303.8" y="345.0" text-anchor="middle">OK</text>
+<path data-tip="eu-2015-host, GPU ITS: 6.9 M steps/s, 0.0108× RJS" class="s1" d="M348.5,328.0V238.9Q348.5,235.9 351.5,235.9H358.5Q361.5,235.9 361.5,238.9V328.0Z"><title>eu-2015-host, GPU ITS: 6.9 M steps/s, 0.0108× RJS</title></path>
+<path data-tip="eu-2015-host, GPU ALS: 1.1 M steps/s, 0.00174× RJS" class="s2" d="M363.5,328.0V278.6Q363.5,275.6 366.5,275.6H373.5Q376.5,275.6 376.5,278.6V328.0Z"><title>eu-2015-host, GPU ALS: 1.1 M steps/s, 0.00174× RJS</title></path>
+<text class="val" x="385.0" y="132.3" text-anchor="middle">28×</text>
+<path data-tip="eu-2015-host, GPU RJS: 636.3 M steps/s, 28.18× the fastest other method" class="s3" d="M378.5,328.0V140.3Q378.5,137.3 381.5,137.3H388.5Q391.5,137.3 391.5,140.3V328.0Z"><title>eu-2015-host, GPU RJS: 636.3 M steps/s, 28.18× the fastest other method</title></path>
+<path data-tip="eu-2015-host, GPU RVS: 22.6 M steps/s, 0.0355× RJS" class="s4" d="M393.5,328.0V213.0Q393.5,210.0 396.5,210.0H403.5Q406.5,210.0 406.5,213.0V328.0Z"><title>eu-2015-host, GPU RVS: 22.6 M steps/s, 0.0355× RJS</title></path>
+<text class="tick" x="377.5" y="345.0" text-anchor="middle">EU*</text>
+<path data-tip="arabic-2005, GPU ITS: 4.0 M steps/s, 0.00608× RJS" class="s1" d="M422.2,328.0V250.6Q422.2,247.6 425.2,247.6H432.2Q435.2,247.6 435.2,250.6V328.0Z"><title>arabic-2005, GPU ITS: 4.0 M steps/s, 0.00608× RJS</title></path>
+<path data-tip="arabic-2005, GPU ALS: 0.6 M steps/s, 0.000938× RJS" class="s2" d="M437.2,328.0V291.3Q437.2,288.3 440.2,288.3H447.2Q450.2,288.3 450.2,291.3V328.0Z"><title>arabic-2005, GPU ALS: 0.6 M steps/s, 0.000938× RJS</title></path>
+<text class="val" x="458.7" y="131.5" text-anchor="middle">54×</text>
+<path data-tip="arabic-2005, GPU RJS: 661.2 M steps/s, 54.33× the fastest other method" class="s3" d="M452.2,328.0V139.5Q452.2,136.5 455.2,136.5H462.2Q465.2,136.5 465.2,139.5V328.0Z"><title>arabic-2005, GPU RJS: 661.2 M steps/s, 54.33× the fastest other method</title></path>
+<path data-tip="arabic-2005, GPU RVS: 12.2 M steps/s, 0.0184× RJS" class="s4" d="M467.2,328.0V226.5Q467.2,223.5 470.2,223.5H477.2Q480.2,223.5 480.2,226.5V328.0Z"><title>arabic-2005, GPU RVS: 12.2 M steps/s, 0.0184× RJS</title></path>
+<text class="tick" x="451.2" y="345.0" text-anchor="middle">AB*</text>
+<text class="tick" transform="translate(12.0,210.0) rotate(-90)" text-anchor="middle">M steps/s (log)</text>
+<text class="ttl" x="546.0" y="72.0" text-anchor="start">CPU only</text>
+<text class="tick" x="611.6" y="72.0" text-anchor="start">20 threads</text>
+<text class="tick" x="540.0" y="331.5" text-anchor="end">0.1</text>
+<line class="grid" x1="546.0" x2="988.0" y1="277.9" y2="277.9"/>
+<text class="tick" x="540.0" y="281.4" text-anchor="end">1</text>
+<line class="grid" x1="546.0" x2="988.0" y1="227.7" y2="227.7"/>
+<text class="tick" x="540.0" y="231.2" text-anchor="end">10</text>
+<line class="grid" x1="546.0" x2="988.0" y1="177.6" y2="177.6"/>
+<text class="tick" x="540.0" y="181.1" text-anchor="end">100</text>
+<line class="grid" x1="546.0" x2="988.0" y1="127.5" y2="127.5"/>
+<text class="tick" x="540.0" y="131.0" text-anchor="end">1,000</text>
+<line class="base" x1="546.0" x2="988.0" y1="328.0" y2="328.0"/>
+<path data-tip="com-youtube, CPU ITS: 9.6 M steps/s, 0.0346× RJS" class="s1" d="M553.8,328.0V231.7Q553.8,228.7 556.8,228.7H563.8Q566.8,228.7 566.8,231.7V328.0Z"><title>com-youtube, CPU ITS: 9.6 M steps/s, 0.0346× RJS</title></path>
+<path data-tip="com-youtube, CPU ALS: 4.5 M steps/s, 0.0162× RJS" class="s2" d="M568.8,328.0V248.2Q568.8,245.2 571.8,245.2H578.8Q581.8,245.2 581.8,248.2V328.0Z"><title>com-youtube, CPU ALS: 4.5 M steps/s, 0.0162× RJS</title></path>
+<text class="val" x="590.3" y="150.5" text-anchor="middle">29×</text>
+<path data-tip="com-youtube, CPU RJS: 276.4 M steps/s, 28.91× the fastest other method" class="s3" d="M583.8,328.0V158.5Q583.8,155.5 586.8,155.5H593.8Q596.8,155.5 596.8,158.5V328.0Z"><title>com-youtube, CPU RJS: 276.4 M steps/s, 28.91× the fastest other method</title></path>
+<path data-tip="com-youtube, CPU RVS: 9.1 M steps/s, 0.033× RJS" class="s4" d="M598.8,328.0V232.8Q598.8,229.8 601.8,229.8H608.8Q611.8,229.8 611.8,232.8V328.0Z"><title>com-youtube, CPU RVS: 9.1 M steps/s, 0.033× RJS</title></path>
+<text class="tick" x="582.8" y="345.0" text-anchor="middle">YT</text>
+<path data-tip="cit-Patents, CPU ITS: 57.7 M steps/s, 0.405× RJS" class="s1" d="M627.5,328.0V192.6Q627.5,189.6 630.5,189.6H637.5Q640.5,189.6 640.5,192.6V328.0Z"><title>cit-Patents, CPU ITS: 57.7 M steps/s, 0.405× RJS</title></path>
+<path data-tip="cit-Patents, CPU ALS: 45.2 M steps/s, 0.316× RJS" class="s2" d="M642.5,328.0V197.9Q642.5,194.9 645.5,194.9H652.5Q655.5,194.9 655.5,197.9V328.0Z"><title>cit-Patents, CPU ALS: 45.2 M steps/s, 0.316× RJS</title></path>
+<text class="val" x="664.0" y="164.9" text-anchor="middle">2.5×</text>
+<path data-tip="cit-Patents, CPU RJS: 142.7 M steps/s, 2.47× the fastest other method" class="s3" d="M657.5,328.0V172.9Q657.5,169.9 660.5,169.9H667.5Q670.5,169.9 670.5,172.9V328.0Z"><title>cit-Patents, CPU RJS: 142.7 M steps/s, 2.47× the fastest other method</title></path>
+<path data-tip="cit-Patents, CPU RVS: 55.5 M steps/s, 0.389× RJS" class="s4" d="M672.5,328.0V193.4Q672.5,190.4 675.5,190.4H682.5Q685.5,190.4 685.5,193.4V328.0Z"><title>cit-Patents, CPU RVS: 55.5 M steps/s, 0.389× RJS</title></path>
+<text class="tick" x="656.5" y="345.0" text-anchor="middle">CP</text>
+<path data-tip="soc-LiveJournal1, CPU ITS: 11.4 M steps/s, 0.094× RJS" class="s1" d="M701.2,328.0V227.9Q701.2,224.9 704.2,224.9H711.2Q714.2,224.9 714.2,227.9V328.0Z"><title>soc-LiveJournal1, CPU ITS: 11.4 M steps/s, 0.094× RJS</title></path>
+<path data-tip="soc-LiveJournal1, CPU ALS: 8.0 M steps/s, 0.0659× RJS" class="s2" d="M716.2,328.0V235.7Q716.2,232.7 719.2,232.7H726.2Q729.2,232.7 729.2,235.7V328.0Z"><title>soc-LiveJournal1, CPU ALS: 8.0 M steps/s, 0.0659× RJS</title></path>
+<text class="val" x="737.7" y="168.5" text-anchor="middle">11×</text>
+<path data-tip="soc-LiveJournal1, CPU RJS: 121.0 M steps/s, 10.63× the fastest other method" class="s3" d="M731.2,328.0V176.5Q731.2,173.5 734.2,173.5H741.2Q744.2,173.5 744.2,176.5V328.0Z"><title>soc-LiveJournal1, CPU RJS: 121.0 M steps/s, 10.63× the fastest other method</title></path>
+<path data-tip="soc-LiveJournal1, CPU RVS: 10.9 M steps/s, 0.0899× RJS" class="s4" d="M746.2,328.0V228.9Q746.2,225.9 749.2,225.9H756.2Q759.2,225.9 759.2,228.9V328.0Z"><title>soc-LiveJournal1, CPU RVS: 10.9 M steps/s, 0.0899× RJS</title></path>
+<text class="tick" x="730.2" y="345.0" text-anchor="middle">LJ</text>
+<path data-tip="com-orkut, CPU ITS: 3.9 M steps/s, 0.0381× RJS" class="s1" d="M774.8,328.0V251.3Q774.8,248.3 777.8,248.3H784.8Q787.8,248.3 787.8,251.3V328.0Z"><title>com-orkut, CPU ITS: 3.9 M steps/s, 0.0381× RJS</title></path>
+<path data-tip="com-orkut, CPU ALS: 2.8 M steps/s, 0.0278× RJS" class="s2" d="M789.8,328.0V258.1Q789.8,255.1 792.8,255.1H799.8Q802.8,255.1 802.8,258.1V328.0Z"><title>com-orkut, CPU ALS: 2.8 M steps/s, 0.0278× RJS</title></path>
+<text class="val" x="811.3" y="172.2" text-anchor="middle">26×</text>
+<path data-tip="com-orkut, CPU RJS: 102.1 M steps/s, 26.25× the fastest other method" class="s3" d="M804.8,328.0V180.2Q804.8,177.2 807.8,177.2H814.8Q817.8,177.2 817.8,180.2V328.0Z"><title>com-orkut, CPU RJS: 102.1 M steps/s, 26.25× the fastest other method</title></path>
+<path data-tip="com-orkut, CPU RVS: 3.8 M steps/s, 0.0367× RJS" class="s4" d="M819.8,328.0V252.1Q819.8,249.1 822.8,249.1H829.8Q832.8,249.1 832.8,252.1V328.0Z"><title>com-orkut, CPU RVS: 3.8 M steps/s, 0.0367× RJS</title></path>
+<text class="tick" x="803.8" y="345.0" text-anchor="middle">OK</text>
+<path data-tip="eu-2015-host, CPU ITS: 1.4 M steps/s, 0.0156× RJS" class="s1" d="M848.5,328.0V272.8Q848.5,269.8 851.5,269.8H858.5Q861.5,269.8 861.5,272.8V328.0Z"><title>eu-2015-host, CPU ITS: 1.4 M steps/s, 0.0156× RJS</title></path>
+<path data-tip="eu-2015-host, CPU ALS: 0.7 M steps/s, 0.00764× RJS" class="s2" d="M863.5,328.0V288.3Q863.5,285.3 866.5,285.3H873.5Q876.5,285.3 876.5,288.3V328.0Z"><title>eu-2015-host, CPU ALS: 0.7 M steps/s, 0.00764× RJS</title></path>
+<text class="val" x="885.0" y="174.2" text-anchor="middle">64×</text>
+<path data-tip="eu-2015-host, CPU RJS: 93.0 M steps/s, 64.11× the fastest other method" class="s3" d="M878.5,328.0V182.2Q878.5,179.2 881.5,179.2H888.5Q891.5,179.2 891.5,182.2V328.0Z"><title>eu-2015-host, CPU RJS: 93.0 M steps/s, 64.11× the fastest other method</title></path>
+<path data-tip="eu-2015-host, CPU RVS: 1.4 M steps/s, 0.015× RJS" class="s4" d="M893.5,328.0V273.7Q893.5,270.7 896.5,270.7H903.5Q906.5,270.7 906.5,273.7V328.0Z"><title>eu-2015-host, CPU RVS: 1.4 M steps/s, 0.015× RJS</title></path>
+<text class="tick" x="877.5" y="345.0" text-anchor="middle">EU*</text>
+<path data-tip="arabic-2005, CPU ITS: 0.8 M steps/s, 0.00434× RJS" class="s1" d="M922.2,328.0V286.0Q922.2,283.0 925.2,283.0H932.2Q935.2,283.0 935.2,286.0V328.0Z"><title>arabic-2005, CPU ITS: 0.8 M steps/s, 0.00434× RJS</title></path>
+<path data-tip="arabic-2005, CPU ALS: 0.4 M steps/s, 0.00214× RJS" class="s2" d="M937.2,328.0V301.4Q937.2,298.4 940.2,298.4H947.2Q950.2,298.4 950.2,301.4V328.0Z"><title>arabic-2005, CPU ALS: 0.4 M steps/s, 0.00214× RJS</title></path>
+<text class="val" x="958.7" y="159.6" text-anchor="middle">230×</text>
+<path data-tip="arabic-2005, CPU RJS: 181.9 M steps/s, 230.30× the fastest other method" class="s3" d="M952.2,328.0V167.6Q952.2,164.6 955.2,164.6H962.2Q965.2,164.6 965.2,167.6V328.0Z"><title>arabic-2005, CPU RJS: 181.9 M steps/s, 230.30× the fastest other method</title></path>
+<path data-tip="arabic-2005, CPU RVS: 0.8 M steps/s, 0.00423× RJS" class="s4" d="M967.2,328.0V286.6Q967.2,283.6 970.2,283.6H977.2Q980.2,283.6 980.2,286.6V328.0Z"><title>arabic-2005, CPU RVS: 0.8 M steps/s, 0.00423× RJS</title></path>
+<text class="tick" x="951.2" y="345.0" text-anchor="middle">AB*</text>
+<text class="tick" transform="translate(512.0,210.0) rotate(-90)" text-anchor="middle">M steps/s (log)</text>
+<text class="row" x="46.0" y="384.0" text-anchor="start">Node2vec_weighted</text>
+<text class="tick" x="204.2" y="384.0" text-anchor="start">Node2vec bias times the edge weight, 80 steps</text>
+<text class="ttl" x="46.0" y="410.0" text-anchor="start">GPU only</text>
+<text class="tick" x="40.0" y="669.5" text-anchor="end">0.1</text>
+<line class="grid" x1="46.0" x2="488.0" y1="615.9" y2="615.9"/>
+<text class="tick" x="40.0" y="619.4" text-anchor="end">1</text>
+<line class="grid" x1="46.0" x2="488.0" y1="565.7" y2="565.7"/>
+<text class="tick" x="40.0" y="569.2" text-anchor="end">10</text>
+<line class="grid" x1="46.0" x2="488.0" y1="515.6" y2="515.6"/>
+<text class="tick" x="40.0" y="519.1" text-anchor="end">100</text>
+<line class="grid" x1="46.0" x2="488.0" y1="465.5" y2="465.5"/>
+<text class="tick" x="40.0" y="469.0" text-anchor="end">1,000</text>
+<line class="base" x1="46.0" x2="488.0" y1="666.0" y2="666.0"/>
+<path data-tip="com-youtube, GPU ITS: 79.7 M steps/s, 0.124× RJS" class="s1" d="M53.8,666.0V523.5Q53.8,520.5 56.8,520.5H63.8Q66.8,520.5 66.8,523.5V666.0Z"><title>com-youtube, GPU ITS: 79.7 M steps/s, 0.124× RJS</title></path>
+<path data-tip="com-youtube, GPU ALS: 6.7 M steps/s, 0.0105× RJS" class="s2" d="M68.8,666.0V577.3Q68.8,574.3 71.8,574.3H78.8Q81.8,574.3 81.8,577.3V666.0Z"><title>com-youtube, GPU ALS: 6.7 M steps/s, 0.0105× RJS</title></path>
+<text class="val" x="90.3" y="470.1" text-anchor="middle">5.3×</text>
+<path data-tip="com-youtube, GPU RJS: 642.6 M steps/s, 5.31× the fastest other method" class="s3" d="M83.8,666.0V478.1Q83.8,475.1 86.8,475.1H93.8Q96.8,475.1 96.8,478.1V666.0Z"><title>com-youtube, GPU RJS: 642.6 M steps/s, 5.31× the fastest other method</title></path>
+<path data-tip="com-youtube, GPU RVS: 121.0 M steps/s, 0.188× RJS" class="s4" d="M98.8,666.0V514.5Q98.8,511.5 101.8,511.5H108.8Q111.8,511.5 111.8,514.5V666.0Z"><title>com-youtube, GPU RVS: 121.0 M steps/s, 0.188× RJS</title></path>
+<text class="tick" x="82.8" y="683.0" text-anchor="middle">YT</text>
+<path data-tip="cit-Patents, GPU ITS: 463.0 M steps/s, 1.1× RJS" class="s1" d="M127.5,666.0V485.2Q127.5,482.2 130.5,482.2H137.5Q140.5,482.2 140.5,485.2V666.0Z"><title>cit-Patents, GPU ITS: 463.0 M steps/s, 1.1× RJS</title></path>
+<path data-tip="cit-Patents, GPU ALS: 214.4 M steps/s, 0.507× RJS" class="s2" d="M142.5,666.0V502.0Q142.5,499.0 145.5,499.0H152.5Q155.5,499.0 155.5,502.0V666.0Z"><title>cit-Patents, GPU ALS: 214.4 M steps/s, 0.507× RJS</title></path>
+<text class="val" x="164.0" y="471.6" text-anchor="middle">0.704×</text>
+<path data-tip="cit-Patents, GPU RJS: 422.7 M steps/s, 0.70× the fastest other method" class="s3" d="M157.5,666.0V487.2Q157.5,484.2 160.5,484.2H167.5Q170.5,484.2 170.5,487.2V666.0Z"><title>cit-Patents, GPU RJS: 422.7 M steps/s, 0.70× the fastest other method</title></path>
+<path data-tip="cit-Patents, GPU RVS: 600.2 M steps/s, 1.42× RJS" class="s4" d="M172.5,666.0V479.6Q172.5,476.6 175.5,476.6H182.5Q185.5,476.6 185.5,479.6V666.0Z"><title>cit-Patents, GPU RVS: 600.2 M steps/s, 1.42× RJS</title></path>
+<text class="tick" x="156.5" y="683.0" text-anchor="middle">CP</text>
+<path data-tip="soc-LiveJournal1, GPU ITS: 141.8 M steps/s, 0.376× RJS" class="s1" d="M201.2,666.0V511.0Q201.2,508.0 204.2,508.0H211.2Q214.2,508.0 214.2,511.0V666.0Z"><title>soc-LiveJournal1, GPU ITS: 141.8 M steps/s, 0.376× RJS</title></path>
+<path data-tip="soc-LiveJournal1, GPU ALS: 37.4 M steps/s, 0.0992× RJS" class="s2" d="M216.2,666.0V540.0Q216.2,537.0 219.2,537.0H226.2Q229.2,537.0 229.2,540.0V666.0Z"><title>soc-LiveJournal1, GPU ALS: 37.4 M steps/s, 0.0992× RJS</title></path>
+<text class="val" x="237.7" y="481.7" text-anchor="middle">1.8×</text>
+<path data-tip="soc-LiveJournal1, GPU RJS: 376.9 M steps/s, 1.85× the fastest other method" class="s3" d="M231.2,666.0V489.7Q231.2,486.7 234.2,486.7H241.2Q244.2,486.7 244.2,489.7V666.0Z"><title>soc-LiveJournal1, GPU RJS: 376.9 M steps/s, 1.85× the fastest other method</title></path>
+<path data-tip="soc-LiveJournal1, GPU RVS: 203.7 M steps/s, 0.541× RJS" class="s4" d="M246.2,666.0V503.1Q246.2,500.1 249.2,500.1H256.2Q259.2,500.1 259.2,503.1V666.0Z"><title>soc-LiveJournal1, GPU RVS: 203.7 M steps/s, 0.541× RJS</title></path>
+<text class="tick" x="230.2" y="683.0" text-anchor="middle">LJ</text>
+<path data-tip="com-orkut, GPU ITS: 46.1 M steps/s, 0.139× RJS" class="s1" d="M274.8,666.0V535.5Q274.8,532.5 277.8,532.5H284.8Q287.8,532.5 287.8,535.5V666.0Z"><title>com-orkut, GPU ITS: 46.1 M steps/s, 0.139× RJS</title></path>
+<path data-tip="com-orkut, GPU ALS: 11.0 M steps/s, 0.0332× RJS" class="s2" d="M289.8,666.0V566.7Q289.8,563.7 292.8,563.7H299.8Q302.8,563.7 302.8,566.7V666.0Z"><title>com-orkut, GPU ALS: 11.0 M steps/s, 0.0332× RJS</title></path>
+<text class="val" x="311.3" y="484.6" text-anchor="middle">4.6×</text>
+<path data-tip="com-orkut, GPU RJS: 330.4 M steps/s, 4.63× the fastest other method" class="s3" d="M304.8,666.0V492.6Q304.8,489.6 307.8,489.6H314.8Q317.8,489.6 317.8,492.6V666.0Z"><title>com-orkut, GPU RJS: 330.4 M steps/s, 4.63× the fastest other method</title></path>
+<path data-tip="com-orkut, GPU RVS: 71.4 M steps/s, 0.216× RJS" class="s4" d="M319.8,666.0V525.9Q319.8,522.9 322.8,522.9H329.8Q332.8,522.9 332.8,525.9V666.0Z"><title>com-orkut, GPU RVS: 71.4 M steps/s, 0.216× RJS</title></path>
+<text class="tick" x="303.8" y="683.0" text-anchor="middle">OK</text>
+<path data-tip="eu-2015-host, GPU ITS: 5.6 M steps/s, 0.0168× RJS" class="s1" d="M348.5,666.0V581.4Q348.5,578.4 351.5,578.4H358.5Q361.5,578.4 361.5,581.4V666.0Z"><title>eu-2015-host, GPU ITS: 5.6 M steps/s, 0.0168× RJS</title></path>
+<path data-tip="eu-2015-host, GPU ALS: 0.8 M steps/s, 0.00224× RJS" class="s2" d="M363.5,666.0V625.1Q363.5,622.1 366.5,622.1H373.5Q376.5,622.1 376.5,625.1V666.0Z"><title>eu-2015-host, GPU ALS: 0.8 M steps/s, 0.00224× RJS</title></path>
+<text class="val" x="385.0" y="484.4" text-anchor="middle">20×</text>
+<path data-tip="eu-2015-host, GPU RJS: 334.1 M steps/s, 19.93× the fastest other method" class="s3" d="M378.5,666.0V492.4Q378.5,489.4 381.5,489.4H388.5Q391.5,489.4 391.5,492.4V666.0Z"><title>eu-2015-host, GPU RJS: 334.1 M steps/s, 19.93× the fastest other method</title></path>
+<path data-tip="eu-2015-host, GPU RVS: 16.8 M steps/s, 0.0502× RJS" class="s4" d="M393.5,666.0V557.5Q393.5,554.5 396.5,554.5H403.5Q406.5,554.5 406.5,557.5V666.0Z"><title>eu-2015-host, GPU RVS: 16.8 M steps/s, 0.0502× RJS</title></path>
+<text class="tick" x="377.5" y="683.0" text-anchor="middle">EU*</text>
+<path data-tip="arabic-2005, GPU ITS: 3.4 M steps/s, 0.0102× RJS" class="s1" d="M422.2,666.0V592.4Q422.2,589.4 425.2,589.4H432.2Q435.2,589.4 435.2,592.4V666.0Z"><title>arabic-2005, GPU ITS: 3.4 M steps/s, 0.0102× RJS</title></path>
+<path data-tip="arabic-2005, GPU ALS: 0.4 M steps/s, 0.00123× RJS" class="s2" d="M437.2,666.0V638.3Q437.2,635.3 440.2,635.3H447.2Q450.2,635.3 450.2,638.3V666.0Z"><title>arabic-2005, GPU ALS: 0.4 M steps/s, 0.00123× RJS</title></path>
+<text class="val" x="458.7" y="484.5" text-anchor="middle">34×</text>
+<path data-tip="arabic-2005, GPU RJS: 332.1 M steps/s, 33.51× the fastest other method" class="s3" d="M452.2,666.0V492.5Q452.2,489.5 455.2,489.5H462.2Q465.2,489.5 465.2,492.5V666.0Z"><title>arabic-2005, GPU RJS: 332.1 M steps/s, 33.51× the fastest other method</title></path>
+<path data-tip="arabic-2005, GPU RVS: 9.9 M steps/s, 0.0298× RJS" class="s4" d="M467.2,666.0V568.9Q467.2,565.9 470.2,565.9H477.2Q480.2,565.9 480.2,568.9V666.0Z"><title>arabic-2005, GPU RVS: 9.9 M steps/s, 0.0298× RJS</title></path>
+<text class="tick" x="451.2" y="683.0" text-anchor="middle">AB*</text>
+<text class="tick" transform="translate(12.0,548.0) rotate(-90)" text-anchor="middle">M steps/s (log)</text>
+<text class="ttl" x="546.0" y="410.0" text-anchor="start">CPU only</text>
+<text class="tick" x="611.6" y="410.0" text-anchor="start">20 threads</text>
+<text class="tick" x="540.0" y="669.5" text-anchor="end">0.1</text>
+<line class="grid" x1="546.0" x2="988.0" y1="615.9" y2="615.9"/>
+<text class="tick" x="540.0" y="619.4" text-anchor="end">1</text>
+<line class="grid" x1="546.0" x2="988.0" y1="565.7" y2="565.7"/>
+<text class="tick" x="540.0" y="569.2" text-anchor="end">10</text>
+<line class="grid" x1="546.0" x2="988.0" y1="515.6" y2="515.6"/>
+<text class="tick" x="540.0" y="519.1" text-anchor="end">100</text>
+<line class="grid" x1="546.0" x2="988.0" y1="465.5" y2="465.5"/>
+<text class="tick" x="540.0" y="469.0" text-anchor="end">1,000</text>
+<line class="base" x1="546.0" x2="988.0" y1="666.0" y2="666.0"/>
+<path data-tip="com-youtube, CPU ITS: 8.9 M steps/s, 0.071× RJS" class="s1" d="M553.8,666.0V571.4Q553.8,568.4 556.8,568.4H563.8Q566.8,568.4 566.8,571.4V666.0Z"><title>com-youtube, CPU ITS: 8.9 M steps/s, 0.071× RJS</title></path>
+<path data-tip="com-youtube, CPU ALS: 3.7 M steps/s, 0.0296× RJS" class="s2" d="M568.8,666.0V590.4Q568.8,587.4 571.8,587.4H578.8Q581.8,587.4 581.8,590.4V666.0Z"><title>com-youtube, CPU ALS: 3.7 M steps/s, 0.0296× RJS</title></path>
+<text class="val" x="590.3" y="505.8" text-anchor="middle">14×</text>
+<path data-tip="com-youtube, CPU RJS: 124.8 M steps/s, 14.08× the fastest other method" class="s3" d="M583.8,666.0V513.8Q583.8,510.8 586.8,510.8H593.8Q596.8,510.8 596.8,513.8V666.0Z"><title>com-youtube, CPU RJS: 124.8 M steps/s, 14.08× the fastest other method</title></path>
+<path data-tip="com-youtube, CPU RVS: 8.8 M steps/s, 0.0703× RJS" class="s4" d="M598.8,666.0V571.6Q598.8,568.6 601.8,568.6H608.8Q611.8,568.6 611.8,571.6V666.0Z"><title>com-youtube, CPU RVS: 8.8 M steps/s, 0.0703× RJS</title></path>
+<text class="tick" x="582.8" y="683.0" text-anchor="middle">YT</text>
+<path data-tip="cit-Patents, CPU ITS: 53.1 M steps/s, 0.505× RJS" class="s1" d="M627.5,666.0V532.4Q627.5,529.4 630.5,529.4H637.5Q640.5,529.4 640.5,532.4V666.0Z"><title>cit-Patents, CPU ITS: 53.1 M steps/s, 0.505× RJS</title></path>
+<path data-tip="cit-Patents, CPU ALS: 39.3 M steps/s, 0.373× RJS" class="s2" d="M642.5,666.0V539.0Q642.5,536.0 645.5,536.0H652.5Q655.5,536.0 655.5,539.0V666.0Z"><title>cit-Patents, CPU ALS: 39.3 M steps/s, 0.373× RJS</title></path>
+<text class="val" x="664.0" y="509.5" text-anchor="middle">2.0×</text>
+<path data-tip="cit-Patents, CPU RJS: 105.3 M steps/s, 1.98× the fastest other method" class="s3" d="M657.5,666.0V517.5Q657.5,514.5 660.5,514.5H667.5Q670.5,514.5 670.5,517.5V666.0Z"><title>cit-Patents, CPU RJS: 105.3 M steps/s, 1.98× the fastest other method</title></path>
+<path data-tip="cit-Patents, CPU RVS: 51.8 M steps/s, 0.492× RJS" class="s4" d="M672.5,666.0V532.9Q672.5,529.9 675.5,529.9H682.5Q685.5,529.9 685.5,532.9V666.0Z"><title>cit-Patents, CPU RVS: 51.8 M steps/s, 0.492× RJS</title></path>
+<text class="tick" x="656.5" y="683.0" text-anchor="middle">CP</text>
+<path data-tip="soc-LiveJournal1, CPU ITS: 11.1 M steps/s, 0.127× RJS" class="s1" d="M701.2,666.0V566.5Q701.2,563.5 704.2,563.5H711.2Q714.2,563.5 714.2,566.5V666.0Z"><title>soc-LiveJournal1, CPU ITS: 11.1 M steps/s, 0.127× RJS</title></path>
+<path data-tip="soc-LiveJournal1, CPU ALS: 7.3 M steps/s, 0.0841× RJS" class="s2" d="M716.2,666.0V575.5Q716.2,572.5 719.2,572.5H726.2Q729.2,572.5 729.2,575.5V666.0Z"><title>soc-LiveJournal1, CPU ALS: 7.3 M steps/s, 0.0841× RJS</title></path>
+<text class="val" x="737.7" y="513.6" text-anchor="middle">7.9×</text>
+<path data-tip="soc-LiveJournal1, CPU RJS: 87.1 M steps/s, 7.87× the fastest other method" class="s3" d="M731.2,666.0V521.6Q731.2,518.6 734.2,518.6H741.2Q744.2,518.6 744.2,521.6V666.0Z"><title>soc-LiveJournal1, CPU RJS: 87.1 M steps/s, 7.87× the fastest other method</title></path>
+<path data-tip="soc-LiveJournal1, CPU RVS: 10.8 M steps/s, 0.124× RJS" class="s4" d="M746.2,666.0V567.0Q746.2,564.0 749.2,564.0H756.2Q759.2,564.0 759.2,567.0V666.0Z"><title>soc-LiveJournal1, CPU RVS: 10.8 M steps/s, 0.124× RJS</title></path>
+<text class="tick" x="730.2" y="683.0" text-anchor="middle">LJ</text>
+<path data-tip="com-orkut, CPU ITS: 3.8 M steps/s, 0.0539× RJS" class="s1" d="M774.8,666.0V589.6Q774.8,586.6 777.8,586.6H784.8Q787.8,586.6 787.8,589.6V666.0Z"><title>com-orkut, CPU ITS: 3.8 M steps/s, 0.0539× RJS</title></path>
+<path data-tip="com-orkut, CPU ALS: 2.6 M steps/s, 0.0371× RJS" class="s2" d="M789.8,666.0V597.7Q789.8,594.7 792.8,594.7H799.8Q802.8,594.7 802.8,597.7V666.0Z"><title>com-orkut, CPU ALS: 2.6 M steps/s, 0.0371× RJS</title></path>
+<text class="val" x="811.3" y="518.0" text-anchor="middle">19×</text>
+<path data-tip="com-orkut, CPU RJS: 71.1 M steps/s, 18.57× the fastest other method" class="s3" d="M804.8,666.0V526.0Q804.8,523.0 807.8,523.0H814.8Q817.8,523.0 817.8,526.0V666.0Z"><title>com-orkut, CPU RJS: 71.1 M steps/s, 18.57× the fastest other method</title></path>
+<path data-tip="com-orkut, CPU RVS: 3.8 M steps/s, 0.053× RJS" class="s4" d="M819.8,666.0V590.0Q819.8,587.0 822.8,587.0H829.8Q832.8,587.0 832.8,590.0V666.0Z"><title>com-orkut, CPU RVS: 3.8 M steps/s, 0.053× RJS</title></path>
+<text class="tick" x="803.8" y="683.0" text-anchor="middle">OK</text>
+<path data-tip="eu-2015-host, CPU ITS: 1.4 M steps/s, 0.0201× RJS" class="s1" d="M848.5,666.0V612.0Q848.5,609.0 851.5,609.0H858.5Q861.5,609.0 861.5,612.0V666.0Z"><title>eu-2015-host, CPU ITS: 1.4 M steps/s, 0.0201× RJS</title></path>
+<path data-tip="eu-2015-host, CPU ALS: 0.6 M steps/s, 0.00851× RJS" class="s2" d="M863.5,666.0V630.7Q863.5,627.7 866.5,627.7H873.5Q876.5,627.7 876.5,630.7V666.0Z"><title>eu-2015-host, CPU ALS: 0.6 M steps/s, 0.00851× RJS</title></path>
+<text class="val" x="885.0" y="519.0" text-anchor="middle">50×</text>
+<path data-tip="eu-2015-host, CPU RJS: 68.2 M steps/s, 49.74× the fastest other method" class="s3" d="M878.5,666.0V527.0Q878.5,524.0 881.5,524.0H888.5Q891.5,524.0 891.5,527.0V666.0Z"><title>eu-2015-host, CPU RJS: 68.2 M steps/s, 49.74× the fastest other method</title></path>
+<path data-tip="eu-2015-host, CPU RVS: 1.4 M steps/s, 0.0201× RJS" class="s4" d="M893.5,666.0V612.0Q893.5,609.0 896.5,609.0H903.5Q906.5,609.0 906.5,612.0V666.0Z"><title>eu-2015-host, CPU RVS: 1.4 M steps/s, 0.0201× RJS</title></path>
+<text class="tick" x="877.5" y="683.0" text-anchor="middle">EU*</text>
+<path data-tip="arabic-2005, CPU ITS: 0.8 M steps/s, 0.00628× RJS" class="s1" d="M922.2,666.0V624.8Q922.2,621.8 925.2,621.8H932.2Q935.2,621.8 935.2,624.8V666.0Z"><title>arabic-2005, CPU ITS: 0.8 M steps/s, 0.00628× RJS</title></path>
+<path data-tip="arabic-2005, CPU ALS: 0.3 M steps/s, 0.00264× RJS" class="s2" d="M937.2,666.0V643.7Q937.2,640.7 940.2,640.7H947.2Q950.2,640.7 950.2,643.7V666.0Z"><title>arabic-2005, CPU ALS: 0.3 M steps/s, 0.00264× RJS</title></path>
+<text class="val" x="958.7" y="506.5" text-anchor="middle">159×</text>
+<path data-tip="arabic-2005, CPU RJS: 121.0 M steps/s, 159.26× the fastest other method" class="s3" d="M952.2,666.0V514.5Q952.2,511.5 955.2,511.5H962.2Q965.2,511.5 965.2,514.5V666.0Z"><title>arabic-2005, CPU RJS: 121.0 M steps/s, 159.26× the fastest other method</title></path>
+<path data-tip="arabic-2005, CPU RVS: 0.8 M steps/s, 0.00628× RJS" class="s4" d="M967.2,666.0V624.8Q967.2,621.8 970.2,621.8H977.2Q980.2,621.8 980.2,624.8V666.0Z"><title>arabic-2005, CPU RVS: 0.8 M steps/s, 0.00628× RJS</title></path>
+<text class="tick" x="951.2" y="683.0" text-anchor="middle">AB*</text>
+<text class="tick" transform="translate(512.0,548.0) rotate(-90)" text-anchor="middle">M steps/s (log)</text>
+<text class="row" x="46.0" y="722.0" text-anchor="start">Metapath</text>
+<text class="tick" x="126.8" y="722.0" text-anchor="start">only edges whose label follows the schema 0-1-2-3-4, 5 steps</text>
+<text class="ttl" x="46.0" y="748.0" text-anchor="start">GPU only</text>
+<text class="tick" x="40.0" y="1007.5" text-anchor="end">0.1</text>
+<line class="grid" x1="46.0" x2="488.0" y1="953.9" y2="953.9"/>
+<text class="tick" x="40.0" y="957.4" text-anchor="end">1</text>
+<line class="grid" x1="46.0" x2="488.0" y1="903.7" y2="903.7"/>
+<text class="tick" x="40.0" y="907.2" text-anchor="end">10</text>
+<line class="grid" x1="46.0" x2="488.0" y1="853.6" y2="853.6"/>
+<text class="tick" x="40.0" y="857.1" text-anchor="end">100</text>
+<line class="grid" x1="46.0" x2="488.0" y1="803.5" y2="803.5"/>
+<text class="tick" x="40.0" y="807.0" text-anchor="end">1,000</text>
+<line class="base" x1="46.0" x2="488.0" y1="1004.0" y2="1004.0"/>
+<path data-tip="com-youtube, GPU ITS: 84.0 M steps/s, 0.178× RJS" class="s1" d="M53.8,1004.0V860.4Q53.8,857.4 56.8,857.4H63.8Q66.8,857.4 66.8,860.4V1004.0Z"><title>com-youtube, GPU ITS: 84.0 M steps/s, 0.178× RJS</title></path>
+<path data-tip="com-youtube, GPU ALS: 6.8 M steps/s, 0.0144× RJS" class="s2" d="M68.8,1004.0V915.2Q68.8,912.2 71.8,912.2H78.8Q81.8,912.2 81.8,915.2V1004.0Z"><title>com-youtube, GPU ALS: 6.8 M steps/s, 0.0144× RJS</title></path>
+<text class="val" x="90.3" y="814.9" text-anchor="middle">2.9×</text>
+<path data-tip="com-youtube, GPU RJS: 471.5 M steps/s, 2.92× the fastest other method" class="s3" d="M83.8,1004.0V822.9Q83.8,819.9 86.8,819.9H93.8Q96.8,819.9 96.8,822.9V1004.0Z"><title>com-youtube, GPU RJS: 471.5 M steps/s, 2.92× the fastest other method</title></path>
+<path data-tip="com-youtube, GPU RVS: 161.3 M steps/s, 0.342× RJS" class="s4" d="M98.8,1004.0V846.2Q98.8,843.2 101.8,843.2H108.8Q111.8,843.2 111.8,846.2V1004.0Z"><title>com-youtube, GPU RVS: 161.3 M steps/s, 0.342× RJS</title></path>
+<text class="tick" x="82.8" y="1021.0" text-anchor="middle">YT</text>
+<path data-tip="cit-Patents, GPU ITS: 426.5 M steps/s, 0.574× RJS" class="s1" d="M127.5,1004.0V825.0Q127.5,822.0 130.5,822.0H137.5Q140.5,822.0 140.5,825.0V1004.0Z"><title>cit-Patents, GPU ITS: 426.5 M steps/s, 0.574× RJS</title></path>
+<path data-tip="cit-Patents, GPU ALS: 203.8 M steps/s, 0.274× RJS" class="s2" d="M142.5,1004.0V841.1Q142.5,838.1 145.5,838.1H152.5Q155.5,838.1 155.5,841.1V1004.0Z"><title>cit-Patents, GPU ALS: 203.8 M steps/s, 0.274× RJS</title></path>
+<text class="val" x="164.0" y="804.9" text-anchor="middle">1.3×</text>
+<path data-tip="cit-Patents, GPU RJS: 743.5 M steps/s, 1.34× the fastest other method" class="s3" d="M157.5,1004.0V812.9Q157.5,809.9 160.5,809.9H167.5Q170.5,809.9 170.5,812.9V1004.0Z"><title>cit-Patents, GPU RJS: 743.5 M steps/s, 1.34× the fastest other method</title></path>
+<path data-tip="cit-Patents, GPU RVS: 555.1 M steps/s, 0.747× RJS" class="s4" d="M172.5,1004.0V819.3Q172.5,816.3 175.5,816.3H182.5Q185.5,816.3 185.5,819.3V1004.0Z"><title>cit-Patents, GPU RVS: 555.1 M steps/s, 0.747× RJS</title></path>
+<text class="tick" x="156.5" y="1021.0" text-anchor="middle">CP</text>
+<path data-tip="soc-LiveJournal1, GPU ITS: 271.1 M steps/s, 0.441× RJS" class="s1" d="M201.2,1004.0V834.9Q201.2,831.9 204.2,831.9H211.2Q214.2,831.9 214.2,834.9V1004.0Z"><title>soc-LiveJournal1, GPU ITS: 271.1 M steps/s, 0.441× RJS</title></path>
+<path data-tip="soc-LiveJournal1, GPU ALS: 54.3 M steps/s, 0.0883× RJS" class="s2" d="M216.2,1004.0V869.9Q216.2,866.9 219.2,866.9H226.2Q229.2,866.9 229.2,869.9V1004.0Z"><title>soc-LiveJournal1, GPU ALS: 54.3 M steps/s, 0.0883× RJS</title></path>
+<text class="val" x="237.7" y="809.1" text-anchor="middle">1.5×</text>
+<path data-tip="soc-LiveJournal1, GPU RJS: 615.2 M steps/s, 1.53× the fastest other method" class="s3" d="M231.2,1004.0V817.1Q231.2,814.1 234.2,814.1H241.2Q244.2,814.1 244.2,817.1V1004.0Z"><title>soc-LiveJournal1, GPU RJS: 615.2 M steps/s, 1.53× the fastest other method</title></path>
+<path data-tip="soc-LiveJournal1, GPU RVS: 402.6 M steps/s, 0.654× RJS" class="s4" d="M246.2,1004.0V826.3Q246.2,823.3 249.2,823.3H256.2Q259.2,823.3 259.2,826.3V1004.0Z"><title>soc-LiveJournal1, GPU RVS: 402.6 M steps/s, 0.654× RJS</title></path>
+<text class="tick" x="230.2" y="1021.0" text-anchor="middle">LJ</text>
+<path data-tip="com-orkut, GPU ITS: 118.5 M steps/s, 0.252× RJS" class="s1" d="M274.8,1004.0V852.9Q274.8,849.9 277.8,849.9H284.8Q287.8,849.9 287.8,852.9V1004.0Z"><title>com-orkut, GPU ITS: 118.5 M steps/s, 0.252× RJS</title></path>
+<path data-tip="com-orkut, GPU ALS: 17.3 M steps/s, 0.0368× RJS" class="s2" d="M289.8,1004.0V894.8Q289.8,891.8 292.8,891.8H299.8Q302.8,891.8 302.8,894.8V1004.0Z"><title>com-orkut, GPU ALS: 17.3 M steps/s, 0.0368× RJS</title></path>
+<text class="val" x="311.3" y="814.9" text-anchor="middle">2.1×</text>
+<path data-tip="com-orkut, GPU RJS: 469.7 M steps/s, 2.14× the fastest other method" class="s3" d="M304.8,1004.0V822.9Q304.8,819.9 307.8,819.9H314.8Q317.8,819.9 317.8,822.9V1004.0Z"><title>com-orkut, GPU RJS: 469.7 M steps/s, 2.14× the fastest other method</title></path>
+<path data-tip="com-orkut, GPU RVS: 219.9 M steps/s, 0.468× RJS" class="s4" d="M319.8,1004.0V839.5Q319.8,836.5 322.8,836.5H329.8Q332.8,836.5 332.8,839.5V1004.0Z"><title>com-orkut, GPU RVS: 219.9 M steps/s, 0.468× RJS</title></path>
+<text class="tick" x="303.8" y="1021.0" text-anchor="middle">OK</text>
+<path data-tip="eu-2015-host, GPU ITS: 7.1 M steps/s, 0.0184× RJS" class="s1" d="M348.5,1004.0V914.3Q348.5,911.3 351.5,911.3H358.5Q361.5,911.3 361.5,914.3V1004.0Z"><title>eu-2015-host, GPU ITS: 7.1 M steps/s, 0.0184× RJS</title></path>
+<path data-tip="eu-2015-host, GPU ALS: 0.8 M steps/s, 0.00196× RJS" class="s2" d="M363.5,1004.0V963.1Q363.5,960.1 366.5,960.1H373.5Q376.5,960.1 376.5,963.1V1004.0Z"><title>eu-2015-host, GPU ALS: 0.8 M steps/s, 0.00196× RJS</title></path>
+<text class="val" x="385.0" y="819.4" text-anchor="middle">9.6×</text>
+<path data-tip="eu-2015-host, GPU RJS: 382.9 M steps/s, 9.57× the fastest other method" class="s3" d="M378.5,1004.0V827.4Q378.5,824.4 381.5,824.4H388.5Q391.5,824.4 391.5,827.4V1004.0Z"><title>eu-2015-host, GPU RJS: 382.9 M steps/s, 9.57× the fastest other method</title></path>
+<path data-tip="eu-2015-host, GPU RVS: 40.0 M steps/s, 0.105× RJS" class="s4" d="M393.5,1004.0V876.5Q393.5,873.5 396.5,873.5H403.5Q406.5,873.5 406.5,876.5V1004.0Z"><title>eu-2015-host, GPU RVS: 40.0 M steps/s, 0.105× RJS</title></path>
+<text class="tick" x="377.5" y="1021.0" text-anchor="middle">EU*</text>
+<path data-tip="arabic-2005, GPU ITS: 4.0 M steps/s, 0.00909× RJS" class="s1" d="M422.2,1004.0V926.5Q422.2,923.5 425.2,923.5H432.2Q435.2,923.5 435.2,926.5V1004.0Z"><title>arabic-2005, GPU ITS: 4.0 M steps/s, 0.00909× RJS</title></path>
+<path data-tip="arabic-2005, GPU ALS: 0.4 M steps/s, 0.000945× RJS" class="s2" d="M437.2,1004.0V975.8Q437.2,972.8 440.2,972.8H447.2Q450.2,972.8 450.2,975.8V1004.0Z"><title>arabic-2005, GPU ALS: 0.4 M steps/s, 0.000945× RJS</title></path>
+<text class="val" x="458.7" y="816.1" text-anchor="middle">19×</text>
+<path data-tip="arabic-2005, GPU RJS: 444.4 M steps/s, 19.30× the fastest other method" class="s3" d="M452.2,1004.0V824.1Q452.2,821.1 455.2,821.1H462.2Q465.2,821.1 465.2,824.1V1004.0Z"><title>arabic-2005, GPU RJS: 444.4 M steps/s, 19.30× the fastest other method</title></path>
+<path data-tip="arabic-2005, GPU RVS: 23.0 M steps/s, 0.0518× RJS" class="s4" d="M467.2,1004.0V888.6Q467.2,885.6 470.2,885.6H477.2Q480.2,885.6 480.2,888.6V1004.0Z"><title>arabic-2005, GPU RVS: 23.0 M steps/s, 0.0518× RJS</title></path>
+<text class="tick" x="451.2" y="1021.0" text-anchor="middle">AB*</text>
+<text class="tick" transform="translate(12.0,886.0) rotate(-90)" text-anchor="middle">M steps/s (log)</text>
+<text class="ttl" x="546.0" y="748.0" text-anchor="start">CPU only</text>
+<text class="tick" x="611.6" y="748.0" text-anchor="start">20 threads</text>
+<text class="tick" x="540.0" y="1007.5" text-anchor="end">0.1</text>
+<line class="grid" x1="546.0" x2="988.0" y1="953.9" y2="953.9"/>
+<text class="tick" x="540.0" y="957.4" text-anchor="end">1</text>
+<line class="grid" x1="546.0" x2="988.0" y1="903.7" y2="903.7"/>
+<text class="tick" x="540.0" y="907.2" text-anchor="end">10</text>
+<line class="grid" x1="546.0" x2="988.0" y1="853.6" y2="853.6"/>
+<text class="tick" x="540.0" y="857.1" text-anchor="end">100</text>
+<line class="grid" x1="546.0" x2="988.0" y1="803.5" y2="803.5"/>
+<text class="tick" x="540.0" y="807.0" text-anchor="end">1,000</text>
+<line class="base" x1="546.0" x2="988.0" y1="1004.0" y2="1004.0"/>
+<path data-tip="com-youtube, CPU ITS: 28.9 M steps/s, 0.237× RJS" class="s1" d="M553.8,1004.0V883.7Q553.8,880.7 556.8,880.7H563.8Q566.8,880.7 566.8,883.7V1004.0Z"><title>com-youtube, CPU ITS: 28.9 M steps/s, 0.237× RJS</title></path>
+<path data-tip="com-youtube, CPU ALS: 6.2 M steps/s, 0.0511× RJS" class="s2" d="M568.8,1004.0V917.1Q568.8,914.1 571.8,914.1H578.8Q581.8,914.1 581.8,917.1V1004.0Z"><title>com-youtube, CPU ALS: 6.2 M steps/s, 0.0511× RJS</title></path>
+<text class="val" x="590.3" y="844.4" text-anchor="middle">3.7×</text>
+<path data-tip="com-youtube, CPU RJS: 121.6 M steps/s, 3.71× the fastest other method" class="s3" d="M583.8,1004.0V852.4Q583.8,849.4 586.8,849.4H593.8Q596.8,849.4 596.8,852.4V1004.0Z"><title>com-youtube, CPU RJS: 121.6 M steps/s, 3.71× the fastest other method</title></path>
+<path data-tip="com-youtube, CPU RVS: 32.8 M steps/s, 0.269× RJS" class="s4" d="M598.8,1004.0V880.9Q598.8,877.9 601.8,877.9H608.8Q611.8,877.9 611.8,880.9V1004.0Z"><title>com-youtube, CPU RVS: 32.8 M steps/s, 0.269× RJS</title></path>
+<text class="tick" x="582.8" y="1021.0" text-anchor="middle">YT</text>
+<path data-tip="cit-Patents, CPU ITS: 87.2 M steps/s, 0.933× RJS" class="s1" d="M627.5,1004.0V859.6Q627.5,856.6 630.5,856.6H637.5Q640.5,856.6 640.5,859.6V1004.0Z"><title>cit-Patents, CPU ITS: 87.2 M steps/s, 0.933× RJS</title></path>
+<path data-tip="cit-Patents, CPU ALS: 59.5 M steps/s, 0.637× RJS" class="s2" d="M642.5,1004.0V867.9Q642.5,864.9 645.5,864.9H652.5Q655.5,864.9 655.5,867.9V1004.0Z"><title>cit-Patents, CPU ALS: 59.5 M steps/s, 0.637× RJS</title></path>
+<text class="val" x="664.0" y="850.0" text-anchor="middle">0.996×</text>
+<path data-tip="cit-Patents, CPU RJS: 93.4 M steps/s, 1.00× the fastest other method" class="s3" d="M657.5,1004.0V858.1Q657.5,855.1 660.5,855.1H667.5Q670.5,855.1 670.5,858.1V1004.0Z"><title>cit-Patents, CPU RJS: 93.4 M steps/s, 1.00× the fastest other method</title></path>
+<path data-tip="cit-Patents, CPU RVS: 93.7 M steps/s, 1× RJS" class="s4" d="M672.5,1004.0V858.0Q672.5,855.0 675.5,855.0H682.5Q685.5,855.0 685.5,858.0V1004.0Z"><title>cit-Patents, CPU RVS: 93.7 M steps/s, 1× RJS</title></path>
+<text class="tick" x="656.5" y="1021.0" text-anchor="middle">CP</text>
+<path data-tip="soc-LiveJournal1, CPU ITS: 50.9 M steps/s, 0.635× RJS" class="s1" d="M701.2,1004.0V871.3Q701.2,868.3 704.2,868.3H711.2Q714.2,868.3 714.2,871.3V1004.0Z"><title>soc-LiveJournal1, CPU ITS: 50.9 M steps/s, 0.635× RJS</title></path>
+<path data-tip="soc-LiveJournal1, CPU ALS: 20.6 M steps/s, 0.257× RJS" class="s2" d="M716.2,1004.0V891.0Q716.2,888.0 719.2,888.0H726.2Q729.2,888.0 729.2,891.0V1004.0Z"><title>soc-LiveJournal1, CPU ALS: 20.6 M steps/s, 0.257× RJS</title></path>
+<text class="val" x="737.7" y="853.4" text-anchor="middle">1.5×</text>
+<path data-tip="soc-LiveJournal1, CPU RJS: 80.2 M steps/s, 1.48× the fastest other method" class="s3" d="M731.2,1004.0V861.4Q731.2,858.4 734.2,858.4H741.2Q744.2,858.4 744.2,861.4V1004.0Z"><title>soc-LiveJournal1, CPU RJS: 80.2 M steps/s, 1.48× the fastest other method</title></path>
+<path data-tip="soc-LiveJournal1, CPU RVS: 54.1 M steps/s, 0.675× RJS" class="s4" d="M746.2,1004.0V870.0Q746.2,867.0 749.2,867.0H756.2Q759.2,867.0 759.2,870.0V1004.0Z"><title>soc-LiveJournal1, CPU RVS: 54.1 M steps/s, 0.675× RJS</title></path>
+<text class="tick" x="730.2" y="1021.0" text-anchor="middle">LJ</text>
+<path data-tip="com-orkut, CPU ITS: 29.6 M steps/s, 0.469× RJS" class="s1" d="M774.8,1004.0V883.1Q774.8,880.1 777.8,880.1H784.8Q787.8,880.1 787.8,883.1V1004.0Z"><title>com-orkut, CPU ITS: 29.6 M steps/s, 0.469× RJS</title></path>
+<path data-tip="com-orkut, CPU ALS: 9.5 M steps/s, 0.151× RJS" class="s2" d="M789.8,1004.0V907.8Q789.8,904.8 792.8,904.8H799.8Q802.8,904.8 802.8,907.8V1004.0Z"><title>com-orkut, CPU ALS: 9.5 M steps/s, 0.151× RJS</title></path>
+<text class="val" x="811.3" y="858.6" text-anchor="middle">2.0×</text>
+<path data-tip="com-orkut, CPU RJS: 63.1 M steps/s, 1.99× the fastest other method" class="s3" d="M804.8,1004.0V866.6Q804.8,863.6 807.8,863.6H814.8Q817.8,863.6 817.8,866.6V1004.0Z"><title>com-orkut, CPU RJS: 63.1 M steps/s, 1.99× the fastest other method</title></path>
+<path data-tip="com-orkut, CPU RVS: 31.7 M steps/s, 0.502× RJS" class="s4" d="M819.8,1004.0V881.6Q819.8,878.6 822.8,878.6H829.8Q832.8,878.6 832.8,881.6V1004.0Z"><title>com-orkut, CPU RVS: 31.7 M steps/s, 0.502× RJS</title></path>
+<text class="tick" x="803.8" y="1021.0" text-anchor="middle">OK</text>
+<path data-tip="eu-2015-host, CPU ITS: 4.5 M steps/s, 0.0737× RJS" class="s1" d="M848.5,1004.0V924.1Q848.5,921.1 851.5,921.1H858.5Q861.5,921.1 861.5,924.1V1004.0Z"><title>eu-2015-host, CPU ITS: 4.5 M steps/s, 0.0737× RJS</title></path>
+<path data-tip="eu-2015-host, CPU ALS: 0.9 M steps/s, 0.0152× RJS" class="s2" d="M863.5,1004.0V958.5Q863.5,955.5 866.5,955.5H873.5Q876.5,955.5 876.5,958.5V1004.0Z"><title>eu-2015-host, CPU ALS: 0.9 M steps/s, 0.0152× RJS</title></path>
+<text class="val" x="885.0" y="859.4" text-anchor="middle">12×</text>
+<path data-tip="eu-2015-host, CPU RJS: 61.0 M steps/s, 12.18× the fastest other method" class="s3" d="M878.5,1004.0V867.4Q878.5,864.4 881.5,864.4H888.5Q891.5,864.4 891.5,867.4V1004.0Z"><title>eu-2015-host, CPU RJS: 61.0 M steps/s, 12.18× the fastest other method</title></path>
+<path data-tip="eu-2015-host, CPU RVS: 5.0 M steps/s, 0.0821× RJS" class="s4" d="M893.5,1004.0V921.8Q893.5,918.8 896.5,918.8H903.5Q906.5,918.8 906.5,921.8V1004.0Z"><title>eu-2015-host, CPU RVS: 5.0 M steps/s, 0.0821× RJS</title></path>
+<text class="tick" x="877.5" y="1021.0" text-anchor="middle">EU*</text>
+<path data-tip="arabic-2005, CPU ITS: 2.6 M steps/s, 0.0359× RJS" class="s1" d="M922.2,1004.0V936.1Q922.2,933.1 925.2,933.1H932.2Q935.2,933.1 935.2,936.1V1004.0Z"><title>arabic-2005, CPU ITS: 2.6 M steps/s, 0.0359× RJS</title></path>
+<path data-tip="arabic-2005, CPU ALS: 0.5 M steps/s, 0.00719× RJS" class="s2" d="M937.2,1004.0V971.1Q937.2,968.1 940.2,968.1H947.2Q950.2,968.1 950.2,971.1V1004.0Z"><title>arabic-2005, CPU ALS: 0.5 M steps/s, 0.00719× RJS</title></path>
+<text class="val" x="958.7" y="855.7" text-anchor="middle">25×</text>
+<path data-tip="arabic-2005, CPU RJS: 72.4 M steps/s, 24.53× the fastest other method" class="s3" d="M952.2,1004.0V863.7Q952.2,860.7 955.2,860.7H962.2Q965.2,860.7 965.2,863.7V1004.0Z"><title>arabic-2005, CPU RJS: 72.4 M steps/s, 24.53× the fastest other method</title></path>
+<path data-tip="arabic-2005, CPU RVS: 3.0 M steps/s, 0.0408× RJS" class="s4" d="M967.2,1004.0V933.3Q967.2,930.3 970.2,930.3H977.2Q980.2,930.3 980.2,933.3V1004.0Z"><title>arabic-2005, CPU RVS: 3.0 M steps/s, 0.0408× RJS</title></path>
+<text class="tick" x="951.2" y="1021.0" text-anchor="middle">AB*</text>
+<text class="tick" transform="translate(512.0,886.0) rotate(-90)" text-anchor="middle">M steps/s (log)</text>
+<text class="row" x="46.0" y="1060.0" text-anchor="start">Metapath_weighted</text>
+<text class="tick" x="204.2" y="1060.0" text-anchor="start">Metapath weighted by the edge weight, 5 steps</text>
+<text class="ttl" x="46.0" y="1086.0" text-anchor="start">GPU only</text>
+<text class="tick" x="40.0" y="1345.5" text-anchor="end">0.1</text>
+<line class="grid" x1="46.0" x2="488.0" y1="1291.9" y2="1291.9"/>
+<text class="tick" x="40.0" y="1295.4" text-anchor="end">1</text>
+<line class="grid" x1="46.0" x2="488.0" y1="1241.7" y2="1241.7"/>
+<text class="tick" x="40.0" y="1245.2" text-anchor="end">10</text>
+<line class="grid" x1="46.0" x2="488.0" y1="1191.6" y2="1191.6"/>
+<text class="tick" x="40.0" y="1195.1" text-anchor="end">100</text>
+<line class="grid" x1="46.0" x2="488.0" y1="1141.5" y2="1141.5"/>
+<text class="tick" x="40.0" y="1145.0" text-anchor="end">1,000</text>
+<line class="base" x1="46.0" x2="488.0" y1="1342.0" y2="1342.0"/>
+<path data-tip="com-youtube, GPU ITS: 72.3 M steps/s, 0.276× RJS" class="s1" d="M53.8,1342.0V1201.7Q53.8,1198.7 56.8,1198.7H63.8Q66.8,1198.7 66.8,1201.7V1342.0Z"><title>com-youtube, GPU ITS: 72.3 M steps/s, 0.276× RJS</title></path>
+<path data-tip="com-youtube, GPU ALS: 6.6 M steps/s, 0.0253× RJS" class="s2" d="M68.8,1342.0V1253.7Q68.8,1250.7 71.8,1250.7H78.8Q81.8,1250.7 81.8,1253.7V1342.0Z"><title>com-youtube, GPU ALS: 6.6 M steps/s, 0.0253× RJS</title></path>
+<text class="val" x="90.3" y="1165.7" text-anchor="middle">1.8×</text>
+<path data-tip="com-youtube, GPU RJS: 261.9 M steps/s, 1.84× the fastest other method" class="s3" d="M83.8,1342.0V1173.7Q83.8,1170.7 86.8,1170.7H93.8Q96.8,1170.7 96.8,1173.7V1342.0Z"><title>com-youtube, GPU RJS: 261.9 M steps/s, 1.84× the fastest other method</title></path>
+<path data-tip="com-youtube, GPU RVS: 142.3 M steps/s, 0.543× RJS" class="s4" d="M98.8,1342.0V1186.9Q98.8,1183.9 101.8,1183.9H108.8Q111.8,1183.9 111.8,1186.9V1342.0Z"><title>com-youtube, GPU RVS: 142.3 M steps/s, 0.543× RJS</title></path>
+<text class="tick" x="82.8" y="1359.0" text-anchor="middle">YT</text>
+<path data-tip="cit-Patents, GPU ITS: 420.5 M steps/s, 1.31× RJS" class="s1" d="M127.5,1342.0V1163.3Q127.5,1160.3 130.5,1160.3H137.5Q140.5,1160.3 140.5,1163.3V1342.0Z"><title>cit-Patents, GPU ITS: 420.5 M steps/s, 1.31× RJS</title></path>
+<path data-tip="cit-Patents, GPU ALS: 204.0 M steps/s, 0.636× RJS" class="s2" d="M142.5,1342.0V1179.1Q142.5,1176.1 145.5,1176.1H152.5Q155.5,1176.1 155.5,1179.1V1342.0Z"><title>cit-Patents, GPU ALS: 204.0 M steps/s, 0.636× RJS</title></path>
+<text class="val" x="164.0" y="1151.5" text-anchor="middle">0.638×</text>
+<path data-tip="cit-Patents, GPU RJS: 320.5 M steps/s, 0.64× the fastest other method" class="s3" d="M157.5,1342.0V1169.3Q157.5,1166.3 160.5,1166.3H167.5Q170.5,1166.3 170.5,1169.3V1342.0Z"><title>cit-Patents, GPU RJS: 320.5 M steps/s, 0.64× the fastest other method</title></path>
+<path data-tip="cit-Patents, GPU RVS: 502.5 M steps/s, 1.57× RJS" class="s4" d="M172.5,1342.0V1159.5Q172.5,1156.5 175.5,1156.5H182.5Q185.5,1156.5 185.5,1159.5V1342.0Z"><title>cit-Patents, GPU RVS: 502.5 M steps/s, 1.57× RJS</title></path>
+<text class="tick" x="156.5" y="1359.0" text-anchor="middle">CP</text>
+<path data-tip="soc-LiveJournal1, GPU ITS: 192.7 M steps/s, 0.824× RJS" class="s1" d="M201.2,1342.0V1180.3Q201.2,1177.3 204.2,1177.3H211.2Q214.2,1177.3 214.2,1180.3V1342.0Z"><title>soc-LiveJournal1, GPU ITS: 192.7 M steps/s, 0.824× RJS</title></path>
+<path data-tip="soc-LiveJournal1, GPU ALS: 49.2 M steps/s, 0.211× RJS" class="s2" d="M216.2,1342.0V1210.0Q216.2,1207.0 219.2,1207.0H226.2Q229.2,1207.0 229.2,1210.0V1342.0Z"><title>soc-LiveJournal1, GPU ALS: 49.2 M steps/s, 0.211× RJS</title></path>
+<text class="val" x="237.7" y="1165.5" text-anchor="middle">0.888×</text>
+<path data-tip="soc-LiveJournal1, GPU RJS: 233.8 M steps/s, 0.89× the fastest other method" class="s3" d="M231.2,1342.0V1176.1Q231.2,1173.1 234.2,1173.1H241.2Q244.2,1173.1 244.2,1176.1V1342.0Z"><title>soc-LiveJournal1, GPU RJS: 233.8 M steps/s, 0.89× the fastest other method</title></path>
+<path data-tip="soc-LiveJournal1, GPU RVS: 263.3 M steps/s, 1.13× RJS" class="s4" d="M246.2,1342.0V1173.5Q246.2,1170.5 249.2,1170.5H256.2Q259.2,1170.5 259.2,1173.5V1342.0Z"><title>soc-LiveJournal1, GPU RVS: 263.3 M steps/s, 1.13× RJS</title></path>
+<text class="tick" x="230.2" y="1359.0" text-anchor="middle">LJ</text>
+<path data-tip="com-orkut, GPU ITS: 74.8 M steps/s, 0.439× RJS" class="s1" d="M274.8,1342.0V1200.9Q274.8,1197.9 277.8,1197.9H284.8Q287.8,1197.9 287.8,1200.9V1342.0Z"><title>com-orkut, GPU ITS: 74.8 M steps/s, 0.439× RJS</title></path>
+<path data-tip="com-orkut, GPU ALS: 15.6 M steps/s, 0.0917× RJS" class="s2" d="M289.8,1342.0V1235.0Q289.8,1232.0 292.8,1232.0H299.8Q302.8,1232.0 302.8,1235.0V1342.0Z"><title>com-orkut, GPU ALS: 15.6 M steps/s, 0.0917× RJS</title></path>
+<text class="val" x="311.3" y="1175.0" text-anchor="middle">1.5×</text>
+<path data-tip="com-orkut, GPU RJS: 170.5 M steps/s, 1.52× the fastest other method" class="s3" d="M304.8,1342.0V1183.0Q304.8,1180.0 307.8,1180.0H314.8Q317.8,1180.0 317.8,1183.0V1342.0Z"><title>com-orkut, GPU RJS: 170.5 M steps/s, 1.52× the fastest other method</title></path>
+<path data-tip="com-orkut, GPU RVS: 111.8 M steps/s, 0.656× RJS" class="s4" d="M319.8,1342.0V1192.2Q319.8,1189.2 322.8,1189.2H329.8Q332.8,1189.2 332.8,1192.2V1342.0Z"><title>com-orkut, GPU RVS: 111.8 M steps/s, 0.656× RJS</title></path>
+<text class="tick" x="303.8" y="1359.0" text-anchor="middle">OK</text>
+<path data-tip="eu-2015-host, GPU ITS: 6.3 M steps/s, 0.0378× RJS" class="s1" d="M348.5,1342.0V1254.9Q348.5,1251.9 351.5,1251.9H358.5Q361.5,1251.9 361.5,1254.9V1342.0Z"><title>eu-2015-host, GPU ITS: 6.3 M steps/s, 0.0378× RJS</title></path>
+<path data-tip="eu-2015-host, GPU ALS: 0.7 M steps/s, 0.0044× RJS" class="s2" d="M363.5,1342.0V1301.7Q363.5,1298.7 366.5,1298.7H373.5Q376.5,1298.7 376.5,1301.7V1342.0Z"><title>eu-2015-host, GPU ALS: 0.7 M steps/s, 0.0044× RJS</title></path>
+<text class="val" x="385.0" y="1175.6" text-anchor="middle">5.8×</text>
+<path data-tip="eu-2015-host, GPU RJS: 166.0 M steps/s, 5.77× the fastest other method" class="s3" d="M378.5,1342.0V1183.6Q378.5,1180.6 381.5,1180.6H388.5Q391.5,1180.6 391.5,1183.6V1342.0Z"><title>eu-2015-host, GPU RJS: 166.0 M steps/s, 5.77× the fastest other method</title></path>
+<path data-tip="eu-2015-host, GPU RVS: 28.8 M steps/s, 0.173× RJS" class="s4" d="M393.5,1342.0V1221.7Q393.5,1218.7 396.5,1218.7H403.5Q406.5,1218.7 406.5,1221.7V1342.0Z"><title>eu-2015-host, GPU RVS: 28.8 M steps/s, 0.173× RJS</title></path>
+<text class="tick" x="377.5" y="1359.0" text-anchor="middle">EU*</text>
+<path data-tip="arabic-2005, GPU ITS: 3.7 M steps/s, 0.023× RJS" class="s1" d="M422.2,1342.0V1266.2Q422.2,1263.2 425.2,1263.2H432.2Q435.2,1263.2 435.2,1266.2V1342.0Z"><title>arabic-2005, GPU ITS: 3.7 M steps/s, 0.023× RJS</title></path>
+<path data-tip="arabic-2005, GPU ALS: 0.4 M steps/s, 0.00259× RJS" class="s2" d="M437.2,1342.0V1313.8Q437.2,1310.8 440.2,1310.8H447.2Q450.2,1310.8 450.2,1313.8V1342.0Z"><title>arabic-2005, GPU ALS: 0.4 M steps/s, 0.00259× RJS</title></path>
+<text class="val" x="458.7" y="1176.1" text-anchor="middle">8.5×</text>
+<path data-tip="arabic-2005, GPU RJS: 162.2 M steps/s, 8.45× the fastest other method" class="s3" d="M452.2,1342.0V1184.1Q452.2,1181.1 455.2,1181.1H462.2Q465.2,1181.1 465.2,1184.1V1342.0Z"><title>arabic-2005, GPU RJS: 162.2 M steps/s, 8.45× the fastest other method</title></path>
+<path data-tip="arabic-2005, GPU RVS: 19.2 M steps/s, 0.118× RJS" class="s4" d="M467.2,1342.0V1230.6Q467.2,1227.6 470.2,1227.6H477.2Q480.2,1227.6 480.2,1230.6V1342.0Z"><title>arabic-2005, GPU RVS: 19.2 M steps/s, 0.118× RJS</title></path>
+<text class="tick" x="451.2" y="1359.0" text-anchor="middle">AB*</text>
+<text class="tick" transform="translate(12.0,1224.0) rotate(-90)" text-anchor="middle">M steps/s (log)</text>
+<text class="ttl" x="546.0" y="1086.0" text-anchor="start">CPU only</text>
+<text class="tick" x="611.6" y="1086.0" text-anchor="start">20 threads</text>
+<text class="tick" x="540.0" y="1345.5" text-anchor="end">0.1</text>
+<line class="grid" x1="546.0" x2="988.0" y1="1291.9" y2="1291.9"/>
+<text class="tick" x="540.0" y="1295.4" text-anchor="end">1</text>
+<line class="grid" x1="546.0" x2="988.0" y1="1241.7" y2="1241.7"/>
+<text class="tick" x="540.0" y="1245.2" text-anchor="end">10</text>
+<line class="grid" x1="546.0" x2="988.0" y1="1191.6" y2="1191.6"/>
+<text class="tick" x="540.0" y="1195.1" text-anchor="end">100</text>
+<line class="grid" x1="546.0" x2="988.0" y1="1141.5" y2="1141.5"/>
+<text class="tick" x="540.0" y="1145.0" text-anchor="end">1,000</text>
+<line class="base" x1="546.0" x2="988.0" y1="1342.0" y2="1342.0"/>
+<path data-tip="com-youtube, CPU ITS: 30.2 M steps/s, 0.348× RJS" class="s1" d="M553.8,1342.0V1220.7Q553.8,1217.7 556.8,1217.7H563.8Q566.8,1217.7 566.8,1220.7V1342.0Z"><title>com-youtube, CPU ITS: 30.2 M steps/s, 0.348× RJS</title></path>
+<path data-tip="com-youtube, CPU ALS: 5.7 M steps/s, 0.0654× RJS" class="s2" d="M568.8,1342.0V1257.1Q568.8,1254.1 571.8,1254.1H578.8Q581.8,1254.1 581.8,1257.1V1342.0Z"><title>com-youtube, CPU ALS: 5.7 M steps/s, 0.0654× RJS</title></path>
+<text class="val" x="590.3" y="1189.7" text-anchor="middle">2.8×</text>
+<path data-tip="com-youtube, CPU RJS: 86.8 M steps/s, 2.85× the fastest other method" class="s3" d="M583.8,1342.0V1197.7Q583.8,1194.7 586.8,1194.7H593.8Q596.8,1194.7 596.8,1197.7V1342.0Z"><title>com-youtube, CPU RJS: 86.8 M steps/s, 2.85× the fastest other method</title></path>
+<path data-tip="com-youtube, CPU RVS: 30.5 M steps/s, 0.351× RJS" class="s4" d="M598.8,1342.0V1220.5Q598.8,1217.5 601.8,1217.5H608.8Q611.8,1217.5 611.8,1220.5V1342.0Z"><title>com-youtube, CPU RVS: 30.5 M steps/s, 0.351× RJS</title></path>
+<text class="tick" x="582.8" y="1359.0" text-anchor="middle">YT</text>
+<path data-tip="cit-Patents, CPU ITS: 77.3 M steps/s, 1.01× RJS" class="s1" d="M627.5,1342.0V1200.2Q627.5,1197.2 630.5,1197.2H637.5Q640.5,1197.2 640.5,1200.2V1342.0Z"><title>cit-Patents, CPU ITS: 77.3 M steps/s, 1.01× RJS</title></path>
+<path data-tip="cit-Patents, CPU ALS: 52.1 M steps/s, 0.683× RJS" class="s2" d="M642.5,1342.0V1208.8Q642.5,1205.8 645.5,1205.8H652.5Q655.5,1205.8 655.5,1208.8V1342.0Z"><title>cit-Patents, CPU ALS: 52.1 M steps/s, 0.683× RJS</title></path>
+<text class="val" x="664.0" y="1190.6" text-anchor="middle">0.915×</text>
+<path data-tip="cit-Patents, CPU RJS: 76.4 M steps/s, 0.91× the fastest other method" class="s3" d="M657.5,1342.0V1200.5Q657.5,1197.5 660.5,1197.5H667.5Q670.5,1197.5 670.5,1200.5V1342.0Z"><title>cit-Patents, CPU RJS: 76.4 M steps/s, 0.91× the fastest other method</title></path>
+<path data-tip="cit-Patents, CPU RVS: 83.5 M steps/s, 1.09× RJS" class="s4" d="M672.5,1342.0V1198.6Q672.5,1195.6 675.5,1195.6H682.5Q685.5,1195.6 685.5,1198.6V1342.0Z"><title>cit-Patents, CPU RVS: 83.5 M steps/s, 1.09× RJS</title></path>
+<text class="tick" x="656.5" y="1359.0" text-anchor="middle">CP</text>
+<path data-tip="soc-LiveJournal1, CPU ITS: 46.1 M steps/s, 0.69× RJS" class="s1" d="M701.2,1342.0V1211.5Q701.2,1208.5 704.2,1208.5H711.2Q714.2,1208.5 714.2,1211.5V1342.0Z"><title>soc-LiveJournal1, CPU ITS: 46.1 M steps/s, 0.69× RJS</title></path>
+<path data-tip="soc-LiveJournal1, CPU ALS: 18.3 M steps/s, 0.274× RJS" class="s2" d="M716.2,1342.0V1231.6Q716.2,1228.6 719.2,1228.6H726.2Q729.2,1228.6 729.2,1231.6V1342.0Z"><title>soc-LiveJournal1, CPU ALS: 18.3 M steps/s, 0.274× RJS</title></path>
+<text class="val" x="737.7" y="1195.4" text-anchor="middle">1.4×</text>
+<path data-tip="soc-LiveJournal1, CPU RJS: 66.8 M steps/s, 1.41× the fastest other method" class="s3" d="M731.2,1342.0V1203.4Q731.2,1200.4 734.2,1200.4H741.2Q744.2,1200.4 744.2,1203.4V1342.0Z"><title>soc-LiveJournal1, CPU RJS: 66.8 M steps/s, 1.41× the fastest other method</title></path>
+<path data-tip="soc-LiveJournal1, CPU RVS: 47.5 M steps/s, 0.711× RJS" class="s4" d="M746.2,1342.0V1210.8Q746.2,1207.8 749.2,1207.8H756.2Q759.2,1207.8 759.2,1210.8V1342.0Z"><title>soc-LiveJournal1, CPU RVS: 47.5 M steps/s, 0.711× RJS</title></path>
+<text class="tick" x="730.2" y="1359.0" text-anchor="middle">LJ</text>
+<path data-tip="com-orkut, CPU ITS: 26.8 M steps/s, 0.528× RJS" class="s1" d="M774.8,1342.0V1223.3Q774.8,1220.3 777.8,1220.3H784.8Q787.8,1220.3 787.8,1223.3V1342.0Z"><title>com-orkut, CPU ITS: 26.8 M steps/s, 0.528× RJS</title></path>
+<path data-tip="com-orkut, CPU ALS: 8.5 M steps/s, 0.167× RJS" class="s2" d="M789.8,1342.0V1248.4Q789.8,1245.4 792.8,1245.4H799.8Q802.8,1245.4 802.8,1248.4V1342.0Z"><title>com-orkut, CPU ALS: 8.5 M steps/s, 0.167× RJS</title></path>
+<text class="val" x="811.3" y="1201.4" text-anchor="middle">1.9×</text>
+<path data-tip="com-orkut, CPU RJS: 50.7 M steps/s, 1.86× the fastest other method" class="s3" d="M804.8,1342.0V1209.4Q804.8,1206.4 807.8,1206.4H814.8Q817.8,1206.4 817.8,1209.4V1342.0Z"><title>com-orkut, CPU RJS: 50.7 M steps/s, 1.86× the fastest other method</title></path>
+<path data-tip="com-orkut, CPU RVS: 27.3 M steps/s, 0.538× RJS" class="s4" d="M819.8,1342.0V1222.9Q819.8,1219.9 822.8,1219.9H829.8Q832.8,1219.9 832.8,1222.9V1342.0Z"><title>com-orkut, CPU RVS: 27.3 M steps/s, 0.538× RJS</title></path>
+<text class="tick" x="803.8" y="1359.0" text-anchor="middle">OK</text>
+<path data-tip="eu-2015-host, CPU ITS: 4.2 M steps/s, 0.0861× RJS" class="s1" d="M848.5,1342.0V1263.5Q848.5,1260.5 851.5,1260.5H858.5Q861.5,1260.5 861.5,1263.5V1342.0Z"><title>eu-2015-host, CPU ITS: 4.2 M steps/s, 0.0861× RJS</title></path>
+<path data-tip="eu-2015-host, CPU ALS: 0.8 M steps/s, 0.0171× RJS" class="s2" d="M863.5,1342.0V1298.7Q863.5,1295.7 866.5,1295.7H873.5Q876.5,1295.7 876.5,1298.7V1342.0Z"><title>eu-2015-host, CPU ALS: 0.8 M steps/s, 0.0171× RJS</title></path>
+<text class="val" x="885.0" y="1202.1" text-anchor="middle">10×</text>
+<path data-tip="eu-2015-host, CPU RJS: 49.1 M steps/s, 10.26× the fastest other method" class="s3" d="M878.5,1342.0V1210.1Q878.5,1207.1 881.5,1207.1H888.5Q891.5,1207.1 891.5,1210.1V1342.0Z"><title>eu-2015-host, CPU RJS: 49.1 M steps/s, 10.26× the fastest other method</title></path>
+<path data-tip="eu-2015-host, CPU RVS: 4.8 M steps/s, 0.0975× RJS" class="s4" d="M893.5,1342.0V1260.8Q893.5,1257.8 896.5,1257.8H903.5Q906.5,1257.8 906.5,1260.8V1342.0Z"><title>eu-2015-host, CPU RVS: 4.8 M steps/s, 0.0975× RJS</title></path>
+<text class="tick" x="877.5" y="1359.0" text-anchor="middle">EU*</text>
+<path data-tip="arabic-2005, CPU ITS: 2.4 M steps/s, 0.0401× RJS" class="s1" d="M922.2,1342.0V1276.0Q922.2,1273.0 925.2,1273.0H932.2Q935.2,1273.0 935.2,1276.0V1342.0Z"><title>arabic-2005, CPU ITS: 2.4 M steps/s, 0.0401× RJS</title></path>
+<path data-tip="arabic-2005, CPU ALS: 0.5 M steps/s, 0.00792× RJS" class="s2" d="M937.2,1342.0V1311.3Q937.2,1308.3 940.2,1308.3H947.2Q950.2,1308.3 950.2,1311.3V1342.0Z"><title>arabic-2005, CPU ALS: 0.5 M steps/s, 0.00792× RJS</title></path>
+<text class="val" x="958.7" y="1198.0" text-anchor="middle">21×</text>
+<path data-tip="arabic-2005, CPU RJS: 59.3 M steps/s, 21.11× the fastest other method" class="s3" d="M952.2,1342.0V1206.0Q952.2,1203.0 955.2,1203.0H962.2Q965.2,1203.0 965.2,1206.0V1342.0Z"><title>arabic-2005, CPU RJS: 59.3 M steps/s, 21.11× the fastest other method</title></path>
+<path data-tip="arabic-2005, CPU RVS: 2.8 M steps/s, 0.0474× RJS" class="s4" d="M967.2,1342.0V1272.4Q967.2,1269.4 970.2,1269.4H977.2Q980.2,1269.4 980.2,1272.4V1342.0Z"><title>arabic-2005, CPU RVS: 2.8 M steps/s, 0.0474× RJS</title></path>
+<text class="tick" x="951.2" y="1359.0" text-anchor="middle">AB*</text>
+<text class="tick" transform="translate(512.0,1224.0) rotate(-90)" text-anchor="middle">M steps/s (log)</text>
+<text class="row" x="46.0" y="1398.0" text-anchor="start">PPR_second</text>
+<text class="tick" x="144.0" y="1398.0" text-anchor="start">second-order PageRank, alpha = 0.2, 80 steps</text>
+<text class="ttl" x="46.0" y="1424.0" text-anchor="start">GPU only</text>
+<text class="tick" x="40.0" y="1683.5" text-anchor="end">0.1</text>
+<line class="grid" x1="46.0" x2="488.0" y1="1629.9" y2="1629.9"/>
+<text class="tick" x="40.0" y="1633.4" text-anchor="end">1</text>
+<line class="grid" x1="46.0" x2="488.0" y1="1579.7" y2="1579.7"/>
+<text class="tick" x="40.0" y="1583.2" text-anchor="end">10</text>
+<line class="grid" x1="46.0" x2="488.0" y1="1529.6" y2="1529.6"/>
+<text class="tick" x="40.0" y="1533.1" text-anchor="end">100</text>
+<line class="grid" x1="46.0" x2="488.0" y1="1479.5" y2="1479.5"/>
+<text class="tick" x="40.0" y="1483.0" text-anchor="end">1,000</text>
+<line class="base" x1="46.0" x2="488.0" y1="1680.0" y2="1680.0"/>
+<path data-tip="com-youtube, GPU ITS: 22.3 M steps/s, 0.0812× RJS" class="s1" d="M53.8,1680.0V1565.3Q53.8,1562.3 56.8,1562.3H63.8Q66.8,1562.3 66.8,1565.3V1680.0Z"><title>com-youtube, GPU ITS: 22.3 M steps/s, 0.0812× RJS</title></path>
+<path data-tip="com-youtube, GPU ALS: 9.4 M steps/s, 0.0341× RJS" class="s2" d="M68.8,1680.0V1584.2Q68.8,1581.2 71.8,1581.2H78.8Q81.8,1581.2 81.8,1584.2V1680.0Z"><title>com-youtube, GPU ALS: 9.4 M steps/s, 0.0341× RJS</title></path>
+<text class="val" x="90.3" y="1502.6" text-anchor="middle">12×</text>
+<path data-tip="com-youtube, GPU RJS: 274.8 M steps/s, 12.02× the fastest other method" class="s3" d="M83.8,1680.0V1510.6Q83.8,1507.6 86.8,1507.6H93.8Q96.8,1507.6 96.8,1510.6V1680.0Z"><title>com-youtube, GPU RJS: 274.8 M steps/s, 12.02× the fastest other method</title></path>
+<path data-tip="com-youtube, GPU RVS: 22.9 M steps/s, 0.0832× RJS" class="s4" d="M98.8,1680.0V1564.7Q98.8,1561.7 101.8,1561.7H108.8Q111.8,1561.7 111.8,1564.7V1680.0Z"><title>com-youtube, GPU RVS: 22.9 M steps/s, 0.0832× RJS</title></path>
+<text class="tick" x="82.8" y="1697.0" text-anchor="middle">YT</text>
+<path data-tip="cit-Patents, GPU ITS: 108.4 M steps/s, 0.0615× RJS" class="s1" d="M127.5,1680.0V1530.9Q127.5,1527.9 130.5,1527.9H137.5Q140.5,1527.9 140.5,1530.9V1680.0Z"><title>cit-Patents, GPU ITS: 108.4 M steps/s, 0.0615× RJS</title></path>
+<path data-tip="cit-Patents, GPU ALS: 86.7 M steps/s, 0.0492× RJS" class="s2" d="M142.5,1680.0V1535.7Q142.5,1532.7 145.5,1532.7H152.5Q155.5,1532.7 155.5,1535.7V1680.0Z"><title>cit-Patents, GPU ALS: 86.7 M steps/s, 0.0492× RJS</title></path>
+<text class="val" x="164.0" y="1462.1" text-anchor="middle">14×</text>
+<path data-tip="cit-Patents, GPU RJS: 1,762.9 M steps/s, 13.53× the fastest other method" class="s3" d="M157.5,1680.0V1470.1Q157.5,1467.1 160.5,1467.1H167.5Q170.5,1467.1 170.5,1470.1V1680.0Z"><title>cit-Patents, GPU RJS: 1,762.9 M steps/s, 13.53× the fastest other method</title></path>
+<path data-tip="cit-Patents, GPU RVS: 130.3 M steps/s, 0.0739× RJS" class="s4" d="M172.5,1680.0V1526.8Q172.5,1523.8 175.5,1523.8H182.5Q185.5,1523.8 185.5,1526.8V1680.0Z"><title>cit-Patents, GPU RVS: 130.3 M steps/s, 0.0739× RJS</title></path>
+<text class="tick" x="156.5" y="1697.0" text-anchor="middle">CP</text>
+<path data-tip="soc-LiveJournal1, GPU ITS: 41.5 M steps/s, 0.0367× RJS" class="s1" d="M201.2,1680.0V1551.7Q201.2,1548.7 204.2,1548.7H211.2Q214.2,1548.7 214.2,1551.7V1680.0Z"><title>soc-LiveJournal1, GPU ITS: 41.5 M steps/s, 0.0367× RJS</title></path>
+<path data-tip="soc-LiveJournal1, GPU ALS: 34.3 M steps/s, 0.0303× RJS" class="s2" d="M216.2,1680.0V1555.9Q216.2,1552.9 219.2,1552.9H226.2Q229.2,1552.9 229.2,1555.9V1680.0Z"><title>soc-LiveJournal1, GPU ALS: 34.3 M steps/s, 0.0303× RJS</title></path>
+<text class="val" x="237.7" y="1471.8" text-anchor="middle">27×</text>
+<path data-tip="soc-LiveJournal1, GPU RJS: 1,132.7 M steps/s, 26.69× the fastest other method" class="s3" d="M231.2,1680.0V1479.8Q231.2,1476.8 234.2,1476.8H241.2Q244.2,1476.8 244.2,1479.8V1680.0Z"><title>soc-LiveJournal1, GPU RJS: 1,132.7 M steps/s, 26.69× the fastest other method</title></path>
+<path data-tip="soc-LiveJournal1, GPU RVS: 42.4 M steps/s, 0.0375× RJS" class="s4" d="M246.2,1680.0V1551.3Q246.2,1548.3 249.2,1548.3H256.2Q259.2,1548.3 259.2,1551.3V1680.0Z"><title>soc-LiveJournal1, GPU RVS: 42.4 M steps/s, 0.0375× RJS</title></path>
+<text class="tick" x="230.2" y="1697.0" text-anchor="middle">LJ</text>
+<path data-tip="com-orkut, GPU ITS: 20.1 M steps/s, 0.0229× RJS" class="s1" d="M274.8,1680.0V1567.6Q274.8,1564.6 277.8,1564.6H284.8Q287.8,1564.6 287.8,1567.6V1680.0Z"><title>com-orkut, GPU ITS: 20.1 M steps/s, 0.0229× RJS</title></path>
+<path data-tip="com-orkut, GPU ALS: 14.1 M steps/s, 0.0161× RJS" class="s2" d="M289.8,1680.0V1575.3Q289.8,1572.3 292.8,1572.3H299.8Q302.8,1572.3 302.8,1575.3V1680.0Z"><title>com-orkut, GPU ALS: 14.1 M steps/s, 0.0161× RJS</title></path>
+<text class="val" x="311.3" y="1477.3" text-anchor="middle">44×</text>
+<path data-tip="com-orkut, GPU RJS: 876.9 M steps/s, 43.67× the fastest other method" class="s3" d="M304.8,1680.0V1485.3Q304.8,1482.3 307.8,1482.3H314.8Q317.8,1482.3 317.8,1485.3V1680.0Z"><title>com-orkut, GPU RJS: 876.9 M steps/s, 43.67× the fastest other method</title></path>
+<path data-tip="com-orkut, GPU RVS: 19.4 M steps/s, 0.0221× RJS" class="s4" d="M319.8,1680.0V1568.4Q319.8,1565.4 322.8,1565.4H329.8Q332.8,1565.4 332.8,1568.4V1680.0Z"><title>com-orkut, GPU RVS: 19.4 M steps/s, 0.0221× RJS</title></path>
+<text class="tick" x="303.8" y="1697.0" text-anchor="middle">OK</text>
+<path data-tip="eu-2015-host, GPU ITS: 4.0 M steps/s, 0.114× RJS" class="s1" d="M348.5,1680.0V1602.7Q348.5,1599.7 351.5,1599.7H358.5Q361.5,1599.7 361.5,1602.7V1680.0Z"><title>eu-2015-host, GPU ITS: 4.0 M steps/s, 0.114× RJS</title></path>
+<path data-tip="eu-2015-host, GPU ALS: 1.0 M steps/s, 0.0291× RJS" class="s2" d="M363.5,1680.0V1632.4Q363.5,1629.4 366.5,1629.4H373.5Q376.5,1629.4 376.5,1632.4V1680.0Z"><title>eu-2015-host, GPU ALS: 1.0 M steps/s, 0.0291× RJS</title></path>
+<text class="val" x="385.0" y="1547.4" text-anchor="middle">8.8×</text>
+<path data-tip="eu-2015-host, GPU RJS: 35.1 M steps/s, 8.77× the fastest other method" class="s3" d="M378.5,1680.0V1555.4Q378.5,1552.4 381.5,1552.4H388.5Q391.5,1552.4 391.5,1555.4V1680.0Z"><title>eu-2015-host, GPU RJS: 35.1 M steps/s, 8.77× the fastest other method</title></path>
+<path data-tip="eu-2015-host, GPU RVS: 4.0 M steps/s, 0.113× RJS" class="s4" d="M393.5,1680.0V1603.0Q393.5,1600.0 396.5,1600.0H403.5Q406.5,1600.0 406.5,1603.0V1680.0Z"><title>eu-2015-host, GPU RVS: 4.0 M steps/s, 0.113× RJS</title></path>
+<text class="tick" x="377.5" y="1697.0" text-anchor="middle">EU*</text>
+<path data-tip="arabic-2005, GPU ITS: 2.4 M steps/s, 0.0358× RJS" class="s1" d="M422.2,1680.0V1614.2Q422.2,1611.2 425.2,1611.2H432.2Q435.2,1611.2 435.2,1614.2V1680.0Z"><title>arabic-2005, GPU ITS: 2.4 M steps/s, 0.0358× RJS</title></path>
+<path data-tip="arabic-2005, GPU ALS: 0.6 M steps/s, 0.00865× RJS" class="s2" d="M437.2,1680.0V1645.1Q437.2,1642.1 440.2,1642.1H447.2Q450.2,1642.1 450.2,1645.1V1680.0Z"><title>arabic-2005, GPU ALS: 0.6 M steps/s, 0.00865× RJS</title></path>
+<text class="val" x="458.7" y="1533.7" text-anchor="middle">28×</text>
+<path data-tip="arabic-2005, GPU RJS: 65.9 M steps/s, 27.93× the fastest other method" class="s3" d="M452.2,1680.0V1541.7Q452.2,1538.7 455.2,1538.7H462.2Q465.2,1538.7 465.2,1541.7V1680.0Z"><title>arabic-2005, GPU RJS: 65.9 M steps/s, 27.93× the fastest other method</title></path>
+<path data-tip="arabic-2005, GPU RVS: 2.3 M steps/s, 0.0353× RJS" class="s4" d="M467.2,1680.0V1614.5Q467.2,1611.5 470.2,1611.5H477.2Q480.2,1611.5 480.2,1614.5V1680.0Z"><title>arabic-2005, GPU RVS: 2.3 M steps/s, 0.0353× RJS</title></path>
+<text class="tick" x="451.2" y="1697.0" text-anchor="middle">AB*</text>
+<text class="tick" transform="translate(12.0,1562.0) rotate(-90)" text-anchor="middle">M steps/s (log)</text>
+<text class="ttl" x="546.0" y="1424.0" text-anchor="start">CPU only</text>
+<text class="tick" x="611.6" y="1424.0" text-anchor="start">20 threads</text>
+<text class="tick" x="540.0" y="1683.5" text-anchor="end">0.1</text>
+<line class="grid" x1="546.0" x2="988.0" y1="1629.9" y2="1629.9"/>
+<text class="tick" x="540.0" y="1633.4" text-anchor="end">1</text>
+<line class="grid" x1="546.0" x2="988.0" y1="1579.7" y2="1579.7"/>
+<text class="tick" x="540.0" y="1583.2" text-anchor="end">10</text>
+<line class="grid" x1="546.0" x2="988.0" y1="1529.6" y2="1529.6"/>
+<text class="tick" x="540.0" y="1533.1" text-anchor="end">100</text>
+<line class="grid" x1="546.0" x2="988.0" y1="1479.5" y2="1479.5"/>
+<text class="tick" x="540.0" y="1483.0" text-anchor="end">1,000</text>
+<line class="base" x1="546.0" x2="988.0" y1="1680.0" y2="1680.0"/>
+<path data-tip="com-youtube, CPU ITS: 7.6 M steps/s, 0.09× RJS" class="s1" d="M553.8,1680.0V1588.8Q553.8,1585.8 556.8,1585.8H563.8Q566.8,1585.8 566.8,1588.8V1680.0Z"><title>com-youtube, CPU ITS: 7.6 M steps/s, 0.09× RJS</title></path>
+<path data-tip="com-youtube, CPU ALS: 4.1 M steps/s, 0.0487× RJS" class="s2" d="M568.8,1680.0V1602.2Q568.8,1599.2 571.8,1599.2H578.8Q581.8,1599.2 581.8,1602.2V1680.0Z"><title>com-youtube, CPU ALS: 4.1 M steps/s, 0.0487× RJS</title></path>
+<text class="val" x="590.3" y="1528.3" text-anchor="middle">11×</text>
+<path data-tip="com-youtube, CPU RJS: 84.2 M steps/s, 11.11× the fastest other method" class="s3" d="M583.8,1680.0V1536.3Q583.8,1533.3 586.8,1533.3H593.8Q596.8,1533.3 596.8,1536.3V1680.0Z"><title>com-youtube, CPU RJS: 84.2 M steps/s, 11.11× the fastest other method</title></path>
+<path data-tip="com-youtube, CPU RVS: 7.4 M steps/s, 0.088× RJS" class="s4" d="M598.8,1680.0V1589.3Q598.8,1586.3 601.8,1586.3H608.8Q611.8,1586.3 611.8,1589.3V1680.0Z"><title>com-youtube, CPU RVS: 7.4 M steps/s, 0.088× RJS</title></path>
+<text class="tick" x="582.8" y="1697.0" text-anchor="middle">YT</text>
+<path data-tip="cit-Patents, CPU ITS: 57.4 M steps/s, 0.374× RJS" class="s1" d="M627.5,1680.0V1544.7Q627.5,1541.7 630.5,1541.7H637.5Q640.5,1541.7 640.5,1544.7V1680.0Z"><title>cit-Patents, CPU ITS: 57.4 M steps/s, 0.374× RJS</title></path>
+<path data-tip="cit-Patents, CPU ALS: 47.5 M steps/s, 0.309× RJS" class="s2" d="M642.5,1680.0V1548.8Q642.5,1545.8 645.5,1545.8H652.5Q655.5,1545.8 655.5,1548.8V1680.0Z"><title>cit-Patents, CPU ALS: 47.5 M steps/s, 0.309× RJS</title></path>
+<text class="val" x="664.0" y="1515.3" text-anchor="middle">2.7×</text>
+<path data-tip="cit-Patents, CPU RJS: 153.5 M steps/s, 2.67× the fastest other method" class="s3" d="M657.5,1680.0V1523.3Q657.5,1520.3 660.5,1520.3H667.5Q670.5,1520.3 670.5,1523.3V1680.0Z"><title>cit-Patents, CPU RJS: 153.5 M steps/s, 2.67× the fastest other method</title></path>
+<path data-tip="cit-Patents, CPU RVS: 56.0 M steps/s, 0.365× RJS" class="s4" d="M672.5,1680.0V1545.2Q672.5,1542.2 675.5,1542.2H682.5Q685.5,1542.2 685.5,1545.2V1680.0Z"><title>cit-Patents, CPU RVS: 56.0 M steps/s, 0.365× RJS</title></path>
+<text class="tick" x="656.5" y="1697.0" text-anchor="middle">CP</text>
+<path data-tip="soc-LiveJournal1, CPU ITS: 10.5 M steps/s, 0.0914× RJS" class="s1" d="M701.2,1680.0V1581.7Q701.2,1578.7 704.2,1578.7H711.2Q714.2,1578.7 714.2,1581.7V1680.0Z"><title>soc-LiveJournal1, CPU ITS: 10.5 M steps/s, 0.0914× RJS</title></path>
+<path data-tip="soc-LiveJournal1, CPU ALS: 7.9 M steps/s, 0.0684× RJS" class="s2" d="M716.2,1680.0V1588.0Q716.2,1585.0 719.2,1585.0H726.2Q729.2,1585.0 729.2,1588.0V1680.0Z"><title>soc-LiveJournal1, CPU ALS: 7.9 M steps/s, 0.0684× RJS</title></path>
+<text class="val" x="737.7" y="1521.6" text-anchor="middle">11×</text>
+<path data-tip="soc-LiveJournal1, CPU RJS: 115.0 M steps/s, 10.94× the fastest other method" class="s3" d="M731.2,1680.0V1529.6Q731.2,1526.6 734.2,1526.6H741.2Q744.2,1526.6 744.2,1529.6V1680.0Z"><title>soc-LiveJournal1, CPU RJS: 115.0 M steps/s, 10.94× the fastest other method</title></path>
+<path data-tip="soc-LiveJournal1, CPU RVS: 10.5 M steps/s, 0.0913× RJS" class="s4" d="M746.2,1680.0V1581.7Q746.2,1578.7 749.2,1578.7H756.2Q759.2,1578.7 759.2,1581.7V1680.0Z"><title>soc-LiveJournal1, CPU RVS: 10.5 M steps/s, 0.0913× RJS</title></path>
+<text class="tick" x="730.2" y="1697.0" text-anchor="middle">LJ</text>
+<path data-tip="com-orkut, CPU ITS: 3.6 M steps/s, 0.0377× RJS" class="s1" d="M774.8,1680.0V1605.1Q774.8,1602.1 777.8,1602.1H784.8Q787.8,1602.1 787.8,1605.1V1680.0Z"><title>com-orkut, CPU ITS: 3.6 M steps/s, 0.0377× RJS</title></path>
+<path data-tip="com-orkut, CPU ALS: 2.7 M steps/s, 0.0288× RJS" class="s2" d="M789.8,1680.0V1610.9Q789.8,1607.9 792.8,1607.9H799.8Q802.8,1607.9 802.8,1610.9V1680.0Z"><title>com-orkut, CPU ALS: 2.7 M steps/s, 0.0288× RJS</title></path>
+<text class="val" x="811.3" y="1525.7" text-anchor="middle">26×</text>
+<path data-tip="com-orkut, CPU RJS: 95.0 M steps/s, 26.33× the fastest other method" class="s3" d="M804.8,1680.0V1533.7Q804.8,1530.7 807.8,1530.7H814.8Q817.8,1530.7 817.8,1533.7V1680.0Z"><title>com-orkut, CPU RJS: 95.0 M steps/s, 26.33× the fastest other method</title></path>
+<path data-tip="com-orkut, CPU RVS: 3.6 M steps/s, 0.038× RJS" class="s4" d="M819.8,1680.0V1604.9Q819.8,1601.9 822.8,1601.9H829.8Q832.8,1601.9 832.8,1604.9V1680.0Z"><title>com-orkut, CPU RVS: 3.6 M steps/s, 0.038× RJS</title></path>
+<text class="tick" x="803.8" y="1697.0" text-anchor="middle">OK</text>
+<path data-tip="eu-2015-host, CPU ITS: 1.0 M steps/s, 0.0607× RJS" class="s1" d="M848.5,1680.0V1632.0Q848.5,1629.0 851.5,1629.0H858.5Q861.5,1629.0 861.5,1632.0V1680.0Z"><title>eu-2015-host, CPU ITS: 1.0 M steps/s, 0.0607× RJS</title></path>
+<path data-tip="eu-2015-host, CPU ALS: 0.6 M steps/s, 0.0344× RJS" class="s2" d="M863.5,1680.0V1644.4Q863.5,1641.4 866.5,1641.4H873.5Q876.5,1641.4 876.5,1644.4V1680.0Z"><title>eu-2015-host, CPU ALS: 0.6 M steps/s, 0.0344× RJS</title></path>
+<text class="val" x="885.0" y="1563.0" text-anchor="middle">16×</text>
+<path data-tip="eu-2015-host, CPU RJS: 17.1 M steps/s, 16.47× the fastest other method" class="s3" d="M878.5,1680.0V1571.0Q878.5,1568.0 881.5,1568.0H888.5Q891.5,1568.0 891.5,1571.0V1680.0Z"><title>eu-2015-host, CPU RJS: 17.1 M steps/s, 16.47× the fastest other method</title></path>
+<path data-tip="eu-2015-host, CPU RVS: 1.0 M steps/s, 0.0601× RJS" class="s4" d="M893.5,1680.0V1632.2Q893.5,1629.2 896.5,1629.2H903.5Q906.5,1629.2 906.5,1632.2V1680.0Z"><title>eu-2015-host, CPU RVS: 1.0 M steps/s, 0.0601× RJS</title></path>
+<text class="tick" x="877.5" y="1697.0" text-anchor="middle">EU*</text>
+<path data-tip="arabic-2005, CPU ITS: 0.5 M steps/s, 0.0203× RJS" class="s1" d="M922.2,1680.0V1646.7Q922.2,1643.7 925.2,1643.7H932.2Q935.2,1643.7 935.2,1646.7V1680.0Z"><title>arabic-2005, CPU ITS: 0.5 M steps/s, 0.0203× RJS</title></path>
+<path data-tip="arabic-2005, CPU ALS: 0.3 M steps/s, 0.0115× RJS" class="s2" d="M937.2,1680.0V1659.1Q937.2,1656.1 940.2,1656.1H947.2Q950.2,1656.1 950.2,1659.1V1680.0Z"><title>arabic-2005, CPU ALS: 0.3 M steps/s, 0.0115× RJS</title></path>
+<text class="val" x="958.7" y="1553.9" text-anchor="middle">49×</text>
+<path data-tip="arabic-2005, CPU RJS: 26.1 M steps/s, 49.25× the fastest other method" class="s3" d="M952.2,1680.0V1561.9Q952.2,1558.9 955.2,1558.9H962.2Q965.2,1558.9 965.2,1561.9V1680.0Z"><title>arabic-2005, CPU RJS: 26.1 M steps/s, 49.25× the fastest other method</title></path>
+<path data-tip="arabic-2005, CPU RVS: 0.5 M steps/s, 0.0203× RJS" class="s4" d="M967.2,1680.0V1646.7Q967.2,1643.7 970.2,1643.7H977.2Q980.2,1643.7 980.2,1646.7V1680.0Z"><title>arabic-2005, CPU RVS: 0.5 M steps/s, 0.0203× RJS</title></path>
+<text class="tick" x="951.2" y="1697.0" text-anchor="middle">AB*</text>
+<text class="tick" transform="translate(512.0,1562.0) rotate(-90)" text-anchor="middle">M steps/s (log)</text>
+</svg>

@@ -31,9 +31,17 @@ class gpu_graph_base {
   vtx_t* adjncy;               // edge list
   weight_t* adjwgt = nullptr;  // edge weight
   edge_t* xadj;                // vertex list (the offset of edge, csr)
+  edge_t* label_off = nullptr;  // label index offsets (see graph_base)
+  int label_num = 0;
+  int label_stride = 0;
+  AliasEntry* alias_tab = nullptr;  // alias tables (see graph_base)
+  vtx_t* conn_tab = nullptr;        // connectivity table (see graph_base)
 
  public:
   ~gpu_graph_base() {
+    if (label_off) cudaFree(label_off);
+    if (alias_tab) cudaFree(alias_tab);
+    if (conn_tab) cudaFree(conn_tab);
     if (xadj) cudaFree(xadj);
     if (adjncy) cudaFree(adjncy);
     if (adjwgt) cudaFree(adjwgt);
@@ -63,9 +71,38 @@ class gpu_graph_base {
         cudaMemcpy(adjncy, ginst->adjncy, edge_sz, cudaMemcpyHostToDevice));
     CUDA_RT_CALL(
         cudaMemcpy(adjwgt, ginst->weight, weight_sz, cudaMemcpyHostToDevice));
+    if (ginst->label_off) {
+      label_num = ginst->label_num;
+      label_stride = ginst->label_stride;
+      ll off_sz = sizeof(edge_t) * (ll)ginst->vert_count * label_stride;
+      if (FLAGS_umgraph) {
+        CUDA_RT_CALL(cudaMallocManaged(&label_off, off_sz));
+      } else {
+        CUDA_RT_CALL(cudaMalloc(&label_off, off_sz));
+      }
+      CUDA_RT_CALL(cudaMemcpy(label_off, ginst->label_off, off_sz, cudaMemcpyHostToDevice));
+    }
+    if (ginst->alias_tab) {
+      ll tab_sz = sizeof(AliasEntry) * (ll)ginst->edge_count;
+      if (FLAGS_umgraph) {
+        CUDA_RT_CALL(cudaMallocManaged(&alias_tab, tab_sz));
+      } else {
+        CUDA_RT_CALL(cudaMalloc(&alias_tab, tab_sz));
+      }
+      CUDA_RT_CALL(cudaMemcpy(alias_tab, ginst->alias_tab, tab_sz, cudaMemcpyHostToDevice));
+    }
+    if (ginst->conn_tab) {
+      ll conn_sz = sizeof(vtx_t) * (ll)ginst->conn_buckets * CONN_BUCKET;
+      if (FLAGS_umgraph) {
+        CUDA_RT_CALL(cudaMallocManaged(&conn_tab, conn_sz));
+      } else {
+        CUDA_RT_CALL(cudaMalloc(&conn_tab, conn_sz));
+      }
+      CUDA_RT_CALL(cudaMemcpy(conn_tab, ginst->conn_tab, conn_sz, cudaMemcpyHostToDevice));
+    }
   }
 
-  __device__ vtx_t getDegree(vtx_t idx) { return xadj[idx + 1] - xadj[idx]; }
+  __host__ __device__ vtx_t getDegree(vtx_t idx) { return xadj[idx + 1] - xadj[idx]; }
   __device__ void print_max_degree() {
     int gid = (blockDim.x * blockIdx.x) + threadIdx.x;
     if (gid == 0) {
@@ -82,7 +119,7 @@ class gpu_graph_base {
     }
   }
 
-  __device__ bool binarySearch(vtx_t* arr, vtx_t size, vtx_t target) {
+  __host__ __device__ bool binarySearch(vtx_t* arr, vtx_t size, vtx_t target) {
     vtx_t l = 0;
     vtx_t r = size - 1;
     while (l <= r) {
@@ -98,14 +135,36 @@ class gpu_graph_base {
     // If we reach here, then element was not present
     return false;
   }
-  __device__ bool check_connect(vtx_t src, vtx_t dst) {
+  // Looks dst up in src's buckets of the connectivity table: a hit, or a
+  // bucket with a free slot (dst would have been put there), ends the search.
+#ifndef __CUDA_ARCH__
+  __attribute__((noinline))  // host: keep callers of check_connect() small
+#endif
+  __host__ __device__ bool conn_lookup(vtx_t src, vtx_t dst) {
+    const size_t first = conn_first(xadj[src], src);
+    const unsigned n = (unsigned)(conn_first(xadj[src + 1], src + 1) - first);
+    unsigned b = conn_slot(dst, n);
+    for (unsigned t = 0; t < n; t++) {
+      const vtx_t* bk = conn_tab + (first + b) * CONN_BUCKET;
+      bool free_slot = false;
+      for (int j = 0; j < CONN_BUCKET; j++) {
+        if (bk[j] == dst) return true;
+        free_slot |= bk[j] == CONN_EMPTY;
+      }
+      if (free_slot) return false;
+      b = b + 1 == n ? 0 : b + 1;
+    }
+    return false;
+  }
+  __host__ __device__ bool check_connect(vtx_t src, vtx_t dst) {
+    if (conn_tab != nullptr) return conn_lookup(src, dst);
     // check whether vertex src and dst are connected using binary search
     vtx_t src_degree = getDegree(src);
 
     return binarySearch(adjncy + xadj[src], src_degree, dst);
   }
 
-  __device__ bool binarySearch(vtx_t* arr, vtx_t size, vtx_t target, edge_t* prev_offset) {
+  __host__ __device__ bool binarySearch(vtx_t* arr, vtx_t size, vtx_t target, edge_t* prev_offset) {
     vtx_t l = 0;
     vtx_t r = size - 1;
     while (l <= r) {
@@ -124,7 +183,7 @@ class gpu_graph_base {
     // If we reach here, then element was not present
     return false;
   }
-  __device__ bool check_connect(vtx_t src, vtx_t dst, edge_t* prev_offset) {
+  __host__ __device__ bool check_connect(vtx_t src, vtx_t dst, edge_t* prev_offset) {
     // check whether vertex src and dst are connected using binary search
     vtx_t src_degree = getDegree(src);
     return binarySearch(adjncy + xadj[src], src_degree, dst, prev_offset);

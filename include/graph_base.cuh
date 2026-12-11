@@ -50,14 +50,60 @@ class graph_base {
   weight_t* weight;
   vtx_t vert_count;
   edge_t edge_count;
+  // Label index (see docs/WALKER_API.md, "Label index"): when set, every
+  // neighbor list is grouped by an edge label and the neighbors of v with
+  // label l are edges [label_off[v * label_stride + l],
+  // label_off[v * label_stride + l + 1]).
+  edge_t* label_off = nullptr;
+  int label_num = 0;
+  int label_stride = 0;
+  // Alias tables over a static per-edge weight, one per neighbor list (per
+  // label group when the graph has a label index). nullptr: not built.
+  AliasEntry* alias_tab = nullptr;
+  // Connectivity table: neighbor ids hashed into cache-line buckets, so that
+  // "is u a neighbor of v" reads one line instead of a binary search.
+  vtx_t* conn_tab = nullptr;
+  size_t conn_buckets = 0;
 
  public:
   graph_base() {}
   ~graph_base() {
+    if (label_off) delete[] label_off;
+    if (alias_tab) delete[] alias_tab;
+    if (conn_tab) free(conn_tab);
     if (xadj) delete[] xadj;
     if (adjncy) delete[] adjncy;
     if (weight) delete[] weight;
   }
+  // Builds the connectivity table from xadj / adjncy (any neighbor order).
+  bool build_conn_table() {
+    if (conn_tab) return true;
+    conn_buckets = conn_first(edge_count, vert_count) + 1;
+    void* mem = nullptr;
+    if (posix_memalign(&mem, 64, conn_buckets * CONN_BUCKET * sizeof(vtx_t))) return false;
+    vtx_t* tab = static_cast<vtx_t*>(mem);
+#pragma omp parallel for schedule(dynamic, 4096)
+    for (long long v = 0; v < (long long)vert_count; v++) {
+      const size_t first = conn_first(xadj[v], (vtx_t)v);
+      const unsigned n = (unsigned)(conn_first(xadj[v + 1], (vtx_t)(v + 1)) - first);
+      for (size_t k = first * CONN_BUCKET; k < (first + n) * CONN_BUCKET; k++) tab[k] = CONN_EMPTY;
+      for (edge_t e = xadj[v]; e < xadj[v + 1]; e++) {
+        unsigned b = conn_slot(adjncy[e], n);
+        for (;;) {
+          vtx_t* bk = tab + (first + b) * CONN_BUCKET;
+          int j = 0;
+          while (j < CONN_BUCKET && bk[j] != CONN_EMPTY) j++;
+          if (j < CONN_BUCKET) { bk[j] = adjncy[e]; break; }
+          b = b + 1 == n ? 0 : b + 1;
+        }
+      }
+    }
+    for (size_t k = (conn_buckets - 1) * CONN_BUCKET; k < conn_buckets * CONN_BUCKET; k++)
+      tab[k] = CONN_EMPTY;
+    conn_tab = tab;
+    return true;
+  }
+
   template <typename T>
   bool load_edge_feature(const char* filename, T* arr) {
     FILE* file = NULL;

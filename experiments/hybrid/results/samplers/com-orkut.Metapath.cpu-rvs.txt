@@ -1,0 +1,9 @@
+Vertex count:3072441 Expected edge count: 234370166
+Graph load (success): 3072441 verts, 234370166 edges 0.738659 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/com-orkut/com-orkut_label.bin
+# com-orkut walker=Metapath method=cpu-rvs | 3072441 vertices, 234370166 edges, max degree 33313 | 3072441 walkers (every 1-th vertex), depth 5 | loaded+sorted in 1.3 s
+../../include/app.cuh:229 HOST: Metapath
+RESULT dataset=com-orkut walker=Metapath method=cpu-rvs rep=0 walkers=3072441 steps=14282596 time_ms=450.7 msteps=31.69 threads=20
+RESULT dataset=com-orkut walker=Metapath method=cpu-rvs rep=1 walkers=3072441 steps=14281547 time_ms=450.7 msteps=31.69 threads=20
+RESULT dataset=com-orkut walker=Metapath method=cpu-rvs rep=2 walkers=3072441 steps=14281362 time_ms=452.3 msteps=31.57 threads=20
+[stats cpu-rvs  ] avg_len=4.789 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.1487  mean_edge_weight=3.0000

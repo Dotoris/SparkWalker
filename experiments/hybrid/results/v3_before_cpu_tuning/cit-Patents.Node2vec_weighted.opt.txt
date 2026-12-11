@@ -1,0 +1,25 @@
+Vertex count:3774768 Expected edge count: 33037894
+Graph load (success): 3774768 verts, 33037894 edges 0.121217 second(s)
+../../include/app.cuh:184 HOST: Node2vec_weighted
+../../include/app.cuh:184 HOST: Node2vec_weighted
+# walker=Node2vec_weighted graph: 3774768 vertices, 33037894 edges | depth=80 | gpu grid=288 x 512 cost_ratio=6.954 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=1 sort=1 shuffle=0
+gpu      rep=0  time=   837.2 ms  steps=301981440     360.7 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 360.7 + cpu 0.0 Msteps/s)
+gpu      rep=1  time=   836.0 ms  steps=301981440     361.2 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 361.2 + cpu 0.0 Msteps/s)
+gpu      rep=2  time=   837.2 ms  steps=301981440     360.7 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 360.7 + cpu 0.0 Msteps/s)
+[stats gpu ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.0718  P(common-neighbor)=0.0426  mean_edge_weight=3.4056
+cpu      rep=0  time=   851.9 ms  steps=301981440     354.5 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 354.5 Msteps/s)
+[work cpu ] per step: 1.70 trials, 0.48 connectivity lookups, 0.043 scans (1.4 edges each, 0.000 after a spent trial budget)
+cpu      rep=1  time=   852.1 ms  steps=301981440     354.4 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 354.4 Msteps/s)
+cpu      rep=2  time=   853.4 ms  steps=301981440     353.9 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 353.9 Msteps/s)
+[stats cpu ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.0717  P(common-neighbor)=0.0426  mean_edge_weight=3.4060
+[launch] 1132430 walkers until 360.9 ms (cpu has 1008818 walkers done)
+[launch] 862854 walkers until 634.7 ms (cpu has 1769454 walkers done)
+[launch] 8028 walkers until 640.3 ms (cpu has 1771436 walkers done)
+hybrid   rep=0  time=   640.3 ms  steps=301981440     471.6 Msteps/s  (gpu  53.1% of walkers, 3 launches; gpu 250.3 + cpu 221.3 Msteps/s)
+[hybrid] gpu done at 640.3 ms, cpu done at 635.8 ms
+hybrid   rep=1  time=   641.3 ms  steps=301981440     470.9 Msteps/s  (gpu  53.2% of walkers, 3 launches; gpu 250.5 + cpu 220.4 Msteps/s)
+hybrid   rep=2  time=   641.6 ms  steps=301981440     470.7 Msteps/s  (gpu  53.1% of walkers, 3 launches; gpu 249.8 + cpu 220.9 Msteps/s)
+[placement] pilot on 471844 walkers took 98.5 ms: CPU 326.2, GPU 348.9, both 458.6 Msteps/s (gpu share 53%) -> hybrid
+auto     rep=0  time=   641.2 ms  steps=301981440     470.9 Msteps/s  (gpu  53.9% of walkers, 2 launches; gpu 253.9 + cpu 217.0 Msteps/s)
+auto     rep=1  time=   641.7 ms  steps=301981440     470.6 Msteps/s  (gpu  53.9% of walkers, 2 launches; gpu 253.8 + cpu 216.9 Msteps/s)
+auto     rep=2  time=   642.9 ms  steps=301981440     469.7 Msteps/s  (gpu  53.9% of walkers, 2 launches; gpu 253.3 + cpu 216.4 Msteps/s)

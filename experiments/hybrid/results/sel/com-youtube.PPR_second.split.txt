@@ -1,0 +1,18 @@
+Vertex count:1134890 Expected edge count: 5975248
+Graph load (success): 1134890 verts, 5975248 edges 0.0191131 second(s)
+../../include/app.cuh:303 HOST: PPR_second
+../../include/app.cuh:303 HOST: PPR_second
+# walker=PPR_second graph: 1134890 vertices, 5975248 edges | depth=80 | gpu grid=288 x 512 cost_ratio=7.869 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=1 sort=1 shuffle=0
+cpu      rep=0  time=  2079.6 ms  steps=90791200      43.7 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 43.7 Msteps/s)
+[work cpu ] per step: 66.11 turns, 31.58 trials, 30.66 connectivity lookups, 0.114 scans (1.0 edges each, 0.000 after a spent trial budget)
+cpu      rep=1  time=  2082.0 ms  steps=90791200      43.6 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 43.6 Msteps/s)
+cpu      rep=2  time=  2074.7 ms  steps=90791200      43.8 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 43.8 Msteps/s)
+[stats cpu ] avg_len=80.000 non_edges=0 wrong_labels=0  P(return)=0.1841  P(common-neighbor)=0.0774  mean_edge_weight=2.9997
+[split] pilot on 262144 walkers took 300.5 ms: CPU 39.5, GPU 84.8, both 99.9 Msteps/s; GPU served 63% -> first launch 57% of the walkers
+[launch] 646760 walkers until 241.1 ms (cpu has 141096 walkers done)
+[launch] 283288 walkers until 359.2 ms (cpu has 193271 walkers done)
+[launch] 9642 walkers until 390.9 ms (cpu has 195180 walkers done)
+hybrid   rep=0  time=   390.9 ms  steps=90791200     232.3 Msteps/s  (gpu  82.8% of walkers, 3 launches; gpu 192.3 + cpu 40.0 Msteps/s)
+[hybrid] gpu done at 390.9 ms, cpu done at 370.6 ms
+hybrid   rep=1  time=   411.5 ms  steps=90791200     220.7 Msteps/s  (gpu  82.4% of walkers, 3 launches; gpu 181.9 + cpu 38.8 Msteps/s)
+hybrid   rep=2  time=   409.8 ms  steps=90791200     221.5 Msteps/s  (gpu  82.1% of walkers, 3 launches; gpu 181.9 + cpu 39.6 Msteps/s)

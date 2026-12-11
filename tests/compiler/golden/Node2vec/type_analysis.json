@@ -30,6 +30,47 @@
         "return_expr": "1.0"
       }
     ],
+    "device_fns": {
+      "accept_body": "{\n    if (task->prev_vertex == -1) {\n      return (__y <= (weight_t)((1.0)));  // First step: uniform\n    }\n\n    vtx_t next = walker->graph->adjncy[task->neighbor_offset + i];\n    if (next == task->prev_vertex) {\n      return (__y <= (weight_t)((__k.c0)));  // Return to previous\n    } else { weight_t __lo = (__k.c1), __hi = __lo; { weight_t __w = (1.0); if (__w < __lo) __lo = __w; if (__w > __hi) __hi = __w; } if (__y <= __lo) return true; if (__y > __hi) return false; if (!walker->graph->check_connect(task->prev_vertex, next)) {\n      return (__y <= (weight_t)((__k.c1)));  // Move away\n    } }\n    return (__y <= (weight_t)((1.0)));  // Stay in neighborhood\n  }",
+      "consts": [
+        {
+          "init": "1.0 / walker->p",
+          "type": "float"
+        },
+        {
+          "init": "1.0 / walker->q",
+          "type": "float"
+        }
+      ],
+      "decide_body": "{\n    if (task->prev_vertex == -1) {\n      return ((__y <= (weight_t)((1.0))) ? 1 : 0);  // First step: uniform\n    }\n\n    vtx_t next = walker->graph->adjncy[task->neighbor_offset + i];\n    if (next == task->prev_vertex) {\n      return ((__y <= (weight_t)((__k.c0))) ? 1 : 0);  // Return to previous\n    } else { weight_t __lo = (__k.c1), __hi = __lo; { weight_t __w = (1.0); if (__w < __lo) __lo = __w; if (__w > __hi) __hi = __w; } if (__y <= __lo) return 1; if (__y > __hi) return 0; return -1; if (!walker->graph->check_connect(task->prev_vertex, next)) {\n      return ((__y <= (weight_t)((__k.c1))) ? 1 : 0);  // Move away\n    } }\n    return ((__y <= (weight_t)((1.0))) ? 1 : 0);  // Stay in neighborhood\n  }",
+      "guards": 1,
+      "label_index": {
+        "field": "",
+        "inner_nonzero": false,
+        "key_body": "",
+        "ok": false,
+        "reason": "calls a graph method (needs the id-sorted layout)"
+      },
+      "members": [
+        "p",
+        "q",
+        "max_depth",
+        "graph"
+      ],
+      "ok": true,
+      "params": "Task * task, int i",
+      "reason": "",
+      "resolve_body": "{\n    if (task->prev_vertex == -1) {\n      return (__y <= (weight_t)((1.0)));  // First step: uniform\n    }\n\n    vtx_t next = walker->graph->adjncy[task->neighbor_offset + i];\n    if (next == task->prev_vertex) {\n      return (__y <= (weight_t)((__k.c0)));  // Return to previous\n    } else { weight_t __lo = (__k.c1), __hi = __lo; { weight_t __w = (1.0); if (__w < __lo) __lo = __w; if (__w > __hi) __hi = __w; } if (__y <= __lo) return true; if (__y > __hi) return false; if (!__cc) {\n      return (__y <= (weight_t)((__k.c1)));  // Move away\n    } }\n    return (__y <= (weight_t)((1.0)));  // Stay in neighborhood\n  }",
+      "return_type": "weight_t",
+      "scale": {
+        "field": "",
+        "ok": false,
+        "reason": "no per-edge floating-point factor"
+      },
+      "step_consts": [],
+      "uses_check_connect": true,
+      "weight_body": "{\n    if (task->prev_vertex == -1) {\n      return 1.0;  // First step: uniform\n    }\n\n    vtx_t next = walker->graph->adjncy[task->neighbor_offset + i];\n    if (next == task->prev_vertex) {\n      return 1.0 / walker->p;  // Return to previous\n    } else if (!walker->graph->check_connect(task->prev_vertex, next)) {\n      return 1.0 / walker->q;  // Move away\n    }\n    return 1.0;  // Stay in neighborhood\n  }"
+    },
     "task_fields": [
       "neighbor_offset",
       "prev_vertex"

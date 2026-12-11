@@ -1,0 +1,19 @@
+Vertex count:3774768 Expected edge count: 33037894
+Graph load (success): 3774768 verts, 33037894 edges 0.105141 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/cit-Patents/cit-Patents_label.bin
+# label index built in 86.0 ms (120.8 MB of offsets)
+../../include/app.cuh:229 HOST: Metapath
+../../include/app.cuh:229 HOST: Metapath
+# walker=Metapath graph: 3774768 vertices, 33037894 edges | depth=5 | gpu grid=288 x 512 cost_ratio=14.930 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=0 sort=1 shuffle=0
+cpu      rep=0  time=    33.1 ms  steps=8919696     269.4 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 269.4 Msteps/s)
+[work cpu ] per step: 2.42 turns, 0.73 trials, 0.00 connectivity lookups, 0.266 scans (1.0 edges each, 0.000 after a spent trial budget)
+cpu      rep=1  time=    33.0 ms  steps=8919891     270.5 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 270.5 Msteps/s)
+cpu      rep=2  time=    33.9 ms  steps=8921446     263.3 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 263.3 Msteps/s)
+[stats cpu ] avg_len=1.806 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.0818  mean_edge_weight=2.9996
+[split] pilot on 471844 walkers took 5.9 ms: CPU 159.8, GPU 188.9, both 250.1 Msteps/s; GPU served 43% -> first launch 39% of the walkers
+[launch] 1472492 walkers until 4.1 ms (cpu has 306288 walkers done)
+[launch] 1650166 walkers until 9.2 ms (cpu has 651640 walkers done)
+hybrid   rep=0  time=     9.4 ms  steps=8920119     949.6 Msteps/s  (gpu  82.7% of walkers, 2 launches; gpu 743.7 + cpu 205.8 Msteps/s)
+[hybrid] gpu done at 9.2 ms, cpu done at 9.4 ms
+hybrid   rep=1  time=     9.4 ms  steps=8919800     948.4 Msteps/s  (gpu  82.5% of walkers, 2 launches; gpu 739.7 + cpu 208.7 Msteps/s)
+hybrid   rep=2  time=    10.8 ms  steps=8922790     824.6 Msteps/s  (gpu  81.6% of walkers, 3 launches; gpu 633.1 + cpu 191.5 Msteps/s)

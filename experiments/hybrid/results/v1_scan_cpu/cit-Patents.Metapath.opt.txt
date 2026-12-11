@@ -1,0 +1,20 @@
+Vertex count:3774768 Expected edge count: 33037894
+Graph load (success): 3774768 verts, 33037894 edges 0.100002 second(s)
+Loaded edge_label from /home/scm8432/flexiwalker_data/cit-Patents/cit-Patents_label.bin
+../../include/app.cuh:229 HOST: Metapath
+../../include/app.cuh:229 HOST: Metapath
+# walker=Metapath graph: 3774768 vertices, 33037894 edges | depth=5 | gpu grid=288 x 512 cost_ratio=12.707 glazy=1 | cpu threads=20 W=64 pre=1 cratio=1.00 | guards=0 sort=1 shuffle=0
+gpu      rep=0  time=    13.2 ms  steps=8920918     675.2 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 675.2 + cpu 0.0 Msteps/s)
+gpu      rep=1  time=    12.6 ms  steps=8920545     708.5 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 708.5 + cpu 0.0 Msteps/s)
+gpu      rep=2  time=    12.7 ms  steps=8917533     704.9 Msteps/s  (gpu 100.0% of walkers, 1 launch; gpu 704.9 + cpu 0.0 Msteps/s)
+[stats gpu ] avg_len=1.805 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.0820  mean_edge_weight=3.0003
+cpu      rep=0  time=    36.4 ms  steps=8921447     245.1 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 245.1 Msteps/s)
+[work cpu ] per step: 0.00 trials, 0.00 connectivity lookups, 1.284 scans (15.9 edges each)
+cpu      rep=1  time=    36.4 ms  steps=8921157     245.0 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 245.0 Msteps/s)
+cpu      rep=2  time=    36.4 ms  steps=8921086     244.8 Msteps/s  (gpu   0.0% of walkers, 0 launches; gpu 0.0 + cpu 244.8 Msteps/s)
+[stats cpu ] avg_len=1.809 non_edges=0 wrong_labels=0  P(return)=0.0000  P(common-neighbor)=0.0815  mean_edge_weight=3.0000
+[placement] walks/s: GPU alone 461.88 M, GPU+CPU 328.27 M -> hybrid
+hybrid   rep=0  time=    15.0 ms  steps=8919470     594.5 Msteps/s  (gpu  85.2% of walkers, 4 launches; gpu 485.5 + cpu 109.0 Msteps/s)
+[hybrid] gpu done at 15.0 ms, cpu done at 13.8 ms
+hybrid   rep=1  time=    15.1 ms  steps=8921431     589.9 Msteps/s  (gpu  84.3% of walkers, 4 launches; gpu 474.6 + cpu 115.3 Msteps/s)
+hybrid   rep=2  time=    15.7 ms  steps=8921576     568.9 Msteps/s  (gpu  95.5% of walkers, 3 launches; gpu 542.7 + cpu 26.2 Msteps/s)
